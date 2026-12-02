@@ -91,6 +91,9 @@ class Cell(nn.Module):            # points + positions → cubes → a guess at 
         super().__init__()
         s.point = nn.Embedding(len(VOCAB), D); s.where = nn.Embedding(CTX, D)
         s.cubes = nn.ModuleList([Cube() for _ in range(L)]); s.n = nn.LayerNorm(D)
+        for mod in s.modules():   # small first weights (GPT's 0.02): the head shares the points, so big points mean wild first guesses
+            if isinstance(mod, (nn.Linear, nn.Embedding)): nn.init.normal_(mod.weight, 0.0, 0.02)
+            if isinstance(mod, nn.Linear) and mod.bias is not None: nn.init.zeros_(mod.bias)
     def forward(s, ids):
         t = ids.shape[1]
         x = s.point(ids) + s.where(torch.arange(t, device=ids.device))
@@ -185,8 +188,8 @@ def vote(replies, quorum):          # the same rule as the kernel's vote()
         x = read(r)
         if x is not None: n[x] = n.get(x, 0) + 1
     ans, cnt = None, 0
-    for x, c in n.items():
-        if c > cnt or (c == cnt and ans is not None and x < ans): ans, cnt = x, c
+    for x, c in n.items():          # most-written wins; on a tie the earliest model's answer (dict keeps first-seen order)
+        if c > cnt: ans, cnt = x, c
     return ans, cnt, ans is not None and cnt >= quorum
 
 # ── grow the cousins from their dots ──
@@ -195,7 +198,9 @@ grown, cells = [], []
 for i, seed in enumerate(SEEDS):
     torch.manual_seed(seed); m = Cell().to(DEV); curve = []
     params = sum(p.numel() for p in m.parameters())
+    t1 = time.time()
     train(m, G['grow']['steps'], random.Random(seed + 1), LAB, curve)
+    say(f'cousin {i}: {G["grow"]["steps"]} steps in {time.time() - t1:.0f}s · first loss {curve[0][1]} · last {curve[-1][1]}')
     bpc = bits_per_char(m)
     grown.append({'cousin': i, 'seed': seed, 'params': params, 'curve': curve, 'bitsPerChar': bpc, 'weights': weights_hash(m),
                   'samples': [sample(m, seed + k) for k in range(3)], 'heldOut': answer(m, HELD)})

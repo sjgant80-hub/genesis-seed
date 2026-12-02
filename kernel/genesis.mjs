@@ -46,7 +46,7 @@ export function problems(g) {
   const max = g.skill.max, all = [];
   for (let a = 0; a <= max; a++) for (let b = 0; b <= max; b++) all.push([a, b]);
   const r = stream(`${g.dot}:skill`);
-  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  for (let i = all.length - 1; i; i--) { const j = Math.floor(r() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   const { labelled, pool, heldOut } = g.skill;
   return { labelled: all.slice(0, labelled), pool: all.slice(labelled, labelled + pool), heldOut: all.slice(labelled + pool, labelled + pool + heldOut) };
 }
@@ -62,17 +62,19 @@ export function read(reply) {
 // right(p, reply) → the model's answer is the sum, written plainly (no leading zero)
 export const right = ([a, b], reply) => read(reply) === String(a + b);
 
-// ── the vote: an answer is kept when at least `quorum` of the models wrote that same well-formed answer ──
+// ── the vote: an answer is kept when at least `quorum` of the models wrote that same well-formed answer.
+//    The most-written answer wins; on a tie, the one the earliest model wrote. ──
 export function vote(replies, quorum) {
   const n = new Map();
   for (const r of Array.isArray(replies) ? replies : []) { const x = read(r); if (x !== null) n.set(x, (n.get(x) || 0) + 1); }
   let answer = null, count = 0;
-  for (const [x, c] of n) if (c > count || (c === count && answer !== null && x < answer)) { answer = x; count = c; }
+  for (const [x, c] of n) if (c > count) { answer = x; count = c; }
   return { answer, count, kept: answer !== null && count >= quorum };
 }
 
-// ── the anchor: on a share of the pool, picked by the dot and nobody else, code checks a kept answer and drops it if wrong ──
-export const anchored = (g, i) => hash32(`${g.dot}:anchor:${i}`) / 4294967296 < g.loop.anchor;
+// ── the anchor: on a share of the pool, picked by the dot and nobody else, code checks a kept answer and drops it if
+//    wrong. The share is counted in ten-thousandths: sum i is picked when its hash, mod 10,000, is under share·10,000. ──
+export const anchored = (g, i) => hash32(`${g.dot}:anchor:${i}`) % 10000 < Math.round(g.loop.anchor * 10000);
 
 // the seeds of the cousins: one per cousin, from the dot
 export const cousinSeeds = (g) => Array.from({ length: g.loop.cousins }, (_, i) => hash32(`${g.dot}:cousin:${i}`));
@@ -90,7 +92,7 @@ export function tasks(g) {
 // ── the sign test: luck alone gives at least `wins` of `wins + losses` this often (one-sided) ──
 export function signTest(wins, losses) {
   const n = wins + losses;
-  if (!Number.isInteger(wins) || !Number.isInteger(losses) || wins < 0 || losses < 0) return 1;
+  if (!Number.isInteger(wins) || !Number.isInteger(losses) || Math.min(wins, losses) < 0) return 1;
   let t = 0, c = 1;
   for (let k = 0; k <= n; k++) { if (k >= wins) t += c; c = (c * (n - k)) / (k + 1); }
   return t / 2 ** n;
