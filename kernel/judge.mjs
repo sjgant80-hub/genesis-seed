@@ -17,7 +17,7 @@ function ensemble(lists, set) {
 // winsLosses(a, b) → where the two differ: a right and b wrong, and the other way
 function winsLosses(a, b) {
   let w = 0, l = 0;
-  for (let i = 0; i < a.length; i++) { if (a[i] && !b[i]) w++; if (!a[i] && b[i]) l++; }
+  a.forEach((x, i) => { if (x && !b[i]) w++; if (!x && b[i]) l++; });
   return { w, l, p: signTest(w, l) };
 }
 const sum = (xs) => xs.filter(Boolean).length;
@@ -33,6 +33,17 @@ export function measure(record, genome) {
     const arms = record.arms || {};
     for (const a of g.loop.arms) if (!isList(arms[a]) || arms[a].length !== R) return { ok: false, why: `the arm "${a}" does not hold ${R} rounds` };
     const held = P.heldOut, pool = P.pool;
+    // the record's shape: every list of replies is a list, one per model, one reply per sum (a wrong reply is fine; a missing list is not)
+    const lists = (x, k, len) => isList(x) && x.length === k && x.every((l) => isList(l) && l.length === len);
+    if (!lists(record.grown.map((c) => c && c.heldOut), N, held.length)) return { ok: false, why: 'a grown cousin\'s held-out replies are not one per sum' };
+    for (const a of g.loop.arms) {
+      const k = a === 'clones' ? 1 : N;
+      for (let r = 0; r < R; r++) {
+        const rec = arms[a][r];
+        if (!lists(rec && rec.heldOut, k, held.length)) return { ok: false, why: `"${a}" round ${r + 1}: the held-out replies are not ${k} list(s) of ${held.length}` };
+        if (a !== 'more steps, no new answers' && !lists(rec.pool, k, pool.length)) return { ok: false, why: `"${a}" round ${r + 1}: the pool replies are not ${k} list(s) of ${pool.length}` };
+      }
+    }
     const base = record.grown.map((c) => mark(c.heldOut, held));
     const round0 = ensemble(record.grown.map((c) => c.heldOut), held);
     let mismatches = 0, keptRight = 0, keptAll = 0, dropped = 0;
@@ -77,8 +88,42 @@ export function measure(record, genome) {
     for (const a of g.loop.arms) for (const r of out.arms[a]) delete r.ensemble;
     return out;
   } catch (e) {
-    return { ok: false, why: 'the record does not read: ' + String(e && e.message ? e.message : e) };
+    return { ok: false, why: 'the record does not read: ' + String(e instanceof Error ? e.message : e) };
   }
+}
+
+// ── the claims, written before the run that counts. The two growth bars are set from the practice runs, written
+//    into CLAIMS.md before the seal; everything else is fixed here. ──
+export const BARS = { bitsPerChar: 2.5, baseRight: 50, keptPrecision: 0.9, alpha: ALPHA };
+export const CLAIMS = [
+  { id: 'G1', name: 'It grows from a dot', bar: `every cousin's held-out story text costs at most ${BARS.bitsPerChar} bits a character (guessing at random over its characters costs about 6)` },
+  { id: 'G2', name: 'It learns the skill from 400 marked sums', bar: `before any teaching itself, every cousin gets at least ${BARS.baseRight} of the 1,000 held-out sums right` },
+  { id: 'S1', name: 'It teaches itself', bar: 'after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32' },
+  { id: 'S2', name: 'It is the answers, not the extra training', bar: 'after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 400 marked sums alone, and luck would do that at most 1 time in 32' },
+  { id: 'S3', name: 'Cousins, not clones', bar: 'after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32' },
+  { id: 'S4', name: 'What it keeps is mostly right', bar: `at least ${BARS.keptPrecision * 100}% of the answers the cousins kept, over all rounds, are right` },
+  { id: 'S5', name: 'Anyone can check it', bar: 'every kept set, worked out again from the raw replies, is the set the record says: no mismatch' },
+];
+const fmtP = (p) => (p < 0.0001 ? 'under 1 in 10,000' : `${p.toFixed(4)}`);
+
+/** verdicts(measured) → one verdict per claim; when the record does not read, every claim is not ruled on, with why */
+export function verdicts(m) {
+  if (!m || m.ok !== true) return CLAIMS.map((c) => ({ ...c, pass: null, result: m && m.why ? m.why : 'no record' }));
+  const vs = (x, a, b) => `${a} right on ${x.a} of ${m.n}, ${b} on ${x.b}; it won ${x.w} and lost ${x.l} of the sums where they differed (luck: ${fmtP(x.p)})`;
+  const last = (a) => m.arms[a][m.rounds - 1].right;
+  const c = m.compare;
+  const sv = { ...c.selfVsStart, a: last('cousins'), b: m.round0 }, ss = { ...c.selfVsSteps, a: last('cousins'), b: last('more steps, no new answers') };
+  const sc = { ...c.cousinsVsClones, a: last('cousins'), b: last('clones') };
+  const won = (x) => x.p <= ALPHA;           // luck at most 1 in 32 already means more wins than losses
+  return [
+    { ...CLAIMS[0], pass: m.bitsPerChar.every((b) => typeof b === 'number' && b <= BARS.bitsPerChar), result: `bits a character, by cousin: ${m.bitsPerChar.join(', ')}` },
+    { ...CLAIMS[1], pass: m.base.every((r) => r >= BARS.baseRight), result: `held-out sums right before teaching itself, by cousin: ${m.base.join(', ')} of ${m.n}` },
+    { ...CLAIMS[2], pass: won(sv), result: vs(sv, 'after the last round', 'before the first') },
+    { ...CLAIMS[3], pass: won(ss), result: vs(ss, 'on their own agreed answers', 'more steps, no new answers') },
+    { ...CLAIMS[4], pass: won(sc), result: vs(sc, 'cousins', 'clones') },
+    { ...CLAIMS[5], pass: m.keptAll > 0 && m.keptPrecision >= BARS.keptPrecision, result: `${m.keptRight} of ${m.keptAll} kept answers right (${(m.keptPrecision * 100).toFixed(1)}%)` },
+    { ...CLAIMS[6], pass: m.mismatches === 0, result: `${m.mismatches} mismatches` },
+  ];
 }
 
 export { mark, ensemble, winsLosses, ALPHA };
