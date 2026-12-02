@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Genesis Seed</title>
+<meta name="description" content="A 10.7-million-weight transformer grown from one small seed file on a free GPU, then taught by its own agreed answers with no teacher. Measured against clones and against plain extra training; every reply on record, judged again in your browser.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+.wall text{font:500 13px var(--sans);fill:var(--ink)} .wall .sm{font-size:11.5px;fill:var(--soft)} .wall .bx{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .wall .go{stroke:var(--cyan);stroke-width:1.6;fill:none} .wall .no{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 4} .wall .gd{stroke:var(--gold)}
+.voice{font:400 14px/1.6 var(--mono);white-space:pre-wrap;color:var(--soft);border-left:2px solid var(--line);padding-left:12px;margin:8px 0}
+.votes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.votes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while the run that counts is still to come."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Kar · The Genesis Seed</p>
+    <h1>One small file. <em>A mind grows from it, then teaches itself.</em></h1>
+    <p class="sub" id="subLine">Not run yet.</p>
+    <div class="cta"><a class="btn primary" href="#grow">See it grow</a><a class="btn ghost" href="#glass">Judge it yourself</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">The claims are written. The run that counts is still to come.</p>
+</header>
+
+<section class="pad" id="plain">
+  <div class="wrap">
+    <p class="kline reveal">In plain words</p>
+    <h2 class="claim reveal">A seed you hold. A model grown from it. <b>Does it teach itself?</b></h2>
+    <div class="acts">
+      <div class="act reveal"><div class="n">WHAT IT IS</div><p>One small file holds a whole genome: the shape of a small AI model, the random number it starts from, the text it reads, and one skill code can check. Running it grows the model from nothing on a free graphics card.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p id="provedLine">Nothing yet. The rules, the judge and the claims are built and tested. The run that counts has not been made. A claim that fails will stay here, in red.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>Read how it grows, then the result. Then press "Judge it again": your browser marks every answer every model gave, with the same code, and rules on each claim.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="grow">
+  <div class="wrap">
+    <p class="kline reveal">From a dot to a cell</p>
+    <h2 class="claim reveal">Six steps, <b>each one real code.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">01</div><div class="nm"><b>The dot</b><span>One random number. Every first weight of a model comes from it, so the same dot grows the same model.</span></div></div>
+      <div class="srow"><div class="d">02</div><div class="nm"><b>A point</b><span>Each character becomes a point in space: a list of 384 numbers the model will learn.</span></div></div>
+      <div class="srow"><div class="d">03</div><div class="nm"><b>A line</b><span>Attention: each character reaches back to the ones before it and weighs what they say.</span></div></div>
+      <div class="srow"><div class="d">04</div><div class="nm"><b>A cube</b><span>A block of attention and a small network, stacked six deep: 10.7 million weights in all.</span></div></div>
+      <div class="srow"><div class="d">05</div><div class="nm"><b>The loop</b><span>Guess the next character, measure the miss, nudge every weight, again. Six thousand times.</span></div></div>
+      <div class="srow"><div class="d">06</div><div class="nm"><b>A cell</b><span>What is left when the loop stops: the weights, saved, and code that writes with them.</span></div></div>
+    </div>
+    <div class="stack reveal" id="growStack">Not grown yet.</div>
+    <details class="honest reveal"><summary>The cell's own words</summary><div class="in" id="samples">When a run is on file, each cousin's first story is shown here, as it wrote it.</div></details>
+  </div>
+</section>
+
+<section class="pad" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">Then it teaches itself. <b>Every number from the replies.</b></h2>
+    <div class="stats" id="receipts">Not run yet.</div>
+    <p class="reveal" id="readLine">When the run that counts is on file, this line says what its numbers mean.</p>
+    <details class="honest reveal"><summary>It rewrites its own weights, round by round</summary><div class="in" id="rewriteStack">When a run is on file, each round's weights are shown here: their fingerprint, and how far they moved.</div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before the run that counts.</b></h2>
+    <div class="stack reveal" id="claimStack">Not ruled on.</div>
+    <p class="reveal" id="sealLine">Not sealed yet.</p>
+    <details class="honest reveal"><summary>Each claim and its pass mark, word for word</summary><div class="in" id="bars"></div></details>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it teaches itself</p>
+    <h2 class="claim reveal">Five cousins answer. <b>Four must agree.</b></h2>
+    <div class="wall reveal"><svg viewBox="0 0 720 260" role="img" aria-label="Five cousins, each grown from its own dot, answer a sum nobody marked. If at least four write the same answer, it is kept and all five train on it. If not, nothing is kept. Then the next round.">
+      <rect class="bx" x="10" y="100" width="130" height="56" rx="8"/><text x="75" y="125" text-anchor="middle">A sum</text><text class="sm" x="75" y="142" text-anchor="middle">nobody marked</text>
+      <rect class="bx" x="200" y="40" width="160" height="176" rx="8"/><text x="280" y="66" text-anchor="middle">Five cousins</text><text class="sm" x="280" y="86" text-anchor="middle">each from its own dot</text><text class="sm" x="280" y="120" text-anchor="middle">each answers alone</text>
+      <rect class="bx gd" x="420" y="100" width="130" height="56" rx="8"/><text x="485" y="125" text-anchor="middle">The vote</text><text class="sm" x="485" y="142" text-anchor="middle">four the same?</text>
+      <rect class="bx" x="600" y="40" width="110" height="56" rx="8"/><text x="655" y="65" text-anchor="middle">Kept</text><text class="sm" x="655" y="82" text-anchor="middle">all five train on it</text>
+      <rect class="bx" x="600" y="160" width="110" height="56" rx="8"/><text x="655" y="185" text-anchor="middle">Nothing</text><text class="sm" x="655" y="202" text-anchor="middle">not kept</text>
+      <path class="go" d="M140 128 L200 128"/><path class="go" d="M360 128 L420 128"/><path class="go" d="M550 120 L600 72"/><path class="no" d="M550 136 L600 186"/>
+      <path class="go" d="M655 40 C655 6, 280 6, 280 40"/><text class="sm" x="470" y="20" text-anchor="middle">the next round starts from the new weights</text>
+    </svg></div>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">A</div><div class="nm"><b>Cousins</b><span>Five minds from five dots. They answer 4,000 unmarked sums; an answer at least four wrote is kept. Four rounds.</span></div></div>
+      <div class="srow"><div class="d">B</div><div class="nm"><b>Clones</b><span>One mind five times. It always agrees with itself, so every answer it writes is kept, right or wrong.</span></div></div>
+      <div class="srow"><div class="d">C</div><div class="nm"><b>Cousins with an anchor</b><span>On 15% of the sums, code checks a kept answer and drops a wrong one. That 15% is a teacher, and is called one.</span></div></div>
+      <div class="srow"><div class="d">D</div><div class="nm"><b>More steps, no new answers</b><span>Cousins train just as long on the 400 marked sums alone. If the cousins win only because of extra training, this arm shows it.</span></div></div>
+    </div>
+    <details class="honest reveal"><summary>One sum, followed through the real run</summary><div class="in" id="trace">When a run is on file, one sum the cousins got wrong before the loop and right after it is followed here, answer by answer.</div></details>
+    <details class="honest reveal"><summary>How it is built, piece by piece</summary><div class="in">
+      <p><b>The genome.</b> <a href="genome.json">genome.json</a>: the body, the dot, the food, the skill and the loop. Nothing else is read.</p>
+      <p><b>The law.</b> One short file makes the sums from the dot, reads a reply, runs the vote and picks the anchor's share. The trainer reads its output; nothing is typed twice.</p>
+      <p><b>The trainer.</b> One Python file grows the cousins and runs the four arms on a free Kaggle graphics card, and writes down every reply.</p>
+      <p><b>The judge.</b> A second file marks every reply and rules on each claim with no model. This page runs it in your browser.</p>
+      <p><b>The gate.</b> Small bugs are planted in the law and the judge on purpose; a test must catch every one, on every change, on GitHub's machines.</p>
+      <p id="practiceLine">No practice run is on file yet.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">The judge runs in your browser, with the same code we use. Nothing you type leaves this page.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><p class="hint">Your browser fetches every reply, makes the sums again from the dot, marks each one and rules on each claim.</p><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Try the vote</h3>
+      <p class="hint">The sum is 37 + 58. Type what each cousin writes. Four the same is kept.</p>
+      <div class="row votes"><input id="v0" value="95" aria-label="Cousin one" autocomplete="off"><input id="v1" value="95" aria-label="Cousin two" autocomplete="off"><input id="v2" value="95" aria-label="Cousin three" autocomplete="off"><input id="v3" value="96" aria-label="Cousin four" autocomplete="off"><input id="v4" value="95" aria-label="Cousin five" autocomplete="off"></div>
+      <div class="row" style="margin-top:14px"><button id="tryVote" class="btn primary" type="button">Put them to the vote</button><button id="clones" class="btn ghost" type="button">Make them clones</button></div>
+      <p class="out" id="voteOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Grow it yourself</h3><p class="hint">On any machine with a graphics card and Python with PyTorch. Line three checks the rules with no model.</p>
+      <pre id="runAgain">git clone https://github.com/sjgant80-hub/genesis-seed</pre></div>
+    <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
+      <p><b>It rewrites its weights, not its design.</b> Each round changes every weight from answers it agreed on. The shape of the model stays as the genome set it.</p>
+      <p><b>Small means simple.</b> A model of 10.7 million weights trained for minutes writes short, broken stories. The point is that you hold the seed and that it improves itself.</p>
+      <p><b>One skill.</b> Adding two numbers is checkable by code, which is why it is the skill. Nothing here says the same would happen on open questions.</p>
+      <p><b>The anchor is a teacher.</b> On its 15% of sums, code knows the answer. That arm is shown apart, and called what it is.</p>
+      <p><b>One machine.</b> One kind of graphics card. A close result could go the other way elsewhere; run it again and see.</p>
+      <p><b>Nothing is claimed early.</b> A claim with no run behind it says so. A failed claim stays on this page, in red.</p></div></details>
+    <details class="honest reveal"><summary>What it is for, and for whom</summary><div class="in" id="forWhom">When the run that counts is on file, this says what it means for each person who decides.</div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">The Genesis Seed</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · support agreed per deployment, in each deployment's agreement<br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> A seed you hold. A mind you own.<br><span>›</span> Checked, or thrown away. Shown either way.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+{
+ "v": "genesis-seed/state/1",
+ "genome": {
+  "v": "genesis-seed/1",
+  "note": "The whole genome. A tiny transformer is grown from this file and nothing else: the body it will have, the dot it starts from, the food it reads, the one skill code can check, and the loop by which it teaches itself. Everything else is grown by running it.",
+  "dot": 20261202,
+  "practiceDots": [
+   101,
+   102
+  ],
+  "body": {
+   "vocab": "characters",
+   "layers": 6,
+   "width": 384,
+   "heads": 6,
+   "context": 128
+  },
+  "food": {
+   "stories": "roneneldan/TinyStories · TinyStoriesV2-GPT4-train.txt, the first 24,000,000 bytes",
+   "storiesHeldOut": "roneneldan/TinyStories · TinyStoriesV2-GPT4-valid.txt, the first 1,000,000 bytes",
+   "skillShare": 0.25
+  },
+  "skill": {
+   "kind": "add",
+   "max": 99,
+   "labelled": 400,
+   "pool": 4000,
+   "heldOut": 1000
+  },
+  "grow": {
+   "steps": 6000,
+   "batch": 64,
+   "lr": 0.001
+  },
+  "loop": {
+   "cousins": 5,
+   "quorum": 4,
+   "rounds": 4,
+   "steps": 800,
+   "anchor": 0.15,
+   "arms": [
+    "cousins",
+    "clones",
+    "cousins+anchor",
+    "more steps, no new answers"
+   ]
+  }
+ },
+ "claims": [
+  {
+   "id": "G1",
+   "name": "It grows from a dot",
+   "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)"
+  },
+  {
+   "id": "G2",
+   "name": "It learns the skill from 400 marked sums",
+   "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right"
+  },
+  {
+   "id": "S1",
+   "name": "It teaches itself",
+   "bar": "after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32"
+  },
+  {
+   "id": "S2",
+   "name": "It is the answers, not the extra training",
+   "bar": "after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 400 marked sums alone, and luck would do that at most 1 time in 32"
+  },
+  {
+   "id": "S3",
+   "name": "Cousins, not clones",
+   "bar": "after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32"
+  },
+  {
+   "id": "S4",
+   "name": "What it keeps is mostly right",
+   "bar": "at least 90% of the answers the cousins kept, over all rounds, are right"
+  },
+  {
+   "id": "S5",
+   "name": "Anyone can check it",
+   "bar": "every kept set, worked out again from the raw replies, is the set the record says: no mismatch"
+  }
+ ],
+ "bars": {
+  "bitsPerChar": 2.5,
+  "baseRight": 50,
+  "keptPrecision": 0.9,
+  "alpha": 0.03125
+ },
+ "seal": null,
+ "practice": [],
+ "sealed": null,
+ "verdicts": [
+  {
+   "id": "G1",
+   "name": "It grows from a dot",
+   "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+   "pass": null,
+   "result": "not sealed yet: the claims are written, the run that counts has not been made"
+  },
+  {
+   "id": "G2",
+   "name": "It learns the skill from 400 marked sums",
+   "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
+   "pass": null,
+   "result": "not sealed yet: the claims are written, the run that counts has not been made"
+  },
+  {
+   "id": "S1",
+   "name": "It teaches itself",
+   "bar": "after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32",
+   "pass": null,
+   "result": "not sealed yet: the claims are written, the run that counts has not been made"
+  },
+  {
+   "id": "S2",
+   "name": "It is the answers, not the extra training",
+   "bar": "after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 400 marked sums alone, and luck would do that at most 1 time in 32",
+   "pass": null,
+   "result": "not sealed yet: the claims are written, the run that counts has not been made"
+  },
+  {
+   "id": "S3",
+   "name": "Cousins, not clones",
+   "bar": "after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32",
+   "pass": null,
+   "result": "not sealed yet: the claims are written, the run that counts has not been made"
+  },
+  {
+   "id": "S4",
+   "name": "What it keeps is mostly right",
+   "bar": "at least 90% of the answers the cousins kept, over all rounds, are right",
+   "pass": null,
+   "result": "not sealed yet: the claims are written, the run that counts has not been made"
+  },
+  {
+   "id": "S5",
+   "name": "Anyone can check it",
+   "bar": "every kept set, worked out again from the raw replies, is the set the record says: no mismatch",
+   "pass": null,
+   "result": "not sealed yet: the claims are written, the run that counts has not been made"
+  }
+ ]
+}

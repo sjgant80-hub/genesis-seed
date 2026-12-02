@@ -11,6 +11,7 @@ jobs:
       - run: node --test
       - run: node tools/make-tasks.mjs --check
       - run: node tools/seal.mjs --check
+      - run: node scripts/make-page.mjs && git diff --exit-code -- index.html data/state.json
       - name: witness — try to break the tests (pinned, no baseline, nothing excused)
         run: |
           git clone --depth 1 --branch v0.7 https://github.com/sjgant80-hub/witness.git /tmp/witness
