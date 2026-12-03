@@ -23,11 +23,24 @@ function lines() {
   }
   const V = st.sealed.verdicts, pass = V.filter((v) => v.pass === true).length, fail = V.filter((v) => v.pass === false).map((v) => v.id);
   const failed = fail.length ? ` Failed, and kept here in red: ${fail.join(', ')}.` : '';
-  return [`Grown from one file on a free graphics card, then taught by itself. ${pass} of the ${V.length} claims passed.${failed}`, `${pass} of the ${V.length} claims passed.${failed} Every reply is on file, so you can judge it again below.`, ok(st.sealed) ? readingOf(st.sealed.measured, false) : st.sealed.measured.why];
+  // what the result leans on, said in its first lines, one short paragraph each: one sealed run, one skill, the start
+  const proved = [`${pass} of the ${V.length} claims passed.${failed}`];
+  if (ok(st.sealed)) {
+    const m = st.sealed.measured, lo = Math.min(...m.base), hi = Math.max(...m.base);
+    const twins = (st.practice || []).filter((r) => r.sealedGenome && ok(r) && r.verdicts.every((v) => v.pass === true)).map((r) => r.dot);
+    const weak = weakStart();
+    proved.push(`One sealed run, one skill code can check (adding numbers up to 99), and a strong start: each grown cousin already got ${lo} to ${hi} of ${m.n} unseen sums right.`);
+    if (weak) proved.push(`From a weak start (practice dot ${weak.dot}, about ${weak.pct}% right) the cousins agreed mostly on wrong answers and never improved.`);
+    if (twins.length) proved.push(`Practice ${twins.length === 1 ? 'run' : 'runs'} ${twins.join(' and ')}, same genome, never counted: every claim passed there too.`);
+  }
+  return [`Grown from one file on a free graphics card, then taught by itself. ${pass} of the ${V.length} claims passed.${failed}`, proved, ok(st.sealed) ? readingOf(st.sealed.measured, false) : st.sealed.measured.why];
 }
 function readingOf(m, practice) {
   const head = practice ? 'In practice (never counted): ' : 'What the numbers mean: ';
-  return `${head}before teaching itself, the five cousins together were right on ${m.round0} of ${m.n} unseen sums. After ${m.rounds} rounds on their own agreed answers, ${lastRight(m, 'cousins')}. Training as long on the marked sums alone gave ${lastRight(m, 'more steps, no new answers')}; clones gave ${lastRight(m, 'clones')}.`;
+  const last = (arm) => m.arms[arm][m.rounds - 1].perModel[0];
+  const all = `${head}before teaching itself, the five cousins together were right on ${m.round0} of ${m.n} unseen sums. After ${m.rounds} rounds on their own agreed answers, ${lastRight(m, 'cousins')}. Training as long on the marked sums alone gave ${lastRight(m, 'more steps, no new answers')}; clones gave ${lastRight(m, 'clones')}.`;
+  // one cousin on its own is the plainest comparison: the same starting mind, taught three ways
+  return [all, `Cousin 1 alone: ${m.base[0]} at the start; ${last('cousins')} taught beside four different cousins; ${last('clones')} taught by copies of itself; ${last('more steps, no new answers')} trained as long on the marked sums alone.`];
 }
 
 function growHTML() {
@@ -69,7 +82,9 @@ function practiceHTML() {
     const body = ok(r)
       ? `each grown cousin right on ${span(m.base)} of ${m.n} unseen sums${m.formedBase ? `, and wrote an answer at all on ${span(m.formedBase)}` : ''} · of the answers the cousins kept, ${m.keptRight} of ${m.keptAll} ${m.keptRight === 1 ? 'was' : 'were'} right (${pct(m.keptPrecision)}) · together ${m.round0} → ${lastRight(m, 'cousins')} after ${m.rounds} rounds; training as long on the marked sums alone ${lastRight(m, 'more steps, no new answers')}; clones ${lastRight(m, 'clones')}`
       : esc(m ? m.why : 'does not read');
-    return `<div class="srow"><div class="d">${esc(r.dot)}</div><div class="nm"><b>Practice dot ${esc(r.dot)} · ${esc(how)}</b><span>${body}</span></div></div>`;
+    // the self-teaching claims (S1 to S4) this practice run would have failed, in red: practice failures stay in view
+    const red = ok(r) ? r.verdicts.filter((v) => /^S[1-4]$/.test(v.id) && v.pass === false).map((v) => `<span class="tag rd">${esc(v.id)} fail</span>`).join(' ') : '';
+    return `<div class="srow${red ? ' red' : ''}"><div class="d">${esc(r.dot)}</div><div class="nm"><b>Practice dot ${esc(r.dot)} · ${esc(how)}</b><span>${body}</span>${red}</div></div>`;
   }).join('') + '<p>What each one changed, and why, is written down with its date in <a href="CLAIMS.md">the page of claims</a>, before the next run started.</p>';
 }
 
@@ -78,6 +93,15 @@ function traceHTML() {
   if (!t) return 'When a run is on file, one sum the cousins got wrong before the loop and right after it is followed here, answer by answer.';
   return `<p><b>${esc(t.sum)}</b> (the answer is ${esc(t.truth)}).${sh.practice ? ' Practice run, never counted.' : ''}</p><p>Before teaching themselves, the five cousins wrote: ${t.before.map((x) => `<code>${esc(x || '·')}</code>`).join(' ')}.</p>`
     + t.rounds.map((r, k) => `<p>After round ${k + 1}: ${r.map((x) => `<code>${esc(x || '·')}</code>`).join(' ')}.</p>`).join('') + '<p>Nobody told them the answer. Each round they trained only on sums at least four of them agreed on.</p>';
+}
+
+// the weakest start practice found among runs whose cousins wrote answers at all, when agreement there was mostly wrong
+function weakStart() {
+  const answered = (r) => Array.isArray(r.measured.formedBase) && r.measured.formedBase.every((f) => f >= 0.9 * r.measured.n);
+  const pr = ((S.state && S.state.practice) || []).filter((r) => r.form === 'backwards' && ok(r) && answered(r));
+  const start = (r) => r.measured.base.reduce((a, b) => a + b, 0) / r.measured.base.length / r.measured.n;
+  const w = pr.filter((r) => start(r) < 0.5 && r.measured.keptPrecision < 0.5).sort((a, b) => start(a) - start(b))[0];
+  return w ? { dot: w.dot, pct: Math.round(start(w) * 100) } : null;
 }
 
 // the line practice found, from the records: the weakest and the strongest start among the practice runs that wrote
@@ -109,7 +133,8 @@ function forWhom() {
 
 function render() {
   const st = S.state, V = st ? st.verdicts : [];
-  [$('subLine').textContent, $('provedLine').textContent, $('readLine').textContent] = lines();
+  const L = lines(), paras = (x) => (Array.isArray(x) ? x : [x]).map((p) => `<p>${esc(p)}</p>`).join('');
+  $('subLine').textContent = L[0]; $('provedLine').innerHTML = paras(L[1]); $('readLine').innerHTML = paras(L[2]);
   $('growStack').innerHTML = growHTML();
   $('samples').innerHTML = samplesHTML();
   $('receipts').innerHTML = receipts();

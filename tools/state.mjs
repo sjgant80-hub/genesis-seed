@@ -40,7 +40,7 @@ export function state(root = '.') {
   const seal = existsSync(join(root, 'SEAL.json')) ? json(join(root, 'SEAL.json')) : null;
   const wrong = seal ? sealCheck(root) : [];
   const dir = join(root, 'data', 'practice');
-  const practice = (existsSync(dir) ? readdirSync(dir) : []).filter((d) => existsSync(join(dir, d, 'record.json'))).sort().map((d) => { const r = json(join(dir, d, 'record.json')); return summary(r, r.genome || g); });   // a practice run is judged by the genome it grew from; never counted
+  const practice = (existsSync(dir) ? readdirSync(dir) : []).filter((d) => existsSync(join(dir, d, 'record.json'))).sort().map((d) => { const r = json(join(dir, d, 'record.json')); return { ...summary(r, r.genome || g), sealedGenome: JSON.stringify(r.genome) === JSON.stringify(g) }; });   // a practice run is judged by the genome it grew from; never counted
   const sp = join(root, 'data', 'runs', String(g.dot), 'record.json');
   const sealed = existsSync(sp) ? summary(json(sp), g) : null;
   return {
