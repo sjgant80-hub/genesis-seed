@@ -4247,45 +4247,329 @@
    }
   ],
   "trace": {
-   "sum": "44 + 86",
-   "truth": "130",
+   "sum": "56 + 5",
+   "truth": "61",
    "before": [
-    "120",
-    "120",
-    "130",
-    "130",
-    "120"
+    "51",
+    "51",
+    "51",
+    "61",
+    "61"
    ],
    "rounds": [
     [
-     "130",
-     "120",
-     "130",
-     "130",
-     "130"
+     "61",
+     "61",
+     "51",
+     "61",
+     "61"
     ],
     [
-     "130",
-     "120",
-     "130",
-     "130",
-     "130"
+     "61",
+     "61",
+     "61",
+     "61",
+     "61"
     ],
     [
-     "130",
-     "130",
-     "130",
-     "130",
-     "130"
+     "61",
+     "61",
+     "61",
+     "61",
+     "61"
     ],
     [
-     "130",
-     "120",
-     "130",
-     "130",
-     "130"
+     "61",
+     "61",
+     "61",
+     "61",
+     "61"
     ]
    ]
+  },
+  "after": {
+   "gainByRound": {
+    "firstRound": {
+     "w": 30,
+     "l": 2,
+     "p": 1.2316741049289703e-7
+    },
+    "laterRounds": {
+     "w": 8,
+     "l": 2,
+     "p": 0.0546875
+    },
+    "together": [
+     950,
+     978,
+     982,
+     980,
+     984
+    ]
+   },
+   "cousin1": {
+    "start": 820,
+    "cousins": 983,
+    "clones": 816,
+    "steps": 800,
+    "vsClones": {
+     "w": 170,
+     "l": 3,
+     "p": 7.208930861722356e-47
+    },
+    "vsSteps": {
+     "w": 185,
+     "l": 2,
+     "p": 8.961588065855157e-53
+    }
+   },
+   "kept": {
+    "perRound": [
+     3483,
+     3931,
+     3975,
+     3987
+    ],
+    "wrongPerRound": [
+     61,
+     75,
+     82,
+     84
+    ],
+    "firstWrongKeptEveryRound": 61,
+    "firstWrong": 61,
+    "everWrong": 84,
+    "everPutRight": 0,
+    "distinct": 3987,
+    "pool": 4000
+   },
+   "singles": {
+    "start": [
+     820,
+     905,
+     853,
+     957,
+     934
+    ],
+    "after": [
+     983,
+     977,
+     978,
+     981,
+     984
+    ]
+   },
+   "stepsTogether": {
+    "start": 950,
+    "after": 933
+   }
+  }
+ },
+ "tuning": {
+  "runs": [
+   {
+    "kind": "practice",
+    "dot": 101,
+    "labelled": 400,
+    "write": "plain",
+    "cousins": 5,
+    "seconds": 4889,
+    "fault": "made before the packing fix (commit 9bf2ea4); sums written plainly"
+   },
+   {
+    "kind": "practice",
+    "dot": 102,
+    "labelled": 400,
+    "write": "backwards",
+    "cousins": 5,
+    "seconds": 5119,
+    "fault": "made before the packing fix (commit 9bf2ea4): every sum sat at the same places in a row"
+   },
+   {
+    "kind": "practice",
+    "dot": 103,
+    "labelled": 400,
+    "write": "backwards",
+    "cousins": 5,
+    "seconds": 5001,
+    "fault": "made before the packing fix (commit 9bf2ea4): every sum sat at the same places in a row"
+   },
+   {
+    "kind": "practice",
+    "dot": 104,
+    "labelled": 400,
+    "write": "backwards",
+    "cousins": 5,
+    "seconds": 4508,
+    "fault": null
+   },
+   {
+    "kind": "practice",
+    "dot": 105,
+    "labelled": 800,
+    "write": "backwards",
+    "cousins": 5,
+    "seconds": 4457,
+    "fault": null
+   },
+   {
+    "kind": "practice",
+    "dot": 106,
+    "labelled": 800,
+    "write": "backwards",
+    "cousins": 5,
+    "seconds": 5098,
+    "fault": null
+   },
+   {
+    "kind": "sizing",
+    "dot": 201,
+    "labelled": 1000,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 702,
+    "fault": "made before the packing fix (commit 9bf2ea4): it found the fault",
+    "right": [
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 201,
+    "labelled": 2000,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 705,
+    "fault": "made before the packing fix (commit 9bf2ea4): it found the fault",
+    "right": [
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 201,
+    "labelled": 4000,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 704,
+    "fault": "made before the packing fix (commit 9bf2ea4): it found the fault",
+    "right": [
+     1,
+     0
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 202,
+    "labelled": 1000,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 755,
+    "fault": null,
+    "right": [
+     982,
+     994
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 202,
+    "labelled": 2000,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 754,
+    "fault": null,
+    "right": [
+     1000,
+     1000
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 203,
+    "labelled": 50,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 681,
+    "fault": null,
+    "right": [
+     9,
+     4
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 203,
+    "labelled": 100,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 680,
+    "fault": null,
+    "right": [
+     4,
+     13
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 203,
+    "labelled": 200,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 680,
+    "fault": null,
+    "right": [
+     17,
+     10
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 204,
+    "labelled": 300,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 762,
+    "fault": null,
+    "right": [
+     32,
+     23
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 204,
+    "labelled": 500,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 762,
+    "fault": null,
+    "right": [
+     219,
+     223
+    ]
+   },
+   {
+    "kind": "sizing",
+    "dot": 204,
+    "labelled": 700,
+    "write": "backwards",
+    "cousins": 2,
+    "seconds": 762,
+    "fault": null,
+    "right": [
+     554,
+     561
+    ]
+   }
+  ],
+  "gpuHours": 10.3,
+  "clocks": {
+   "githubGate": "GitHub gate run 47050637770 for the sealed commit a409b67, created 2026-12-03T06:31:05Z (GitHub's clock)",
+   "kaggleList": "Kaggle's own list of jobs gives genesis-run-20261202 a run time of 2026-12-03 06:31:47 UTC (Kaggle's clock)",
+   "kaggleQueue": "Kaggle held the job in its queue until about 08:44 UTC, waiting for a free GPU (our watcher's reading of Kaggle's status)"
   }
  },
  "verdicts": [

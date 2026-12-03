@@ -1,0 +1,15 @@
+{
+ "v": "genesis-seed/tuning-notes/1",
+ "note": "Facts about the runs before the seal that their records cannot show. Each is in CLAIMS.md, dated by its commit.",
+ "faults": {
+  "101": "made before the packing fix (commit 9bf2ea4); sums written plainly",
+  "102": "made before the packing fix (commit 9bf2ea4): every sum sat at the same places in a row",
+  "103": "made before the packing fix (commit 9bf2ea4): every sum sat at the same places in a row",
+  "201": "made before the packing fix (commit 9bf2ea4): it found the fault"
+ },
+ "clocks": {
+  "githubGate": "GitHub gate run 47050637770 for the sealed commit a409b67, created 2026-12-03T06:31:05Z (GitHub's clock)",
+  "kaggleList": "Kaggle's own list of jobs gives genesis-run-20261202 a run time of 2026-12-03 06:31:47 UTC (Kaggle's clock)",
+  "kaggleQueue": "Kaggle held the job in its queue until about 08:44 UTC, waiting for a free GPU (our watcher's reading of Kaggle's status)"
+ }
+}

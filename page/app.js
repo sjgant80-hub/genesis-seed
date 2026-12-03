@@ -24,23 +24,25 @@ function lines() {
   const V = st.sealed.verdicts, pass = V.filter((v) => v.pass === true).length, fail = V.filter((v) => v.pass === false).map((v) => v.id);
   const failed = fail.length ? ` Failed, and kept here in red: ${fail.join(', ')}.` : '';
   // what the result leans on, said in its first lines, one short paragraph each: one sealed run, one skill, the start
-  const proved = [`${pass} of the ${V.length} claims passed.${failed}`];
+  const idea = V.filter((v) => /^S[1-4]$/.test(v.id)), tests = idea.filter((v) => v.pass === true).length;
+  const proved = [`${pass} of the ${V.length} claims passed: ${tests} of the ${idea.length} tests of the idea (S1 to S4), and ${pass - tests} of the ${V.length - idea.length} checks.${failed}`];
   if (ok(st.sealed)) {
-    const m = st.sealed.measured, lo = Math.min(...m.base), hi = Math.max(...m.base);
-    const twins = (st.practice || []).filter((r) => r.sealedGenome && ok(r) && r.verdicts.every((v) => v.pass === true)).map((r) => r.dot);
+    const m = st.sealed.measured, lo = Math.min(...m.base), hi = Math.max(...m.base), a = st.sealed.after;
     const weak = weakStart();
     proved.push(`One sealed run, one skill code can check (adding numbers up to 99), and a strong start: each grown cousin already got ${lo} to ${hi} of ${m.n} unseen sums right.`);
-    if (weak) proved.push(`From a weak start (practice dot ${weak.dot}, about ${weak.pct}% right) the cousins agreed mostly on wrong answers and never improved.`);
-    if (twins.length) proved.push(`Practice ${twins.length === 1 ? 'run' : 'runs'} ${twins.join(' and ')}, same genome, never counted: every claim passed there too.`);
+    if (a) proved.push(`One mind taught by copies of itself got worse (${a.cousin1.start} → ${a.cousin1.clones}); taught beside four different cousins, the same mind reached ${a.cousin1.cousins}.`);
+    if (weak) proved.push(`With ${weak.labelled} marked sums instead of ${st.genome.skill.labelled} (practice ${weak.dot}, about ${weak.pct}% right), they agreed mostly on wrong answers and never improved.`);
   }
-  return [`Grown from one file on a free graphics card, then taught by itself. ${pass} of the ${V.length} claims passed.${failed}`, proved, ok(st.sealed) ? readingOf(st.sealed.measured, false) : st.sealed.measured.why];
+  return [`Grown from one file on a free graphics card, then taught by each other. ${pass} of the ${V.length} claims passed.${failed}`, proved, ok(st.sealed) ? readingOf(st.sealed.measured, false) : st.sealed.measured.why];
 }
 function readingOf(m, practice) {
   const head = practice ? 'In practice (never counted): ' : 'What the numbers mean: ';
   const last = (arm) => m.arms[arm][m.rounds - 1].perModel[0];
   const all = `${head}before teaching itself, the five cousins together were right on ${m.round0} of ${m.n} unseen sums. After ${m.rounds} rounds on their own agreed answers, ${lastRight(m, 'cousins')}. Training as long on the marked sums alone gave ${lastRight(m, 'more steps, no new answers')}; clones gave ${lastRight(m, 'clones')}.`;
-  // one cousin on its own is the plainest comparison: the same starting mind, taught three ways
-  return [all, `Cousin 1 alone: ${m.base[0]} at the start; ${last('cousins')} taught beside four different cousins; ${last('clones')} taught by copies of itself; ${last('more steps, no new answers')} trained as long on the marked sums alone.`];
+  const a = !practice && S.state && S.state.sealed ? S.state.sealed.after : null;
+  if (!a) return [all, `Cousin 1 alone: ${m.base[0]} at the start; ${last('cousins')} taught beside four different cousins; ${last('clones')} taught by copies of itself; ${last('more steps, no new answers')} trained as long on the marked sums alone.`];
+  const f = a.gainByRound.firstRound, l = a.gainByRound.laterRounds;
+  return [all, `Nearly all of it came in round 1 (${f.w} won, ${f.l} lost). Rounds 2 to ${m.rounds} added ${l.w} and lost ${l.l}: luck ${l.p.toFixed(3)}, not under 1 in 32.`];
 }
 
 function growHTML() {
@@ -59,17 +61,17 @@ function receipts() {
   const R = [
     [m.round0, lastRight(m, 'cousins'), `unseen sums right, of ${m.n}: the cousins together before teaching themselves, then after`],
     [lastRight(m, 'more steps, no new answers'), lastRight(m, 'cousins'), 'after the last round: more steps on the marked sums alone, then the cousins on their own answers'],
-    [lastRight(m, 'clones'), lastRight(m, 'cousins'), 'after the last round: clones, then cousins'],
+    st.sealed.after ? [st.sealed.after.cousin1.clones, st.sealed.after.cousin1.cousins, 'cousin 1 after the last round: taught by copies of itself, then beside four different cousins'] : [lastRight(m, 'clones'), lastRight(m, 'cousins'), 'after the last round: clones, then cousins'],
   ];
-  return R.map(([a, b, lab]) => `<div class="stat reveal"><div class="n"><span class="was">${esc(a)}</span><span class="arrow">→</span><span class="now">${esc(b)}</span></div><div class="lab">${esc(lab)}</div><a class="src" href="${src}">receipt: every reply ↗</a></div>`).join('')
-    + `<div class="stat reveal"><div class="n"><span class="now">${esc(pct(m.keptPrecision))}</span></div><div class="lab">of the answers the cousins kept were right (${m.keptRight} of ${m.keptAll}), checked by code after the run</div><a class="src" href="${src}">receipt: every reply ↗</a></div>`;
+  return R.map(([a, b, lab]) => `<div class="stat reveal"><div class="n"><span class="was">${esc(a)}</span><span class="arrow">→</span><span class="now">${esc(b)}</span></div><div class="lab">${esc(lab)}</div><a class="src" href="${src}">the raw record: every reply ↗</a></div>`).join('')
+    + `<div class="stat reveal"><div class="n"><span class="now">${esc(pct(m.keptPrecision))}</span></div><div class="lab">of the answers the cousins kept were right (${m.keptRight} of ${m.keptAll}), checked by code after the run</div><a class="src" href="${src}">the raw record: every reply ↗</a></div>`;
 }
 
 function rewriteHTML() {
   const sh = shown();
   if (!sh) return 'When a run is on file, each round\'s weights are shown here: their fingerprint, and how far they moved.';
   const m = sh.run.measured;
-  return (sh.practice ? '<p>Practice run, never counted.</p>' : '') + Object.entries(sh.run.rewrite).map(([arm, rs]) => `<p><b>${esc(arm)}</b></p>` + rs.map((r, k) => `<div class="srow"><div class="d">R${r.round}</div><div class="nm"><b>${esc(r.weights || '—')}</b><span>${r.moved != null ? `the first mind's weights moved ${esc(pct(r.moved))} from the round before` : ''}${ok(sh.run) ? ` · together right on ${m.arms[arm][k].right} of ${m.n} unseen sums` : ''}</span></div></div>`).join('')).join('');
+  return (sh.practice ? '<p>Practice run, never counted.</p>' : '') + Object.entries(sh.run.rewrite).map(([arm, rs]) => `<p><b>${esc(arm)}</b></p>` + rs.map((r, k) => `<div class="srow"><div class="d">R${r.round}</div><div class="nm"><b>${esc(r.weights || '—')}</b><span>${r.moved != null ? `the first mind's weights changed by ${esc(pct(r.moved))} (a change, not a gain)` : ''}${ok(sh.run) ? ` · together right on ${m.arms[arm][k].right} of ${m.n} unseen sums` : ''}</span></div></div>`).join('')).join('');
 }
 
 // what each practice run showed, worked out from its record: never counted, kept because each one changed the next
@@ -78,13 +80,15 @@ function practiceHTML() {
   const pr = (S.state && S.state.practice) || [];
   if (!pr.length) return 'No practice run is on file yet.';
   return pr.map((r) => {
-    const m = r.measured, how = r.form === 'backwards' ? 'sums written backwards, units first' : 'sums written plainly';
+    const m = r.measured, how = r.form === 'backwards' ? 'sums written backwards' : 'sums written plainly';
+    const tr = ((S.state && S.state.tuning && S.state.tuning.runs) || []).find((x) => x.kind === 'practice' && x.dot === r.dot);
+    const set = tr ? `${tr.labelled} marked sums · ` : '', fault = tr && tr.fault ? ` · ${tr.fault}` : (r.sealedGenome ? ' · the same genome as the run that counts' : '');
     const body = ok(r)
       ? `each grown cousin right on ${span(m.base)} of ${m.n} unseen sums${m.formedBase ? `, and wrote an answer at all on ${span(m.formedBase)}` : ''} · of the answers the cousins kept, ${m.keptRight} of ${m.keptAll} ${m.keptRight === 1 ? 'was' : 'were'} right (${pct(m.keptPrecision)}) · together ${m.round0} → ${lastRight(m, 'cousins')} after ${m.rounds} rounds; training as long on the marked sums alone ${lastRight(m, 'more steps, no new answers')}; clones ${lastRight(m, 'clones')}`
       : esc(m ? m.why : 'does not read');
     // the self-teaching claims (S1 to S4) this practice run would have failed, in red: practice failures stay in view
     const red = ok(r) ? r.verdicts.filter((v) => /^S[1-4]$/.test(v.id) && v.pass === false).map((v) => `<span class="tag rd">${esc(v.id)} fail</span>`).join(' ') : '';
-    return `<div class="srow${red ? ' red' : ''}"><div class="d">${esc(r.dot)}</div><div class="nm"><b>Practice dot ${esc(r.dot)} · ${esc(how)}</b><span>${body}</span>${red}</div></div>`;
+    return `<div class="srow${red ? ' red' : ''}"><div class="d">${esc(r.dot)}</div><div class="nm"><b>Practice dot ${esc(r.dot)} · ${esc(set + how + fault)}</b><span>${body}</span>${red}</div></div>`;
   }).join('') + '<p>What each one changed, and why, is written down with its date in <a href="CLAIMS.md">the page of claims</a>, before the next run started.</p>';
 }
 
@@ -92,7 +96,7 @@ function traceHTML() {
   const sh = shown(), t = sh && sh.run.trace;
   if (!t) return 'When a run is on file, one sum the cousins got wrong before the loop and right after it is followed here, answer by answer.';
   return `<p><b>${esc(t.sum)}</b> (the answer is ${esc(t.truth)}).${sh.practice ? ' Practice run, never counted.' : ''}</p><p>Before teaching themselves, the five cousins wrote: ${t.before.map((x) => `<code>${esc(x || '·')}</code>`).join(' ')}.</p>`
-    + t.rounds.map((r, k) => `<p>After round ${k + 1}: ${r.map((x) => `<code>${esc(x || '·')}</code>`).join(' ')}.</p>`).join('') + '<p>Nobody told them the answer. Each round they trained only on sums at least four of them agreed on.</p>';
+    + t.rounds.map((r, k) => `<p>After round ${k + 1}: ${r.map((x) => `<code>${esc(x || '·')}</code>`).join(' ')}.</p>`).join('') + '<p>Picked because the cousins had it wrong together before and right after; its mirror is not one of the marked sums. Nobody marked this sum. Each round they trained on the 800 marked sums again, plus every sum at least four of them agreed on.</p>';
 }
 
 // the weakest start practice found among runs whose cousins wrote answers at all, when agreement there was mostly wrong
@@ -101,7 +105,8 @@ function weakStart() {
   const pr = ((S.state && S.state.practice) || []).filter((r) => r.form === 'backwards' && ok(r) && answered(r));
   const start = (r) => r.measured.base.reduce((a, b) => a + b, 0) / r.measured.base.length / r.measured.n;
   const w = pr.filter((r) => start(r) < 0.5 && r.measured.keptPrecision < 0.5).sort((a, b) => start(a) - start(b))[0];
-  return w ? { dot: w.dot, pct: Math.round(start(w) * 100) } : null;
+  const tr = ((S.state && S.state.tuning && S.state.tuning.runs) || []).find((x) => x.kind === 'practice' && x.dot === (w && w.dot));
+  return w ? { dot: w.dot, pct: Math.round(start(w) * 100), labelled: tr ? tr.labelled : '?' } : null;
 }
 
 // the line practice found, from the records: the weakest and the strongest start among the practice runs that wrote
@@ -117,17 +122,58 @@ function lineOf() {
   return ` In practice, cousins that started weak (about ${Math.round(start(lo) * 100)}% right, dot ${lo.dot}) agreed mostly on wrong answers: ${pct(lo.measured.keptPrecision)} of what they kept was right, and teaching themselves helped nothing. From a strong start (about ${Math.round(start(hi) * 100)}%, dot ${hi.dot}), ${pct(hi.measured.keptPrecision)} was right.`;
 }
 
+// what the money person needs: the counted run's time, the tuning's time, and what else measuring needs
+function costLine() {
+  const st = S.state, t = st && st.tuning, r = st && st.sealed;
+  const run = r && r.seconds ? `The run that counts took ${Math.round(r.seconds / 60)} minutes on one free graphics card.` : 'The cost is graphics-card time.';
+  const tune = t ? ` Getting the settings right took ${t.gpuHours} more graphics-card hours of practice and sizing (${t.runs.length} runs), also free, and one night of the builder's time.` : '';
+  return `${run}${tune} Besides the ${st ? st.genome.skill.labelled : 800} marked sums, measuring needs checked answers too: ${r ? r.measured.n : 1000} unseen sums here.`;
+}
+
+// read this before you cite it: what the run shows and does not, worked out from its record after it was made
+function beforeCiteHTML() {
+  const st = S.state, r = st && st.sealed, a = r && r.after;
+  if (!a || !ok(r)) return 'When the run that counts is on file, what it does and does not show is worked out here from its record.';
+  const m = r.measured, P = (b, t) => `<p><b>${b}</b> ${t}</p>`, k = a.kept, c1 = a.cousin1;
+  const sz = ((st.tuning && st.tuning.runs) || []).filter((x) => x.kind === 'sizing' && !x.fault && x.labelled === 1000);
+  const twins = (st.practice || []).filter((x) => x.sealedGenome && ok(x) && x.verdicts.filter((v) => /^S[1-5]$/.test(v.id)).every((v) => v.pass === true)).map((x) => x.dot);
+  const cl = st.tuning && st.tuning.clocks;
+  return [
+    P('Luck is about these sums, not about running it again.', `"Luck" asks how often chance would give these wins over these ${m.n} unseen sums, in this one run. It says nothing about another dot or another machine. There is one sealed run.${twins.length ? ` Practice runs ${twins.join(' and ')}, on the same genome, went the same way on S1 to S5; the G1 and G2 bars were set from them.` : ''}`),
+    P('Nearly all the gain came in the first round.', `Together: ${a.gainByRound.together.join(' → ')}. Round 1 against the start: ${a.gainByRound.firstRound.w} won, ${a.gainByRound.firstRound.l} lost. Round ${m.rounds} against round 1: ${a.gainByRound.laterRounds.w} won, ${a.gainByRound.laterRounds.l} lost (luck ${a.gainByRound.laterRounds.p.toFixed(3)}). The loop did not keep climbing.`),
+    P('Wrong agreed answers stay wrong.', `Each round they answer the same ${k.pool} unmarked sums. They kept ${k.wrongPerRound.join(', ')} wrong answers in rounds 1 to ${m.rounds}; all ${k.firstWrong} wrong in round 1 were kept wrong in every round after, and none of the ${k.everWrong} sums ever kept wrong was put right. The ${m.keptAll.toLocaleString('en-GB')} kept answers count the same sums up to four times (${k.distinct.toLocaleString('en-GB')} different sums).`),
+    P('Like for like.', `Cousin 1 started at ${c1.start}. Beside four different cousins it reached ${c1.cousins}; taught by copies of itself, ${c1.clones} (${c1.vsClones.w} won, ${c1.vsClones.l} lost); trained as long on the marked sums alone, ${c1.steps} (${c1.vsSteps.w} won, ${c1.vsSteps.l} lost). The clones are copies of cousin 1, the weakest grown cousin, and keep every answer: no diversity and no filter, together.`),
+    P('Extra training alone got worse.', `More passes over the same marked sums took the five together from ${a.stepsTogether.start} to ${a.stepsTogether.after}, so part of S2's margin is that control slipping. Against their own start the cousins won ${m.compare.selfVsStart.w} and lost ${m.compare.selfVsStart.l}.`),
+    P('More marked sums would have done about as much.', sz.length ? `Grown from 1,000 marked sums with no loop at all (sizing, never counted), cousins got ${sz.flatMap((x) => x.right).join(' and ')} of ${m.n} right; after the loop, the cousins in the run that counts got ${Math.min(...a.singles.after)} to ${Math.max(...a.singles.after)}. Here the loop was worth about 200 more marked sums, and for adding numbers, marks cost nothing.` : 'No sizing run on file to compare with.'),
+    P('The anchor made no difference.', `Code checking a kept answer on 15% of the sums gave ${lastRight(m, 'cousins+anchor')} against ${lastRight(m, 'cousins')} (${m.compare.anchorVsNone.w} won, ${m.compare.anchorVsNone.l} lost).`),
+    P('One model is enough.', `At the start the best single cousin (${Math.max(...a.singles.start)}) was as good as the five together (${m.round0}). After the loop each single cousin got ${Math.min(...a.singles.after)} to ${Math.max(...a.singles.after)}, so you would run one, not five.`),
+    P('What "Anyone can check it" checks.', 'S5 checks the bookkeeping: that every kept set follows from the replies on record. It cannot show that these models wrote those replies. The grown weights are not published here, only their fingerprints; to check that, grow it yourself.'),
+    P('Two of the seven are checks, not tests.', 'G1 (bits a character) sits above every cousin ever grown here, so it shows the grow worked, nothing more; G2\'s bar was set from practice at these settings. S5 is bookkeeping. S1 to S4 are the tests of the idea.'),
+    P('Whose clocks.', `${cl ? [cl.githubGate, cl.kaggleList, cl.kaggleQueue].map(esc).join('. ') + '.' : ''} The dot has been public since the first commit, so nothing here can prove that no run was made on it before the seal; a next round would draw its dot from a public random number after the seal.`),
+    P('The weight count.', 'The page of claims, written before the alphabet was known, says 10,721,664 weights per cousin, from 65 expected characters. The stories came out at 78 characters, so each cousin has 10,726,656.'),
+  ].join('');
+}
+
+// what was tuned before the seal: every practice and sizing run, its settings and its known fault, from the records
+function tunedHTML() {
+  const t = S.state && S.state.tuning;
+  if (!t || !t.runs.length) return 'Every run made before the seal is listed here, with its settings.';
+  const row = (r) => `<div class="srow${r.fault ? ' red' : ''}"><div class="d">${esc(r.dot)}</div><div class="nm"><b>${r.kind === 'practice' ? 'Practice' : 'Sizing'} · ${esc(r.labelled)} marked sums · ${esc(r.write === 'backwards' ? 'written backwards' : 'written plainly')}</b><span>${r.right ? `grown cousins right on ${r.right.join(' and ')} of 1,000 · ` : ''}${Math.round(r.seconds / 60)} minutes${r.fault ? ` · ${esc(r.fault)}` : ''}</span>${r.fault ? '<span class="tag rd">fault</span>' : ''}</div></div>`;
+  const prac = t.runs.filter((r) => r.kind === 'practice').length, sizes = t.runs.filter((r) => r.kind === 'sizing'), jobs = new Set(sizes.map((r) => r.dot)).size;
+  return `<p>Before the seal: ${prac} practice runs and ${jobs} sizing runs (${sizes.length} sizes), ${t.gpuHours} graphics-card hours. Along the way the sums were turned to be written backwards, a fault in how the trainer packed sums was found and fixed, the marked sums went from 400 to 800 because 400 failed and 1,000 left nothing to learn, and the two growth bars were set from practice. Each change was written down, dated by its commit, before the next run: <a href="CLAIMS.md">the page of claims</a>. Where the loop stops working between about 12% and 82% right was never found.</p>` + t.runs.map(row).join('');
+}
+
 function forWhom() {
   const st = S.state, P = (b, t) => `<p><b>${b}</b> ${esc(t)}</p>`;
   const done = st && st.sealed && ok(st.sealed);
   const passed = (id) => done && (st.sealed.verdicts.find((v) => v.id === id) || {}).pass === true;
   return [
-    P('For whoever runs the work.', 'A model you grow from a file you hold, on a free graphics card, in under two hours. No account, no vendor, no per-seat fee.'),
-    P('For the money person.', 'The cost is graphics-card time, and this ran on Kaggle\'s free tier. The self-teaching rounds need no labelled data beyond the first 800 sums.'),
+    P('For whoever runs the work.', 'A model you grow from a file you hold, in under two hours on one graphics card. No paid account and no per-seat fee: this run used a free Kaggle account; any machine with a suitable graphics card will do.'),
+    P('For the money person.', costLine()),
     P('For the technology lead.', 'Two short checked files (the law and the judge) and one trainer. Every reply is published; your browser re-marks them with the same code.'),
     P('For whoever carries the risk.', `Agreement can still be wrong.${lineOf()} The judge counts how many kept answers were right, and the clone arm shows what happens when there is no diversity.`),
-    P('The case for the board.', done ? (passed('S1') && passed('S2') ? 'On a checkable skill, small models you grow yourself taught themselves from their own agreed answers, beyond what extra training gives.' : 'On this run the claims that say it teaches itself did not all pass. Do not build on the ones in red.') : 'When the run that counts is on file, this says what it showed, pass or fail.'),
-    P('How to roll it out.', 'Pick a job where code can check the answer. Grow several cousins from different dots, and first make sure each one is already mostly right on its own: below that line, what they agree on is mostly wrong. Keep only what most agree on, and test on sums they never saw, as this page does.'),
+    P('The case for the board.', done ? (passed('S1') && passed('S2') ? 'A research result, not a product. On two-digit sums, five small models grown from one file taught each other from their agreed answers, and beat more passes over the same 800 marked sums; here that was worth about 200 more marked sums. Whether it carries to your work is untested.' : 'On this run the claims that say they teach each other did not all pass. Do not build on the ones in red.') : 'When the run that counts is on file, this says what it showed, pass or fail.'),
+    P('How to roll it out.', 'Untested beyond this page. It would suit a job where answers are cheap to check but dear to mark by hand. Grow several cousins from different dots; first check each is already mostly right on its own (here it failed at about 12% and worked from 82%; between, nobody knows). Keep only what most agree on, test on cases they never saw, and deploy one cousin: after the loop each one alone was as good as the five.'),
   ].join('');
 }
 
@@ -142,15 +188,17 @@ function render() {
   $('claimStack').innerHTML = V.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : PENDING}</div></div>`).join('');
   $('bars').innerHTML = (st ? st.claims : []).map((c) => `<p><b>${c.id} · ${esc(c.name)}.</b> ${esc(c.bar[0].toUpperCase() + c.bar.slice(1))}.</p>`).join('') + '<p>Written down in <a href="CLAIMS.md">the page of claims</a> before the run that counts.</p>';
   const sl = st && st.seal;
-  $('sealLine').textContent = !sl ? 'Not sealed yet: the claims are on file, the seal comes before the run that counts.' : `Sealed on ${String(sl.sealed).slice(0, 10)} at ${String(sl.sealed).slice(11, 16)} UTC (seal ${sl.sha256.slice(0, 12)}).${sl.holds ? ' Every sealed file still matches.' : ' THE SEAL DOES NOT HOLD: ' + sl.wrong.join('; ') + '.'}${sl.pushed ? ` GitHub's own clock has the sealed commit at ${String(sl.pushed.gateCreated).slice(11, 16)} UTC (gate run ${sl.pushed.gateRun}); the run that counts was sent to Kaggle after it, at ${String(sl.pushed.sentToKaggle).slice(11, 16)}.` : ''}`;
+  $('sealLine').textContent = !sl ? 'Not sealed yet: the claims are on file, the seal comes before the run that counts.' : `Sealed on ${String(sl.sealed).slice(0, 10)} at ${String(sl.sealed).slice(11, 16)} UTC (seal ${sl.sha256.slice(0, 12)}).${sl.holds ? ' Every sealed file matched when this page was built.' : ' THE SEAL DOES NOT HOLD: ' + sl.wrong.join('; ') + '.'}${sl.pushed ? ` GitHub's own clock has the sealed commit at ${String(sl.pushed.gateCreated).slice(11, 16)} UTC (gate run ${sl.pushed.gateRun}); the run that counts was sent to Kaggle after it, at ${String(sl.pushed.sentToKaggle).slice(11, 16)}.` : ''}`;
   $('trace').innerHTML = traceHTML();
   $('practiceStack').innerHTML = practiceHTML();
+  $('beforeCite').innerHTML = beforeCiteHTML();
+  $('tuned').innerHTML = tunedHTML();
   const pr = st ? st.practice : [];
   $('practiceLine').textContent = pr.length ? `Practice runs on file, never counted: ${pr.map((r) => `dot ${r.dot}${ok(r) ? ` (together ${r.measured.round0} → ${lastRight(r.measured, 'cousins')} of ${r.measured.n})` : ''}`).join('; ')}.` : 'No practice run is on file yet.';
   $('forWhom').innerHTML = forWhom();
   $('runAgain').textContent = ['git clone https://github.com/sjgant80-hub/genesis-seed', 'cd genesis-seed', 'node --test', `python py/genesis_seed.py --dot ${st ? st.genome.dot : 20261202} --out grown`].join('\n');
   const n = (p) => V.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = st && st.sealed ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'The claims are written. The run that counts is still to come.';
+  $('facet').innerHTML = st && st.sealed ? `${n(true)} of ${V.length} claims passed · ${n(false)} failed · hover or tap a face to read its claim` : 'The claims are written. The run that counts is still to come.';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (V[i] ? (V[i].pass === true ? 1 : V[i].pass === false ? 3 : 2) : 0)));
 }
 

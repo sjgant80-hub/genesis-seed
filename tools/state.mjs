@@ -5,16 +5,20 @@ import { join } from 'node:path';
 import { problems, vote, want, plainly, form } from '../kernel/genesis.mjs';
 import { measure, verdicts, CLAIMS, BARS } from '../kernel/judge.mjs';
 import { check as sealCheck } from './seal.mjs';
+import { after, tuning } from './after.mjs';
 
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const short = (h) => (typeof h === 'string' ? h.slice(0, 12) : null);
 
-// trace(rec, g) → one held-out sum the cousins got wrong together before the loop and right together after it
+// trace(rec, g) → one held-out sum the cousins got wrong together before the loop and right together after it, picked
+// so that its mirror (b + a) is not among the marked sums, which would be a back door to the answer
 function trace(rec, g) {
-  const P = problems({ ...g, dot: rec.dot }).heldOut, arm = rec.arms && rec.arms.cousins, last = arm && arm[arm.length - 1];
+  const all = problems({ ...g, dot: rec.dot }), P = all.heldOut, arm = rec.arms && rec.arms.cousins, last = arm && arm[arm.length - 1];
   if (!last) return null;
+  const marked = new Set(all.labelled.map(([a, b]) => `${a}+${b}`));
   for (let i = 0; i < P.length; i++) {
     const p = P[i], truth = want(g, p);
+    if (marked.has(`${p[1]}+${p[0]}`)) continue;
     const before = vote(rec.grown.map((c) => c.heldOut[i]), 1).answer, after = vote(last.heldOut.map((l) => l[i]), 1).answer;
     if (before !== truth && after === truth) {
       // shown as a person reads them: a backwards answer turned round (what the model wrote stays in the record)
@@ -42,11 +46,13 @@ export function state(root = '.') {
   const dir = join(root, 'data', 'practice');
   const practice = (existsSync(dir) ? readdirSync(dir) : []).filter((d) => existsSync(join(dir, d, 'record.json'))).sort().map((d) => { const r = json(join(dir, d, 'record.json')); return { ...summary(r, r.genome || g), sealedGenome: JSON.stringify(r.genome) === JSON.stringify(g) }; });   // a practice run is judged by the genome it grew from; never counted
   const sp = join(root, 'data', 'runs', String(g.dot), 'record.json');
-  const sealed = existsSync(sp) ? summary(json(sp), g) : null;
+  const sealedRec = existsSync(sp) ? json(sp) : null;
+  const sealed = sealedRec ? summary(sealedRec, g) : null;
+  if (sealed && sealed.measured.ok) sealed.after = after(sealedRec, g);   // the questions a careful reader asked; not claims
   return {
     v: 'genesis-seed/state/1', genome: g, claims: CLAIMS, bars: BARS,
     seal: seal ? { sha256: seal.sha256, sealed: seal.sealed, holds: wrong.length === 0, wrong, pushed: seal.pushed || null } : null,
-    practice, sealed,
+    practice, sealed, tuning: tuning(root),
     verdicts: sealed ? sealed.verdicts : verdicts({ ok: false, why: seal ? 'the sealed run is not on file yet' : 'not sealed yet: the claims are written, the run that counts has not been made' }),
   };
 }

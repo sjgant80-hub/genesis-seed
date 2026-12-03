@@ -104,9 +104,10 @@ test('with the sealed run on file, the page rules on every claim from it, with r
     assert.ok(text.includes(`together were right on ${m.round0} of ${m.n} unseen sums`));
     assert.ok(seen(html).includes(`href="data/runs/${G.dot}/record.json"`), 'each receipt links every reply');
     assert.ok(text.includes('The run that counts, dot 20261202.'));
-    assert.ok(text.includes('Sealed on 2026-01-02 at 03:04 UTC') && text.includes('Every sealed file still matches.'));
+    assert.ok(text.includes('Sealed on 2026-01-02 at 03:04 UTC') && text.includes('Every sealed file matched when this page was built.'));
     assert.ok(s.sealed.trace === null || text.includes(`(the answer is ${s.sealed.trace.truth})`));
     if (s.verdicts.some((v) => v.pass === false)) assert.ok(text.includes('fail · kept') && text.includes('Failed, and kept here in red'));
-    assert.ok(text.includes("the first mind's weights moved 1.2% from the round before"), 'the rewrite is shown round by round');
+    assert.ok(text.includes("the first mind's weights changed by 1.2% (a change, not a gain)"), 'the rewrite is shown round by round');
+    assert.ok(text.includes('tests of the idea (S1 to S4)') && text.includes('Read this before you cite it') && text.includes('What was tuned before the seal'), 'the result says what it leans on, and what was tuned');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
