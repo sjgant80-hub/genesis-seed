@@ -49,6 +49,10 @@ export function state(root = '.') {
   const sealedRec = existsSync(sp) ? json(sp) : null;
   const sealed = sealedRec ? summary(sealedRec, g) : null;
   if (sealed && sealed.measured.ok) sealed.after = after(sealedRec, g);   // the questions a careful reader asked; not claims
+  // the published grown cousins (the release), and what asking them again gave, when those files are on file
+  const wp = join(root, 'data', 'runs', String(g.dot), 'WEIGHTS.json'), ap = join(root, 'data', 'runs', String(g.dot), 'ask.json');
+  if (sealed && existsSync(wp)) { const w = json(wp); sealed.weights = { release: w.release, match: w.cells.every((c, i) => c.fingerprint === (sealedRec.grown[i] || {}).weights), cells: w.cells.length }; }
+  if (sealed && existsSync(ap)) sealed.asked = json(ap);
   return {
     v: 'genesis-seed/state/1', genome: g, claims: CLAIMS, bars: BARS,
     seal: seal ? { sha256: seal.sha256, sealed: seal.sealed, holds: wrong.length === 0, wrong, pushed: seal.pushed || null } : null,

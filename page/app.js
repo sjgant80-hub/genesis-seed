@@ -147,11 +147,20 @@ function beforeCiteHTML() {
     P('More marked sums would have done about as much.', sz.length ? `Grown from 1,000 marked sums with no loop at all (sizing, never counted), cousins got ${sz.flatMap((x) => x.right).join(' and ')} of ${m.n} right; after the loop, the cousins in the run that counts got ${Math.min(...a.singles.after)} to ${Math.max(...a.singles.after)}. Here the loop was worth about 200 more marked sums, and for adding numbers, marks cost nothing.` : 'No sizing run on file to compare with.'),
     P('The anchor made no difference.', `Code checking a kept answer on 15% of the sums gave ${lastRight(m, 'cousins+anchor')} against ${lastRight(m, 'cousins')} (${m.compare.anchorVsNone.w} won, ${m.compare.anchorVsNone.l} lost).`),
     P('One model is enough.', `At the start the best single cousin (${Math.max(...a.singles.start)}) was as good as the five together (${m.round0}). After the loop each single cousin got ${Math.min(...a.singles.after)} to ${Math.max(...a.singles.after)}, so you would run one, not five.`),
-    P('What "Anyone can check it" checks.', 'S5 checks the bookkeeping: that every kept set follows from the replies on record. It cannot show that these models wrote those replies. The grown weights are not published here, only their fingerprints; to check that, grow it yourself.'),
+    P('What "Anyone can check it" checks.', s5Line(r)),
     P('Two of the seven are checks, not tests.', 'G1 (bits a character) sits above every cousin ever grown here, so it shows the grow worked, nothing more; G2\'s bar was set from practice at these settings. S5 is bookkeeping. S1 to S4 are the tests of the idea.'),
     P('Whose clocks.', `${cl ? [cl.githubGate, cl.kaggleList, cl.kaggleQueue].map(esc).join('. ') + '.' : ''} The dot has been public since the first commit, so nothing here can prove that no run was made on it before the seal; a next round would draw its dot from a public random number after the seal.`),
     P('The weight count.', 'The page of claims, written before the alphabet was known, says 10,721,664 weights per cousin, from 65 expected characters. The stories came out at 78 characters, so each cousin has 10,726,656.'),
   ].join('');
+}
+
+// S5 and the published weights: what the bookkeeping check shows, and how to tie the replies to the models yourself
+function s5Line(r) {
+  const base = 'S5 checks the bookkeeping: that every kept set follows from the replies on record.';
+  const w = r.weights, q = r.asked;
+  if (!w || !w.match) return `${base} It cannot show that these models wrote those replies; to check that, grow it yourself.`;
+  const again = Array.isArray(q) && q.length ? ` Asked the ${r.measured.n} unseen sums again on ${esc(q[0].device)}, they gave the record's reply on ${q.map((x) => x.sameAsRecord).join(', ')} of ${r.measured.n}.` : '';
+  return `${base} To tie the replies to the models, the ${w.cells} grown cousins are published (<a href="${esc(w.release)}">the release</a>): each file's fingerprint is the one in the record (tools/fingerprint.py), and py/ask.py asks them the sums.${again} The weights after the rounds were not saved, only their fingerprints.`;
 }
 
 // what was tuned before the seal: every practice and sizing run, its settings and its known fault, from the records
