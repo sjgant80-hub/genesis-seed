@@ -99,7 +99,14 @@
   "sealed": "2026-12-03T06:29:59.669Z",
   "holds": true,
   "wrong": [],
-  "pushed": null
+  "pushed": {
+   "commit": "a409b67aac847874e00be25d5f862a9ddab205a5",
+   "gateRun": 47050637770,
+   "gateCreated": "2026-12-03T06:31:05Z",
+   "gateConclusion": "success",
+   "kaggleJob": "simongant/genesis-run-20261202",
+   "sentToKaggle": "2026-12-03T06:31:47Z"
+  }
  },
  "practice": [
   {

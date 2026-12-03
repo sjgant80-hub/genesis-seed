@@ -104,7 +104,7 @@ function render() {
   $('claimStack').innerHTML = V.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : PENDING}</div></div>`).join('');
   $('bars').innerHTML = (st ? st.claims : []).map((c) => `<p><b>${c.id} · ${esc(c.name)}.</b> ${esc(c.bar[0].toUpperCase() + c.bar.slice(1))}.</p>`).join('') + '<p>Written down in <a href="CLAIMS.md">the page of claims</a> before the run that counts.</p>';
   const sl = st && st.seal;
-  $('sealLine').textContent = !sl ? 'Not sealed yet: the claims are on file, the seal comes before the run that counts.' : `Sealed on ${String(sl.sealed).slice(0, 10)} at ${String(sl.sealed).slice(11, 16)} UTC (seal ${sl.sha256.slice(0, 12)}).${sl.holds ? ' Every sealed file still matches.' : ' THE SEAL DOES NOT HOLD: ' + sl.wrong.join('; ') + '.'}`;
+  $('sealLine').textContent = !sl ? 'Not sealed yet: the claims are on file, the seal comes before the run that counts.' : `Sealed on ${String(sl.sealed).slice(0, 10)} at ${String(sl.sealed).slice(11, 16)} UTC (seal ${sl.sha256.slice(0, 12)}).${sl.holds ? ' Every sealed file still matches.' : ' THE SEAL DOES NOT HOLD: ' + sl.wrong.join('; ') + '.'}${sl.pushed ? ` GitHub's own clock has the sealed commit at ${String(sl.pushed.gateCreated).slice(11, 16)} UTC (gate run ${sl.pushed.gateRun}); the run that counts was sent to Kaggle after it, at ${String(sl.pushed.sentToKaggle).slice(11, 16)}.` : ''}`;
   $('trace').innerHTML = traceHTML();
   $('practiceStack').innerHTML = practiceHTML();
   const pr = st ? st.practice : [];
