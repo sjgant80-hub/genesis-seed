@@ -4642,8 +4642,8 @@
   "sealedAt": "2026-12-03T14:50:46.218Z",
   "round": 6696007,
   "due": "2026-12-03T15:20:30.000Z",
-  "dot": null,
-  "randomness": null
+  "dot": 1532216092,
+  "randomness": "4a2d7a958128d80f89c7f18c4cb74c17a79549a3cfdd757acc38b2d3e480a5d6"
  },
  "verdicts": [
   {

@@ -1,0 +1,11 @@
+{
+ "round": 6696007,
+ "randomness": "4a2d7a958128d80f89c7f18c4cb74c17a79549a3cfdd757acc38b2d3e480a5d6",
+ "signature": "9973b29c4f8b0454927f62365effb50570b92bf7ca5dae7808058b675db930fa22a7084252359cd5851aef317d9de932138b43e82b18d953ccea3e6938a65a13f5593a200ffc69fe1099bc21747297ebde44ea957d27e0036796ad8bfa4633e5",
+ "relays": [
+  "https://api.drand.sh",
+  "https://drand.cloudflare.com"
+ ],
+ "fetched": "2026-12-03T15:21:27.804Z",
+ "dot": 1532216092
+}
