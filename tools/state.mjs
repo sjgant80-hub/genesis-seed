@@ -6,6 +6,7 @@ import { problems, vote, want, plainly, form } from '../kernel/genesis.mjs';
 import { measure, verdicts, CLAIMS, BARS } from '../kernel/judge.mjs';
 import { check as sealCheck } from './seal.mjs';
 import { after, tuning } from './after.mjs';
+import { rates, checking, gpu } from '../kernel/cost.mjs';
 
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const short = (h) => (typeof h === 'string' ? h.slice(0, 12) : null);
@@ -39,6 +40,24 @@ function summary(rec, g) {
   };
 }
 
+// brochure(root, sealedRec) → the buyer's costs of checking a claim made this way, by the cost kernel, from the price
+// lock and facts on file and the times the records measured; with each figure's source, so the page can cite it
+function brochure(root, sealedRec) {
+  const lp = join(root, 'data', 'prices.lock.json'), fp = join(root, 'data', 'facts.json');
+  if (!existsSync(lp) || !existsSync(fp)) return null;
+  const lock = json(lp), facts = json(fp), r = rates(lock);
+  const quota = (facts.entries || []).find((e) => e.id === 'kaggle-free-gpu-quota');
+  const words = readFileSync(join(root, 'CLAIMS.md'), 'utf8').split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+  const t = tuning(root), tuneSeconds = t.runs.reduce((a, x) => a + x.seconds, 0);
+  const cite = (id) => { const e = (lock.entries || []).find((x) => x.id === id); return e ? { source: e.source, checked: e.checked || null, quote: e.quote || null } : null; };
+  return {
+    rates: r, claimsWords: words, check: r.ok ? checking(words, r) : null,
+    gpu: quota && sealedRec ? gpu({ run: sealedRec.seconds, tuning: tuneSeconds }, quota.hours) : null,
+    quota: quota ? { hours: quota.hours, seen: quota.seen } : null,
+    sources: { wage: cite('uk-national-living-wage'), median: cite('ons-ashe-2025-median-hourly'), reading: cite('brysbaert-2019-reading-rate') },
+  };
+}
+
 export function state(root = '.') {
   const g = json(join(root, 'genome.json'));
   const seal = existsSync(join(root, 'SEAL.json')) ? json(join(root, 'SEAL.json')) : null;
@@ -56,7 +75,7 @@ export function state(root = '.') {
   return {
     v: 'genesis-seed/state/1', genome: g, claims: CLAIMS, bars: BARS,
     seal: seal ? { sha256: seal.sha256, sealed: seal.sealed, holds: wrong.length === 0, wrong, pushed: seal.pushed || null } : null,
-    practice, sealed, tuning: tuning(root),
+    practice, sealed, tuning: tuning(root), brochure: brochure(root, sealedRec),
     verdicts: sealed ? sealed.verdicts : verdicts({ ok: false, why: seal ? 'the sealed run is not on file yet' : 'not sealed yet: the claims are written, the run that counts has not been made' }),
   };
 }

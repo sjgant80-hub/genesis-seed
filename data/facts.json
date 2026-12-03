@@ -1,0 +1,13 @@
+{
+ "v": "genesis-seed/facts/1",
+ "why": "facts the brochure uses that are not prices: each says where it was seen",
+ "entries": [
+  {
+   "id": "kaggle-free-gpu-quota",
+   "hours": 30,
+   "per": "week",
+   "what": "Kaggle's free GPU allowance for one account, in hours a week",
+   "seen": "the Kaggle account settings page (\"Kaggle GPU 13:51 / 30 hrs\"), read 2026-12-03"
+  }
+ ]
+}

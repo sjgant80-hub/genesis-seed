@@ -122,14 +122,6 @@ function lineOf() {
   return ` In practice, cousins that started weak (about ${Math.round(start(lo) * 100)}% right, dot ${lo.dot}) agreed mostly on wrong answers: ${pct(lo.measured.keptPrecision)} of what they kept was right, and teaching themselves helped nothing. From a strong start (about ${Math.round(start(hi) * 100)}%, dot ${hi.dot}), ${pct(hi.measured.keptPrecision)} was right.`;
 }
 
-// what the money person needs: the counted run's time, the tuning's time, and what else measuring needs
-function costLine() {
-  const st = S.state, t = st && st.tuning, r = st && st.sealed;
-  const run = r && r.seconds ? `The run that counts took ${Math.round(r.seconds / 60)} minutes on one free graphics card.` : 'The cost is graphics-card time.';
-  const tune = t ? ` Getting the settings right took ${t.gpuHours} more graphics-card hours of practice and sizing (${t.runs.length} runs), also free, and one night of the builder's time.` : '';
-  return `${run}${tune} Besides the ${st ? st.genome.skill.labelled : 800} marked sums, measuring needs checked answers too: ${r ? r.measured.n : 1000} unseen sums here.`;
-}
-
 // read this before you cite it: what the run shows and does not, worked out from its record after it was made
 function beforeCiteHTML() {
   const st = S.state, r = st && st.sealed, a = r && r.after;
@@ -172,17 +164,49 @@ function tunedHTML() {
   return `<p>Before the seal: ${prac} practice runs and ${jobs} sizing runs (${sizes.length} sizes), ${t.gpuHours} graphics-card hours. Along the way the sums were turned to be written backwards, a fault in how the trainer packed sums was found and fixed, the marked sums went from 400 to 800 because 400 failed and 1,000 left nothing to learn, and the two growth bars were set from practice. Each change was written down, dated by its commit, before the next run: <a href="CLAIMS.md">the page of claims</a>. Where the loop stops working between about 12% and 82% right was never found.</p>` + t.runs.map(row).join('');
 }
 
+// THE BROCHURE: what a firm would buy is the method this page shows, done on its own AI claim. Every number below comes
+// from data/state.json (the cost kernel, kernel/cost.mjs, on the price lock and the records); our price is nowhere.
 function forWhom() {
   const st = S.state, P = (b, t) => `<p><b>${b}</b> ${esc(t)}</p>`;
-  const done = st && st.sealed && ok(st.sealed);
-  const passed = (id) => done && (st.sealed.verdicts.find((v) => v.id === id) || {}).pass === true;
+  const r = st && st.sealed, done = r && ok(r), n = done ? r.verdicts.length : 7;
   return [
-    P('For whoever runs the work.', 'A model you grow from a file you hold, in under two hours on one graphics card. No paid account and no per-seat fee: this run used a free Kaggle account; any machine with a suitable graphics card will do.'),
-    P('For the money person.', costLine()),
-    P('For the technology lead.', 'Two short checked files (the law and the judge) and one trainer. Every reply is published; your browser re-marks them with the same code.'),
-    P('For whoever carries the risk.', `Agreement can still be wrong.${lineOf()} The judge counts how many kept answers were right, and the clone arm shows what happens when there is no diversity.`),
-    P('The case for the board.', done ? (passed('S1') && passed('S2') ? 'A research result, not a product. On two-digit sums, five small models grown from one file taught each other from their agreed answers, and beat more passes over the same 800 marked sums; here that was worth about 200 more marked sums. Whether it carries to your work is untested.' : 'On this run the claims that say they teach each other did not all pass. Do not build on the ones in red.') : 'When the run that counts is on file, this says what it showed, pass or fail.'),
-    P('How to roll it out.', 'Untested beyond this page. It would suit a job where answers are cheap to check but dear to mark by hand. Grow several cousins from different dots; first check each is already mostly right on its own (here it failed at about 12% and worked from 82%; between, nobody knows). Keep only what most agree on, test on cases they never saw, and deploy one cousin: after the loop each one alone was as good as the five.'),
+    P('In one breath.', 'A vendor, or your own team, says a model, an agent or an upgrade does something. We write that down with you as pass-or-fail claims before any run, seal the files, run it once, and publish every reply with a judge anyone can run.'),
+    P('This page is the worked example.', `${n} claims written first, one sealed run, every reply public, the judge in your browser, the grown models released, the job public on Kaggle, and the failures of practice kept in red.`),
+    P('For the chief executive.', 'You stop buying AI on a demo. Each claim a supplier or your own team makes arrives as a written test with a public verdict, and a claim that fails stays in view, in red.'),
+    P('For the finance director.', 'Spend can be tied to results: every claim has a written pass mark and a verdict before anyone argues about it. Checking one costs a reviewer minutes, not a re-run; the next box works it out.'),
+    P('For operations.', 'An upgrade becomes a decision with evidence: the new version against the old on the same sealed questions, with the run log and the times kept by GitHub and Kaggle, not by the supplier.'),
+    P('For the technology lead.', 'Small parts you can read: a pure judge, tested by planting bugs in it on every change; one trainer; the record. Your engineers can re-run everything, or only re-judge it in seconds.'),
+    P('For security and data protection.', 'Nothing has to leave your building. The run can be made on your own machines and the judge runs in a browser against files you hold. Public Kaggle is for public data only.'),
+    P('For the teams.', 'People check results instead of re-doing them. The judge says in plain words what passed, what failed and why, and the page shows where a number came from.'),
+  ].join('');
+}
+
+// what checking a claim made this way costs you, from the cost kernel's numbers in the state
+function buyCost() {
+  const st = S.state, b = st && st.brochure;
+  if (!b || !b.check || !b.gpu) return 'When the figures are on file, the cost of checking a claim is worked out here.';
+  // each figure links its own source: the web address inside the source line (a citation carries its DOI)
+  const url = (x) => (x && typeof x.source === 'string' ? (x.source.match(/https?:\/\/\S+/) || [null])[0] : null);
+  const c = b.check, g = b.gpu, src = b.sources || {}, a = (x, label) => (url(x) ? `<a href="${esc(url(x))}">${label}</a>` : label);
+  const P = (h, t) => `<p><b>${h}</b> ${t}</p>`;
+  return [
+    P('Reading the claims.', `This page's claims run to ${c.words.toLocaleString('en-GB')} words: about ${c.minutes} minutes at ${b.rates.wpm} words a minute (${a(src.reading, 'Brysbaert, 2019')}). At the ${a(src.wage, 'National Living Wage')} (£${b.rates.wage.toFixed(2)} an hour) that is £${c.atFloor.toFixed(2)} of a reviewer's time; at the ${a(src.median, 'ONS median')} (£${b.rates.median.toFixed(2)}), £${c.atMedian.toFixed(2)}.`),
+    P('Judging it again.', 'Seconds of your browser, timed on your own machine when you press the button above.'),
+    P('Re-making it.', `The run that counts took ${g.minutes.run} minutes of one graphics card; practice and sizing took ${(g.minutes.tuning / 60).toFixed(1)} hours more. Together, ${g.hours} hours: ${g.fits ? 'inside' : 'over'} Kaggle's free allowance of ${g.quotaHours} hours a week (seen on the account's settings page).`),
+    P('Against what you do now.', 'A benchmark you cannot re-run leaves two choices: trust it, or rebuild the test yourself. Done this way, the test, the run and the judge are already published, so checking is the reading and the button.'),
+    P('Our price.', 'Not on this page. Terms are agreed per deployment, in each deployment\'s agreement.'),
+  ].join('');
+}
+
+// the risks, answered straight, and the case for the board
+function buyRisk() {
+  const P = (h, t) => `<p><b>${h}</b> ${esc(t)}</p>`;
+  return [
+    P('It proves only what is written down.', 'A narrow claim gives a narrow proof. Here: one skill, adding numbers up to 99. Writing claims that matter to you is the real work, and it comes first.'),
+    P('Practice can steer a result.', 'Settings tuned before the seal can be chosen to pass. The answer is the one used here: every change is written down, dated, before the next run, and listed on the page.'),
+    P('One sealed run is one run.', 'It is not a proof that a re-run would agree. Two practice runs on the same settings went the same way here; a firm can ask for more sealed runs.'),
+    P('It can fail in public.', 'That is the point. A failed claim stays red on the page, as the practice runs do here.'),
+    P('The case for the board.', 'On this page the method caught its own builder: a fault in the trainer, a false sentence and headlines stronger than the data were found and fixed before anyone relied on them. Ask for the next AI claim you buy to come this way.'),
   ].join('');
 }
 
@@ -205,6 +229,8 @@ function render() {
   const pr = st ? st.practice : [];
   $('practiceLine').textContent = pr.length ? `Practice runs on file, never counted: ${pr.map((r) => `dot ${r.dot}${ok(r) ? ` (together ${r.measured.round0} → ${lastRight(r.measured, 'cousins')} of ${r.measured.n})` : ''}`).join('; ')}.` : 'No practice run is on file yet.';
   $('forWhom').innerHTML = forWhom();
+  $('buyCost').innerHTML = buyCost();
+  $('buyRisk').innerHTML = buyRisk();
   $('runAgain').textContent = ['git clone https://github.com/sjgant80-hub/genesis-seed', 'cd genesis-seed', 'node --test', `python py/genesis_seed.py --dot ${st ? st.genome.dot : 20261202} --out grown`].join('\n');
   const n = (p) => V.filter((v) => v.pass === p).length;
   $('facet').innerHTML = st && st.sealed ? `${n(true)} of ${V.length} claims passed · ${n(false)} failed · hover or tap a face to read its claim` : 'The claims are written. The run that counts is still to come.';
@@ -216,13 +242,14 @@ async function rejudge() {
   const out = $('rejudgeOut'), st = S.state, sh = shown();
   if (!st || !sh) { out.innerHTML = 'There is no run on file yet, so there is nothing to judge.'; return; }
   out.innerHTML = 'Fetching every reply…';
+  const t0 = (typeof performance !== 'undefined' ? performance : Date).now();
   const path = sh.practice ? `data/practice/${sh.run.dot}/record.json` : `data/runs/${sh.run.dot}/record.json`;
   const [g, rec] = await Promise.all([getJSON('genome.json'), getJSON(path)]);
   if (!g || !rec) { out.innerHTML = '<span class="fail">Could not fetch the record.</span>'; return; }
   // a practice run is judged by the genome it was grown from (the record carries it); the run that counts, only by genome.json
   const again = JUDGE.verdicts(JUDGE.measure(rec, sh.practice && rec.genome ? rec.genome : g)), page = sh.run.verdicts;
   const same = again.every((v, i) => page[i] && page[i].id === v.id && page[i].pass === v.pass && page[i].result === v.result);
-  out.innerHTML = `<span class="pass">Judged again here.</span> ${sh.practice ? 'Practice run (never counted). ' : ''}${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'not ruled on'}`).join(', ')}. ` + (same ? 'That is what this page says.' : '<span class="fail">That is NOT what this page says.</span>');
+  out.innerHTML = `<span class="pass">Judged again here.</span> ${sh.practice ? 'Practice run (never counted). ' : ''}${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'not ruled on'}`).join(', ')}. ` + (same ? 'That is what this page says.' : '<span class="fail">That is NOT what this page says.</span>') + ` It took ${(((typeof performance !== 'undefined' ? performance : Date).now() - t0) / 1000).toFixed(1)} seconds here.`;
 }
 
 // Try the vote: the seed's own vote on what you type.

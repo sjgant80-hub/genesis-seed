@@ -4577,6 +4577,51 @@
    "kaggleJob": "https://www.kaggle.com/code/simongant/genesis-run-20261202"
   }
  },
+ "brochure": {
+  "rates": {
+   "ok": true,
+   "wage": 12.71,
+   "median": 19.67,
+   "wpm": 238
+  },
+  "claimsWords": 2121,
+  "check": {
+   "words": 2121,
+   "minutes": 8.9,
+   "atFloor": 1.89,
+   "atMedian": 2.92
+  },
+  "gpu": {
+   "minutes": {
+    "run": 80,
+    "tuning": 617
+   },
+   "hours": 11.62,
+   "quotaHours": 30,
+   "fits": true
+  },
+  "quota": {
+   "hours": 30,
+   "seen": "the Kaggle account settings page (\"Kaggle GPU 13:51 / 30 hrs\"), read 2026-12-03"
+  },
+  "sources": {
+   "wage": {
+    "source": "https://www.gov.uk/government/news/national-living-wage-increases-to-1271-per-hour",
+    "checked": "2026-09-29",
+    "quote": "National Living Wage (21 and over) £12.71"
+   },
+   "median": {
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2025",
+    "checked": "2026-09-29",
+    "quote": "Median hourly earnings (excluding overtime) for full-time employees were £19.67 an hour in April 2025"
+   },
+   "reading": {
+    "source": "Brysbaert, M. (2019). How many words do we read per minute? A review and meta-analysis of reading rate. Journal of Memory and Language, 109, 104047. https://doi.org/10.1016/j.jml.2019.104047",
+    "checked": "2026-10-30",
+    "quote": "the average silent reading rate for adults in English is 238 words per minute (wpm) for non-fiction and 260 wpm for fiction"
+   }
+  }
+ },
  "verdicts": [
   {
    "id": "G1",
