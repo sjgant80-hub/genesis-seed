@@ -1,0 +1,21 @@
+{
+ "v": "genesis-seed/seal/round2",
+ "files": {
+  "round2/genome.json": "388600c154e7fa21860d889ea815e80c8f58e3ce18c4d15f2db0f9d9a833e8a0",
+  "round2/CLAIMS.md": "78d5a01896fc91ca56692d43534082fbe91c77b69fd7246ab7b8faf2837c7e8d",
+  "kernel/genesis.mjs": "cc5fd053778d144a67985b7bffe135353f5f3ecafc890f36941adbed4e35d655",
+  "kernel/judge.mjs": "9058c5c278c34885e8b8d277f1e46bb528c535e868c0d00a36b0573d6e59a657",
+  "kernel/beacon.mjs": "964c48b7e4d825aad8df29754d09dbb9b21008ed92065a24739a53d188bcabb4",
+  "py/genesis_seed.py": "a8f7cc073169eecbf87b783aedf079cb2e3ab84e9a6b018732ff172fa5359b62",
+  "tools/seal2.mjs": "0f4d46b703de5ab2a917f1fe4040b71d87e9e4fa7ce6b1693caef0612a842905"
+ },
+ "sha256": "b52c0a9e5e162e6e31e63b64ecd56f4cea4f0f2b2d246bc71f28850cc2d7a588",
+ "sealed": "2026-12-03T14:50:46.218Z",
+ "beacon": {
+  "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+  "name": "drand, default chain (the League of Entropy)",
+  "round": 6696007,
+  "due": "2026-12-03T15:20:30.000Z",
+  "latestWhenSealed": 6695947
+ }
+}
