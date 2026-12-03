@@ -34,7 +34,7 @@ function growHTML() {
   if (!sh) return 'Not grown yet.';
   const r = sh.run, m = r.measured, label = sh.practice ? `Practice run, dot ${r.dot}, never counted.` : `The run that counts, dot ${r.dot}.`;
   return `<div class="srow"><div class="d">·</div><div class="nm"><b>${esc(label)}</b><span>${esc(r.machine ? r.machine.device : '')}${r.seconds ? ` · ${Math.round(r.seconds / 60)} minutes in all` : ''}${r.vocab ? ` · ${r.vocab} characters` : ''}</span></div></div>`
-    + r.grown.map((c, i) => `<div class="srow"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>Cousin ${i + 1}</b><span>${esc(c.params != null ? c.params.toLocaleString('en-GB') : '?')} weights · the miss fell from ${esc(c.first)} to ${esc(c.last)} · ${esc(c.bitsPerChar)} bits a character on unseen stories${ok(r) ? ` · ${m.base[i]} of ${m.n} unseen sums right before teaching itself` : ''}</span></div></div>`).join('');
+    + r.grown.map((c, i) => `<div class="srow"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>Cousin ${i + 1}</b><span>${esc(c.params != null ? c.params.toLocaleString('en-GB') : '?')} weights · the miss fell from ${esc(c.first)} to ${esc(c.last)} · ${esc(c.bitsPerChar)} bits a character on unseen stories${ok(r) ? ` · ${m.base[i]} of ${m.n} unseen sums right before teaching itself (an answer at all on ${m.formedBase[i]})` : ''}</span></div></div>`).join('');
 }
 const samplesHTML = () => { const sh = shown(); return sh ? sh.run.grown.map((c, i) => `<p><b>Cousin ${i + 1}</b></p><div class="voice">${esc(c.sample)}</div>`).join('') : 'When a run is on file, each cousin\'s first story is shown here, as it wrote it.'; };
 
@@ -56,6 +56,20 @@ function rewriteHTML() {
   if (!sh) return 'When a run is on file, each round\'s weights are shown here: their fingerprint, and how far they moved.';
   const m = sh.run.measured;
   return (sh.practice ? '<p>Practice run, never counted.</p>' : '') + Object.entries(sh.run.rewrite).map(([arm, rs]) => `<p><b>${esc(arm)}</b></p>` + rs.map((r, k) => `<div class="srow"><div class="d">R${r.round}</div><div class="nm"><b>${esc(r.weights || '—')}</b><span>${r.moved != null ? `the first mind's weights moved ${esc(pct(r.moved))} from the round before` : ''}${ok(sh.run) ? ` · together right on ${m.arms[arm][k].right} of ${m.n} unseen sums` : ''}</span></div></div>`).join('')).join('');
+}
+
+// what each practice run showed, worked out from its record: never counted, kept because each one changed the next
+const span = (xs) => { const a = Math.min(...xs), b = Math.max(...xs); return a === b ? `${a}` : `${a} to ${b}`; };
+function practiceHTML() {
+  const pr = (S.state && S.state.practice) || [];
+  if (!pr.length) return 'No practice run is on file yet.';
+  return pr.map((r) => {
+    const m = r.measured, how = r.form === 'backwards' ? 'sums written backwards, units first' : 'sums written plainly';
+    const body = ok(r)
+      ? `each grown cousin right on ${span(m.base)} of ${m.n} unseen sums, and wrote an answer at all on ${span(m.formedBase)} · of the answers the cousins kept, ${m.keptRight} of ${m.keptAll} were right (${pct(m.keptPrecision)}) · together ${m.round0} → ${lastRight(m, 'cousins')} after ${m.rounds} rounds; training as long on the marked sums alone ${lastRight(m, 'more steps, no new answers')}; clones ${lastRight(m, 'clones')}`
+      : esc(m ? m.why : 'does not read');
+    return `<div class="srow"><div class="d">${esc(r.dot)}</div><div class="nm"><b>Practice dot ${esc(r.dot)} · ${esc(how)}</b><span>${body}</span></div></div>`;
+  }).join('') + '<p>What each one changed, and why, is written down with its date in <a href="CLAIMS.md">the page of claims</a>, before the next run started.</p>';
 }
 
 function traceHTML() {
@@ -91,6 +105,7 @@ function render() {
   const sl = st && st.seal;
   $('sealLine').textContent = !sl ? 'Not sealed yet: the claims are on file, the seal comes before the run that counts.' : `Sealed on ${String(sl.sealed).slice(0, 10)} at ${String(sl.sealed).slice(11, 16)} UTC (seal ${sl.sha256.slice(0, 12)}).${sl.holds ? ' Every sealed file still matches.' : ' THE SEAL DOES NOT HOLD: ' + sl.wrong.join('; ') + '.'}`;
   $('trace').innerHTML = traceHTML();
+  $('practiceStack').innerHTML = practiceHTML();
   const pr = st ? st.practice : [];
   $('practiceLine').textContent = pr.length ? `Practice runs on file, never counted: ${pr.map((r) => `dot ${r.dot}${ok(r) ? ` (together ${r.measured.round0} → ${lastRight(r.measured, 'cousins')} of ${r.measured.n})` : ''}`).join('; ')}.` : 'No practice run is on file yet.';
   $('forWhom').innerHTML = forWhom();
@@ -108,7 +123,8 @@ async function rejudge() {
   const path = sh.practice ? `data/practice/${sh.run.dot}/record.json` : `data/runs/${sh.run.dot}/record.json`;
   const [g, rec] = await Promise.all([getJSON('genome.json'), getJSON(path)]);
   if (!g || !rec) { out.innerHTML = '<span class="fail">Could not fetch the record.</span>'; return; }
-  const again = JUDGE.verdicts(JUDGE.measure(rec, g)), page = sh.run.verdicts;
+  // a practice run is judged by the genome it was grown from (the record carries it); the run that counts, only by genome.json
+  const again = JUDGE.verdicts(JUDGE.measure(rec, sh.practice && rec.genome ? rec.genome : g)), page = sh.run.verdicts;
   const same = again.every((v, i) => page[i] && page[i].id === v.id && page[i].pass === v.pass && page[i].result === v.result);
   out.innerHTML = `<span class="pass">Judged again here.</span> ${sh.practice ? 'Practice run (never counted). ' : ''}${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'not ruled on'}`).join(', ')}. ` + (same ? 'That is what this page says.' : '<span class="fail">That is NOT what this page says.</span>');
 }

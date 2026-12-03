@@ -1,0 +1,29 @@
+[      2s] food {'train': {'bytes': 24000000, 'sha256': 'cdb5b0b3db00a61ec35f106e9e6b1c619e8349e3d2429a5a096280995254afc7'}, 'heldOut': {'bytes': 1000000, 'sha256': 'dbe7c92c1ee6454d903416730e3aea544bf15dd21c2ccb5ce12b466940448f6b'}}
+[     10s] vocabulary 78 characters · stories 23638725 characters · held out 984796
+[    370s] cousin 0: 6000 steps in 360s · first loss 4.4277 · last 0.6304
+[    382s] cousin 0 grown: 10726656 weights · 0.9672 bits a character · 0 of 1000 held-out sums right
+[    738s] cousin 1: 6000 steps in 356s · first loss 4.4224 · last 0.6308
+[    749s] cousin 1 grown: 10726656 weights · 0.9686 bits a character · 13 of 1000 held-out sums right
+[   1106s] cousin 2: 6000 steps in 357s · first loss 4.3589 · last 0.6355
+[   1117s] cousin 2 grown: 10726656 weights · 0.9708 bits a character · 0 of 1000 held-out sums right
+[   1472s] cousin 3: 6000 steps in 355s · first loss 4.446 · last 0.6669
+[   1483s] cousin 3 grown: 10726656 weights · 0.968 bits a character · 0 of 1000 held-out sums right
+[   1841s] cousin 4: 6000 steps in 357s · first loss 4.3528 · last 0.6267
+[   1851s] cousin 4 grown: 10726656 weights · 0.97 bits a character · 0 of 1000 held-out sums right
+[   2101s] cousins round 1: kept 8 · cousin 0 right on 7 of 1000 held-out sums
+[   2350s] cousins round 2: kept 32 · cousin 0 right on 13 of 1000 held-out sums
+[   2597s] cousins round 3: kept 74 · cousin 0 right on 23 of 1000 held-out sums
+[   2846s] cousins round 4: kept 184 · cousin 0 right on 23 of 1000 held-out sums
+[   2896s] clones round 1: kept 949 · cousin 0 right on 9 of 1000 held-out sums
+[   2945s] clones round 2: kept 2302 · cousin 0 right on 10 of 1000 held-out sums
+[   2995s] clones round 3: kept 3360 · cousin 0 right on 14 of 1000 held-out sums
+[   3044s] clones round 4: kept 3785 · cousin 0 right on 12 of 1000 held-out sums
+[   3294s] cousins+anchor round 1: kept 8 · cousin 0 right on 7 of 1000 held-out sums
+[   3543s] cousins+anchor round 2: kept 30 · cousin 0 right on 15 of 1000 held-out sums
+[   3791s] cousins+anchor round 3: kept 72 · cousin 0 right on 20 of 1000 held-out sums
+[   4038s] cousins+anchor round 4: kept 163 · cousin 0 right on 23 of 1000 held-out sums
+[   4280s] more steps, no new answers round 1: kept 0 · cousin 0 right on 1 of 1000 held-out sums
+[   4521s] more steps, no new answers round 2: kept 0 · cousin 0 right on 0 of 1000 held-out sums
+[   4760s] more steps, no new answers round 3: kept 0 · cousin 0 right on 0 of 1000 held-out sums
+[   5001s] more steps, no new answers round 4: kept 0 · cousin 0 right on 1 of 1000 held-out sums
+[   5001s] done · record written /kaggle/working/genesis/103/record.json

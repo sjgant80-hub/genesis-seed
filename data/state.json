@@ -264,6 +264,13 @@
      48
     ],
     "round0": 54,
+    "formedBase": [
+     763,
+     960,
+     845,
+     898,
+     989
+    ],
     "arms": {
      "cousins": [
       {
@@ -274,6 +281,13 @@
         51,
         41,
         49
+       ],
+       "formed": [
+        809,
+        958,
+        921,
+        919,
+        982
        ],
        "kept": 367,
        "dropped": 0,
@@ -288,6 +302,13 @@
         40,
         43
        ],
+       "formed": [
+        885,
+        965,
+        959,
+        939,
+        981
+       ],
        "kept": 791,
        "dropped": 0,
        "right": 36
@@ -300,6 +321,13 @@
         38,
         37,
         40
+       ],
+       "formed": [
+        962,
+        986,
+        963,
+        954,
+        991
        ],
        "kept": 1206,
        "dropped": 0,
@@ -314,6 +342,13 @@
         27,
         35
        ],
+       "formed": [
+        983,
+        975,
+        985,
+        950,
+        992
+       ],
        "kept": 1694,
        "dropped": 0,
        "right": 28
@@ -325,6 +360,9 @@
        "perModel": [
         28
        ],
+       "formed": [
+        827
+       ],
        "kept": 3062,
        "dropped": 0,
        "right": 28
@@ -333,6 +371,9 @@
        "round": 2,
        "perModel": [
         27
+       ],
+       "formed": [
+        862
        ],
        "kept": 3346,
        "dropped": 0,
@@ -343,6 +384,9 @@
        "perModel": [
         20
        ],
+       "formed": [
+        905
+       ],
        "kept": 3603,
        "dropped": 0,
        "right": 20
@@ -351,6 +395,9 @@
        "round": 4,
        "perModel": [
         19
+       ],
+       "formed": [
+        932
        ],
        "kept": 3754,
        "dropped": 0,
@@ -367,6 +414,13 @@
         44,
         50
        ],
+       "formed": [
+        822,
+        965,
+        926,
+        916,
+        977
+       ],
        "kept": 314,
        "dropped": 53,
        "right": 50
@@ -379,6 +433,13 @@
         36,
         38,
         46
+       ],
+       "formed": [
+        863,
+        959,
+        934,
+        926,
+        980
        ],
        "kept": 606,
        "dropped": 85,
@@ -393,6 +454,13 @@
         37,
         37
        ],
+       "formed": [
+        894,
+        964,
+        959,
+        947,
+        985
+       ],
        "kept": 911,
        "dropped": 130,
        "right": 30
@@ -405,6 +473,13 @@
         34,
         29,
         38
+       ],
+       "formed": [
+        937,
+        977,
+        958,
+        946,
+        990
        ],
        "kept": 1248,
        "dropped": 184,
@@ -421,6 +496,13 @@
         50,
         46
        ],
+       "formed": [
+        779,
+        945,
+        887,
+        936,
+        982
+       ],
        "right": 55
       },
       {
@@ -431,6 +513,13 @@
         54,
         38,
         49
+       ],
+       "formed": [
+        769,
+        949,
+        863,
+        898,
+        984
        ],
        "right": 46
       },
@@ -443,6 +532,13 @@
         31,
         52
        ],
+       "formed": [
+        805,
+        938,
+        884,
+        850,
+        981
+       ],
        "right": 48
       },
       {
@@ -453,6 +549,13 @@
         56,
         45,
         44
+       ],
+       "formed": [
+        793,
+        953,
+        878,
+        875,
+        987
        ],
        "right": 59
       }
@@ -757,6 +860,13 @@
      0
     ],
     "round0": 1,
+    "formedBase": [
+     46,
+     43,
+     9,
+     30,
+     5
+    ],
     "arms": {
      "cousins": [
       {
@@ -767,6 +877,13 @@
         13,
         13,
         13
+       ],
+       "formed": [
+        361,
+        69,
+        175,
+        289,
+        205
        ],
        "kept": 80,
        "dropped": 0,
@@ -781,6 +898,13 @@
         15,
         26
        ],
+       "formed": [
+        495,
+        219,
+        209,
+        358,
+        299
+       ],
        "kept": 145,
        "dropped": 0,
        "right": 48
@@ -793,6 +917,13 @@
         19,
         20,
         38
+       ],
+       "formed": [
+        399,
+        277,
+        201,
+        291,
+        328
        ],
        "kept": 297,
        "dropped": 0,
@@ -807,6 +938,13 @@
         20,
         35
        ],
+       "formed": [
+        399,
+        326,
+        202,
+        315,
+        274
+       ],
        "kept": 580,
        "dropped": 0,
        "right": 41
@@ -818,6 +956,9 @@
        "perModel": [
         9
        ],
+       "formed": [
+        226
+       ],
        "kept": 2267,
        "dropped": 0,
        "right": 9
@@ -826,6 +967,9 @@
        "round": 2,
        "perModel": [
         11
+       ],
+       "formed": [
+        267
        ],
        "kept": 3748,
        "dropped": 0,
@@ -836,6 +980,9 @@
        "perModel": [
         10
        ],
+       "formed": [
+        291
+       ],
        "kept": 3889,
        "dropped": 0,
        "right": 10
@@ -844,6 +991,9 @@
        "round": 4,
        "perModel": [
         13
+       ],
+       "formed": [
+        323
        ],
        "kept": 3948,
        "dropped": 0,
@@ -860,6 +1010,13 @@
         10,
         9
        ],
+       "formed": [
+        432,
+        68,
+        168,
+        332,
+        191
+       ],
        "kept": 71,
        "dropped": 9,
        "right": 44
@@ -872,6 +1029,13 @@
         26,
         17,
         18
+       ],
+       "formed": [
+        532,
+        178,
+        249,
+        432,
+        280
        ],
        "kept": 94,
        "dropped": 11,
@@ -886,6 +1050,13 @@
         33,
         22
        ],
+       "formed": [
+        495,
+        301,
+        252,
+        472,
+        285
+       ],
        "kept": 176,
        "dropped": 22,
        "right": 56
@@ -898,6 +1069,13 @@
         22,
         40,
         21
+       ],
+       "formed": [
+        510,
+        370,
+        226,
+        476,
+        322
        ],
        "kept": 351,
        "dropped": 51,
@@ -914,6 +1092,13 @@
         0,
         0
        ],
+       "formed": [
+        69,
+        68,
+        6,
+        65,
+        4
+       ],
        "right": 3
       },
       {
@@ -924,6 +1109,13 @@
         1,
         0,
         0
+       ],
+       "formed": [
+        61,
+        42,
+        15,
+        13,
+        11
        ],
        "right": 2
       },
@@ -936,6 +1128,13 @@
         0,
         0
        ],
+       "formed": [
+        66,
+        50,
+        11,
+        26,
+        12
+       ],
        "right": 2
       },
       {
@@ -946,6 +1145,13 @@
         1,
         0,
         0
+       ],
+       "formed": [
+        56,
+        40,
+        11,
+        46,
+        14
        ],
        "right": 2
       }
@@ -1075,6 +1281,602 @@
       "73",
       "w yl3",
       "73"
+     ]
+    ]
+   }
+  },
+  {
+   "dot": 103,
+   "form": "backwards",
+   "machine": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16"
+   },
+   "seconds": 5001,
+   "vocab": 78,
+   "food": {
+    "train": {
+     "bytes": 24000000,
+     "sha256": "cdb5b0b3db00a61ec35f106e9e6b1c619e8349e3d2429a5a096280995254afc7"
+    },
+    "heldOut": {
+     "bytes": 1000000,
+     "sha256": "dbe7c92c1ee6454d903416730e3aea544bf15dd21c2ccb5ce12b466940448f6b"
+    }
+   },
+   "grown": [
+    {
+     "cousin": 0,
+     "params": 10726656,
+     "bitsPerChar": 0.9672,
+     "first": 4.4277,
+     "last": 0.6304,
+     "weights": "928808fc55fe",
+     "sample": "Once upon a time, there was a little boy named Tim. Tim was a proud boy who liked to walk along his advice. One day, he saw a big hole in the park. The boy went up to the hole, and stopped little boy. The boy was surprised and he wanted to take a look. He asked the park to help his new friend. The park thought it w"
+    },
+    {
+     "cousin": 1,
+     "params": 10726656,
+     "bitsPerChar": 0.9686,
+     "first": 4.4224,
+     "last": 0.6308,
+     "weights": "1514a00132e6",
+     "sample": "Once upon a time in a small village, there was a sunny day. The sunflower was very wet. Every day, the sunflower would go on a funny spot and play with his friends.\nOne day, a little bird came to the farm. The bird wanted to fly, so she asked him to help him. The bird said, \"I can help you fly, but I can help you s"
+    },
+    {
+     "cousin": 2,
+     "params": 10726656,
+     "bitsPerChar": 0.9708,
+     "first": 4.3589,
+     "last": 0.6355,
+     "weights": "20eca0a5ba14",
+     "sample": "Once upon a time, there was a little bunny named Billy. Billy loved to watch all the jungles all day. He wanted to buy something new and be happy. He hoped she would stay and watch it go away.\nSoon, the wind blew away the stranger away. The tower was happy and the watch was happy too. They all sat down and sang a s"
+    },
+    {
+     "cousin": 3,
+     "params": 10726656,
+     "bitsPerChar": 0.968,
+     "first": 4.446,
+     "last": 0.6669,
+     "weights": "a77f41a3c4ce",
+     "sample": "Once upon a time, there was a gray cat. The cat loved to play and jump with her friends. One day, the cat saw a cat and wanted to play. The cat said, \"Hello, cat! Do you like your cat?\" The cat nodded and said, \"Yes, please.\" The cat played with the cat and had a lot of fun. They had a fun day at the park.\n\n\nOne da"
+    },
+    {
+     "cousin": 4,
+     "params": 10726656,
+     "bitsPerChar": 0.97,
+     "first": 4.3528,
+     "last": 0.6267,
+     "weights": "498859bb79ce",
+     "sample": "Once upon a time, there was a big mill. In the way, there was a little boy named Tim. Tim loved to play with his ball. He had a big toy box that he could eat. Tim would value to play with the ball. They played together and had lots of fun.\nOne day, a big bear came to the tree and saw Tim. The bear was glad that he "
+    }
+   ],
+   "rewrite": {
+    "cousins": [
+     {
+      "round": 1,
+      "weights": "5fb4edb49eca",
+      "moved": 0.057374
+     },
+     {
+      "round": 2,
+      "weights": "1f6be443d9bf",
+      "moved": 0.059953
+     },
+     {
+      "round": 3,
+      "weights": "4ccf9f28559e",
+      "moved": 0.060092
+     },
+     {
+      "round": 4,
+      "weights": "4f6dbbc19b53",
+      "moved": 0.059718
+     }
+    ],
+    "clones": [
+     {
+      "round": 1,
+      "weights": "0db9866bd6f8",
+      "moved": 0.071268
+     },
+     {
+      "round": 2,
+      "weights": "506d23cf6ac4",
+      "moved": 0.064114
+     },
+     {
+      "round": 3,
+      "weights": "f639f23d47df",
+      "moved": 0.061397
+     },
+     {
+      "round": 4,
+      "weights": "d11d2290c9a9",
+      "moved": 0.059952
+     }
+    ],
+    "cousins+anchor": [
+     {
+      "round": 1,
+      "weights": "bd4776073fa7",
+      "moved": 0.057374
+     },
+     {
+      "round": 2,
+      "weights": "30ac9a3bddd0",
+      "moved": 0.060039
+     },
+     {
+      "round": 3,
+      "weights": "60c495e9886f",
+      "moved": 0.059814
+     },
+     {
+      "round": 4,
+      "weights": "dc9b6ee73cf0",
+      "moved": 0.059484
+     }
+    ],
+    "more steps, no new answers": [
+     {
+      "round": 1,
+      "weights": "f9db1a258408",
+      "moved": 0.06132
+     },
+     {
+      "round": 2,
+      "weights": "e54841cf098d",
+      "moved": 0.060934
+     },
+     {
+      "round": 3,
+      "weights": "11cecbca1862",
+      "moved": 0.060388
+     },
+     {
+      "round": 4,
+      "weights": "3ae16dee137b",
+      "moved": 0.06002
+     }
+    ]
+   },
+   "measured": {
+    "ok": true,
+    "dot": 103,
+    "n": 1000,
+    "cousins": 5,
+    "rounds": 4,
+    "base": [
+     0,
+     13,
+     0,
+     0,
+     0
+    ],
+    "round0": 8,
+    "formedBase": [
+     59,
+     869,
+     0,
+     30,
+     0
+    ],
+    "arms": {
+     "cousins": [
+      {
+       "round": 1,
+       "perModel": [
+        7,
+        18,
+        1,
+        7,
+        0
+       ],
+       "formed": [
+        177,
+        628,
+        41,
+        395,
+        0
+       ],
+       "kept": 8,
+       "dropped": 0,
+       "right": 16
+      },
+      {
+       "round": 2,
+       "perModel": [
+        13,
+        25,
+        9,
+        27,
+        4
+       ],
+       "formed": [
+        342,
+        742,
+        360,
+        498,
+        106
+       ],
+       "kept": 32,
+       "dropped": 0,
+       "right": 28
+      },
+      {
+       "round": 3,
+       "perModel": [
+        23,
+        34,
+        15,
+        27,
+        19
+       ],
+       "formed": [
+        354,
+        714,
+        571,
+        512,
+        564
+       ],
+       "kept": 74,
+       "dropped": 0,
+       "right": 42
+      },
+      {
+       "round": 4,
+       "perModel": [
+        23,
+        46,
+        15,
+        27,
+        34
+       ],
+       "formed": [
+        420,
+        740,
+        507,
+        428,
+        451
+       ],
+       "kept": 184,
+       "dropped": 0,
+       "right": 49
+      }
+     ],
+     "clones": [
+      {
+       "round": 1,
+       "perModel": [
+        9
+       ],
+       "formed": [
+        150
+       ],
+       "kept": 949,
+       "dropped": 0,
+       "right": 9
+      },
+      {
+       "round": 2,
+       "perModel": [
+        10
+       ],
+       "formed": [
+        266
+       ],
+       "kept": 2302,
+       "dropped": 0,
+       "right": 10
+      },
+      {
+       "round": 3,
+       "perModel": [
+        14
+       ],
+       "formed": [
+        337
+       ],
+       "kept": 3360,
+       "dropped": 0,
+       "right": 14
+      },
+      {
+       "round": 4,
+       "perModel": [
+        12
+       ],
+       "formed": [
+        352
+       ],
+       "kept": 3785,
+       "dropped": 0,
+       "right": 12
+      }
+     ],
+     "cousins+anchor": [
+      {
+       "round": 1,
+       "perModel": [
+        7,
+        18,
+        1,
+        7,
+        0
+       ],
+       "formed": [
+        174,
+        625,
+        40,
+        399,
+        0
+       ],
+       "kept": 8,
+       "dropped": 0,
+       "right": 15
+      },
+      {
+       "round": 2,
+       "perModel": [
+        15,
+        27,
+        13,
+        15,
+        0
+       ],
+       "formed": [
+        393,
+        658,
+        379,
+        448,
+        6
+       ],
+       "kept": 30,
+       "dropped": 2,
+       "right": 27
+      },
+      {
+       "round": 3,
+       "perModel": [
+        20,
+        46,
+        13,
+        28,
+        13
+       ],
+       "formed": [
+        295,
+        673,
+        431,
+        519,
+        329
+       ],
+       "kept": 72,
+       "dropped": 6,
+       "right": 49
+      },
+      {
+       "round": 4,
+       "perModel": [
+        23,
+        32,
+        18,
+        28,
+        26
+       ],
+       "formed": [
+        410,
+        684,
+        451,
+        526,
+        557
+       ],
+       "kept": 163,
+       "dropped": 20,
+       "right": 38
+      }
+     ],
+     "more steps, no new answers": [
+      {
+       "round": 1,
+       "perModel": [
+        1,
+        14,
+        0,
+        0,
+        0
+       ],
+       "formed": [
+        46,
+        800,
+        0,
+        30,
+        0
+       ],
+       "right": 9
+      },
+      {
+       "round": 2,
+       "perModel": [
+        0,
+        11,
+        0,
+        2,
+        0
+       ],
+       "formed": [
+        26,
+        661,
+        0,
+        47,
+        0
+       ],
+       "right": 6
+      },
+      {
+       "round": 3,
+       "perModel": [
+        0,
+        10,
+        0,
+        0,
+        0
+       ],
+       "formed": [
+        35,
+        636,
+        0,
+        44,
+        0
+       ],
+       "right": 4
+      },
+      {
+       "round": 4,
+       "perModel": [
+        1,
+        12,
+        0,
+        1,
+        0
+       ],
+       "formed": [
+        41,
+        608,
+        0,
+        42,
+        0
+       ],
+       "right": 6
+      }
+     ]
+    },
+    "compare": {
+     "selfVsStart": {
+      "w": 46,
+      "l": 5,
+      "p": 1.1640075570085173e-9
+     },
+     "selfVsSteps": {
+      "w": 45,
+      "l": 2,
+      "p": 8.022027486731531e-12
+     },
+     "cousinsVsClones": {
+      "w": 47,
+      "l": 10,
+      "p": 3.7565215485479975e-7
+     },
+     "anchorVsNone": {
+      "w": 17,
+      "l": 28,
+      "p": 0.9637728699187278
+     }
+    },
+    "keptPrecision": 0.003355704697986577,
+    "keptAll": 298,
+    "keptRight": 1,
+    "dropped": 28,
+    "mismatches": 0,
+    "bitsPerChar": [
+     0.9672,
+     0.9686,
+     0.9708,
+     0.968,
+     0.97
+    ]
+   },
+   "verdicts": [
+    {
+     "id": "G1",
+     "name": "It grows from a dot",
+     "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+     "pass": true,
+     "result": "bits a character, by cousin: 0.9672, 0.9686, 0.9708, 0.968, 0.97"
+    },
+    {
+     "id": "G2",
+     "name": "It learns the skill from 400 marked sums",
+     "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
+     "pass": false,
+     "result": "held-out sums right before teaching itself, by cousin: 0, 13, 0, 0, 0 of 1000"
+    },
+    {
+     "id": "S1",
+     "name": "It teaches itself",
+     "bar": "after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "after the last round right on 49 of 1000, before the first on 8; it won 46 and lost 5 of the sums where they differed (luck: under 1 in 10,000)"
+    },
+    {
+     "id": "S2",
+     "name": "It is the answers, not the extra training",
+     "bar": "after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 400 marked sums alone, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "on their own agreed answers right on 49 of 1000, more steps, no new answers on 6; it won 45 and lost 2 of the sums where they differed (luck: under 1 in 10,000)"
+    },
+    {
+     "id": "S3",
+     "name": "Cousins, not clones",
+     "bar": "after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "cousins right on 49 of 1000, clones on 12; it won 47 and lost 10 of the sums where they differed (luck: under 1 in 10,000)"
+    },
+    {
+     "id": "S4",
+     "name": "What it keeps is mostly right",
+     "bar": "at least 90% of the answers the cousins kept, over all rounds, are right",
+     "pass": false,
+     "result": "1 of 298 kept answers right (0.3%)"
+    },
+    {
+     "id": "S5",
+     "name": "Anyone can check it",
+     "bar": "every kept set, worked out again from the raw replies, is the set the record says: no mismatch",
+     "pass": true,
+     "result": "0 mismatches"
+    }
+   ],
+   "trace": {
+    "sum": "92 + 0",
+    "truth": "92",
+    "before": [
+     "30",
+     "109",
+     "1w",
+     "5420",
+     "9"
+    ],
+    "rounds": [
+     [
+      "73=30",
+      "1e",
+      "della",
+      "ahs 9",
+      "0u"
+     ],
+     [
+      "29",
+      "29",
+      "t dne",
+      "92",
+      "t gni"
+     ],
+     [
+      "19",
+      "29",
+      "aw ne",
+      "aceb ",
+      "109"
+     ],
+     [
+      "29",
+      "92",
+      "dedne",
+      "92",
+      "t gni"
      ]
     ]
    }

@@ -1,13 +1,20 @@
 // judge.mjs — rule on a genesis run from its record alone: no model, no clock, no I/O. The sums are made again from
 // the genome's dot (genesis.mjs), every reply is marked by code, every kept set is worked out again from the raw
 // votes, and a record that does not say what its own replies say is a broken record, never a result.
-import { problems, right, want, vote, anchored, signTest, readGenome } from './genesis.mjs';
+import { problems, right, want, read, form, vote, anchored, signTest, readGenome } from './genesis.mjs';
 
 const isList = Array.isArray;
 const ALPHA = 1 / 32;
 
 // mark(g, replies, set) → for each problem, did the reply write the answer the genome's form writes
 const mark = (g, replies, set) => set.map((p, i) => right(g, p, isList(replies) ? replies[i] : null));
+
+// formed(g, replies, set) → how many replies are an answer at all, right or wrong: digits up to a newline, and in the
+// backwards form exactly as wide as the answer. Practice 102 is why: a loop can lift the score by teaching the form alone.
+const formed = (g, replies, set) => set.filter((p, i) => {
+  const x = read(isList(replies) ? replies[i] : null);
+  return x !== null && (form(g) === 'plain' || x.length === want(g, p).length);
+}).length;
 
 // ensemble(g, replyLists, set) → each problem's majority answer over the models (any count), marked
 function ensemble(g, lists, set) {
@@ -52,13 +59,15 @@ export function measure(record, genome) {
     const base = record.grown.map((c) => mark(g, c.heldOut, held));
     const round0 = ensemble(g, record.grown.map((c) => c.heldOut), held);
     let mismatches = 0, keptRight = 0, keptAll = 0, dropped = 0;
-    const out = { ok: true, dot: record.dot, n: held.length, cousins: N, rounds: R, base: base.map(sum), round0: sum(round0), arms: {} };
+    const out = { ok: true, dot: record.dot, n: held.length, cousins: N, rounds: R, base: base.map(sum), round0: sum(round0),
+      formedBase: record.grown.map((c) => formed(g, c.heldOut, held)), arms: {} };
     for (const a of g.loop.arms) {
       const clones = a === 'clones', anchor = a === 'cousins+anchor', fresh = a !== 'more steps, no new answers';
       const per = [];
       for (const rec of arms[a]) {
         const lists = clones ? Array.from({ length: N }, () => (rec.heldOut || [])[0]) : rec.heldOut || [];
-        const row = { round: rec.round, perModel: lists.slice(0, clones ? 1 : N).map((l) => sum(mark(g, l, held))), ensemble: ensemble(g, lists, held) };
+        const mine = lists.slice(0, clones ? 1 : N);
+        const row = { round: rec.round, perModel: mine.map((l) => sum(mark(g, l, held))), formed: mine.map((l) => formed(g, l, held)), ensemble: ensemble(g, lists, held) };
         if (fresh) {
           const poolLists = clones ? Array.from({ length: N }, () => (rec.pool || [])[0]) : rec.pool || [];
           const kept = [], drop = [];
@@ -131,4 +140,4 @@ export function verdicts(m) {
   ];
 }
 
-export { mark, ensemble, winsLosses, ALPHA };
+export { mark, ensemble, formed, winsLosses, ALPHA };

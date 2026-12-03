@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { problems, hash32, vote, anchored, want } from '../kernel/genesis.mjs';
-import { measure, verdicts, CLAIMS, BARS, winsLosses, ensemble, mark } from '../kernel/judge.mjs';
+import { measure, verdicts, CLAIMS, BARS, winsLosses, ensemble, mark, formed } from '../kernel/judge.mjs';
 
 const G0 = JSON.parse(readFileSync(new URL('../genome.json', import.meta.url), 'utf8'));
 const G = { ...G0, skill: { ...G0.skill, max: 19, labelled: 40, pool: 200, heldOut: 120 }, loop: { ...G0.loop, rounds: 3 } };
@@ -55,6 +55,14 @@ test('the judge recounts a made-up record exactly as a plain recount does', () =
   const kr = rec.arms.cousins.reduce((t, r) => t + r.kept.filter((i) => { const p = P.pool[i]; return vote(r.pool.map((l) => l[i]), 4).answer === want(G, p); }).length, 0);
   assert.equal(m.keptRight, kr); assert.equal(m.keptAll, rec.arms.cousins.reduce((t, r) => t + r.kept.length, 0));
   assert.deepEqual(m.bitsPerChar, [1.9, 1.91, 1.92, 1.93, 1.94]);
+  assert.deepEqual(m.formedBase, [120, 120, 120, 120, 120], 'every made-up reply is an answer');
+  // break the form of some replies: cousin 1 runs on into words on every third sum; the clones' last round, every second
+  const rough = madeUp();
+  rough.grown[1].heldOut = rough.grown[1].heldOut.map((r, i) => (i % 3 === 0 ? 'was a' : r));
+  rough.arms.clones[2].heldOut[0] = rough.arms.clones[2].heldOut[0].map((r, i) => (i % 2 === 0 ? r.slice(0, 1) + '\n' : r));
+  const mr = measure(rough, G);
+  assert.deepEqual(mr.formedBase, [120, 80, 120, 120, 120]);
+  assert.deepEqual(mr.arms.clones[2].formed, [60]); assert.deepEqual(mr.arms.cousins[0].formed, [120, 120, 120, 120, 120]);
 });
 
 test('an estate that learns passes the self-teaching claims; one that does not fails them, in red', () => {
@@ -138,6 +146,11 @@ test('the helpers: marking, the combined answer, wins and losses', () => {
   assert.deepEqual(mark(G, ['30', '70\n', '3'], P), [true, true, false], 'backwards, padded to the widest sum (38: two digits)');
   assert.deepEqual(ensemble(G, [['30', '3'], ['30', '01']], [[1, 2], [5, 5]]), [true, false], 'the combined answer is marked in the genome\'s form (a 1-1 tie goes to the first model\'s "3")');
   assert.deepEqual(ensemble(G, [['30', '01'], ['3', '01']], [[1, 2], [5, 5]]), [true, true]);
+  // formed: an answer at all, right or wrong. Backwards (max 19, answers two wide): '30' and '99' are answers, '3',
+  // '123', '4a' and a missing reply are not. Plain: any digits up to a newline are an answer, whatever their width.
+  assert.equal(formed(G, ['30', '99\n', '3', '123', '4a', null], [[1, 2], [3, 4], [5, 5], [1, 1], [2, 2], [0, 0]]), 2);
+  assert.equal(formed(PL, ['3', '123', '4a', '07\n'], [[1, 2], [3, 4], [5, 5], [1, 1]]), 3);
+  assert.equal(formed(G, 'nope', [[1, 2]]), 0);
   assert.deepEqual(winsLosses([true, true, false, false], [false, true, true, false]), { w: 1, l: 1, p: 0.75 });
   assert.equal(BARS.alpha, 1 / 32);
 });
