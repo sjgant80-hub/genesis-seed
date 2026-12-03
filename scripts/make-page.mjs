@@ -21,7 +21,7 @@ export const KERNELS = [
 ];
 const ALIAS = {};
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'subLine', 'provedLine', 'growStack', 'samples', 'receipts', 'readLine', 'rewriteStack', 'beforeCite', 'tuned', 'claimStack', 'bars', 'trace', 'practiceStack', 'practiceLine', 'sealLine', 'forWhom', 'buyCost', 'buyRisk', 'runAgain'];
+export const BAKED = ['facet', 'subLine', 'provedLine', 'growStack', 'samples', 'receipts', 'readLine', 'rewriteStack', 'beforeCite', 'tuned', 'claimStack', 'bars', 'trace', 'practiceStack', 'practiceLine', 'sealLine', 'forWhom', 'buyEngage', 'buyCost', 'buyRisk', 'runAgain'];
 const LF = (s) => s.split('\r\n').join('\n');
 // nsOf(spec, from) → the scope an import reads: the kernel at that exact path, else the one file of that name
 const nsOf = (spec, from) => {

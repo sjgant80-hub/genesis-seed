@@ -4361,7 +4361,22 @@
    },
    "stepsTogether": {
     "start": 950,
-    "after": 933
+    "after": 933,
+    "vsStart": {
+     "w": 13,
+     "l": 30,
+     "p": 0.9972992136727044
+    }
+   },
+   "clonesVsOwnStart": {
+    "w": 56,
+    "l": 60,
+    "p": 0.6786662873101943
+   },
+   "s3AtStart": {
+    "w": 135,
+    "l": 5,
+    "p": 3.1048475924724815e-34
    }
   },
   "weights": {
@@ -4621,6 +4636,14 @@
     "quote": "the average silent reading rate for adults in English is 238 words per minute (wpm) for non-fiction and 260 wpm for fiction"
    }
   }
+ },
+ "round2": {
+  "sealed": "b52c0a9e5e162e6e31e63b64ecd56f4cea4f0f2b2d246bc71f28850cc2d7a588",
+  "sealedAt": "2026-12-03T14:50:46.218Z",
+  "round": 6696007,
+  "due": "2026-12-03T15:20:30.000Z",
+  "dot": null,
+  "randomness": null
  },
  "verdicts": [
   {

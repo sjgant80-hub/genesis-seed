@@ -58,6 +58,14 @@ function brochure(root, sealedRec) {
   };
 }
 
+// round2(root) → round 2's seal, the drand round it names, and its dot once the number is out; null before its seal
+function round2(root) {
+  const sp = join(root, 'round2', 'SEAL.json'), bp = join(root, 'round2', 'BEACON.json');
+  if (!existsSync(sp)) return null;
+  const seal = json(sp), b = existsSync(bp) ? json(bp) : null;
+  return { sealed: seal.sha256, sealedAt: seal.sealed, round: seal.beacon && seal.beacon.round, due: seal.beacon && seal.beacon.due, dot: b ? b.dot : null, randomness: b ? b.randomness : null };
+}
+
 export function state(root = '.') {
   const g = json(join(root, 'genome.json'));
   const seal = existsSync(join(root, 'SEAL.json')) ? json(join(root, 'SEAL.json')) : null;
@@ -75,7 +83,7 @@ export function state(root = '.') {
   return {
     v: 'genesis-seed/state/1', genome: g, claims: CLAIMS, bars: BARS,
     seal: seal ? { sha256: seal.sha256, sealed: seal.sealed, holds: wrong.length === 0, wrong, pushed: seal.pushed || null } : null,
-    practice, sealed, tuning: tuning(root), brochure: brochure(root, sealedRec),
+    practice, sealed, tuning: tuning(root), brochure: brochure(root, sealedRec), round2: round2(root),
     verdicts: sealed ? sealed.verdicts : verdicts({ ok: false, why: seal ? 'the sealed run is not on file yet' : 'not sealed yet: the claims are written, the run that counts has not been made' }),
   };
 }

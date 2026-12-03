@@ -30,7 +30,7 @@ function lines() {
     const m = st.sealed.measured, lo = Math.min(...m.base), hi = Math.max(...m.base), a = st.sealed.after;
     const weak = weakStart();
     proved.push(`One sealed run, one skill code can check (adding numbers up to 99), and a strong start: each grown cousin already got ${lo} to ${hi} of ${m.n} unseen sums right.`);
-    if (a) proved.push(`One mind taught by copies of itself got worse (${a.cousin1.start} → ${a.cousin1.clones}); taught beside four different cousins, the same mind reached ${a.cousin1.cousins}.`);
+    if (a) proved.push(`One mind taught by copies of itself ended about where it started (${a.cousin1.start} → ${a.cousin1.clones}); beside four different cousins, the same mind reached ${a.cousin1.cousins}.`);
     if (weak) proved.push(`With ${weak.labelled} marked sums instead of ${st.genome.skill.labelled} (practice ${weak.dot}, about ${weak.pct}% right), they agreed mostly on wrong answers and never improved.`);
   }
   return [`Grown from one file on a free graphics card, then taught by each other. ${pass} of the ${V.length} claims passed.${failed}`, proved, ok(st.sealed) ? readingOf(st.sealed.measured, false) : st.sealed.measured.why];
@@ -173,7 +173,7 @@ function forWhom() {
     P('In one breath.', 'A vendor, or your own team, says a model, an agent or an upgrade does something. We write that down with you as pass-or-fail claims before any run, seal the files, run it once, and publish every reply with a judge anyone can run.'),
     P('This page is the worked example.', `${n} claims written first, one sealed run, every reply public, the judge in your browser, the grown models released, the job public on Kaggle, and the failures of practice kept in red.`),
     P('For the chief executive.', 'You stop buying AI on a demo. Each claim a supplier or your own team makes arrives as a written test with a public verdict, and a claim that fails stays in view, in red.'),
-    P('For the finance director.', 'Spend can be tied to results: every claim has a written pass mark and a verdict before anyone argues about it. Checking one costs a reviewer minutes, not a re-run; the next box works it out.'),
+    P('For the finance director.', 'A decision to spend, renew or stop can rest on a written verdict: every claim has a pass mark set before the run. Whether any fee depends on the verdict is agreed per deployment. The next box prices each level of checking.'),
     P('For operations.', 'An upgrade becomes a decision with evidence: the new version against the old on the same sealed questions, with the run log and the times kept by GitHub and Kaggle, not by the supplier.'),
     P('For the technology lead.', 'Small parts you can read: a pure judge, tested by planting bugs in it on every change; one trainer; the record. Your engineers can re-run everything, or only re-judge it in seconds.'),
     P('For security and data protection.', 'Nothing has to leave your building. The run can be made on your own machines and the judge runs in a browser against files you hold. Public Kaggle is for public data only.'),
@@ -181,32 +181,50 @@ function forWhom() {
   ].join('');
 }
 
-// what checking a claim made this way costs you, from the cost kernel's numbers in the state
-function buyCost() {
-  const st = S.state, b = st && st.brochure;
-  if (!b || !b.check || !b.gpu) return 'When the figures are on file, the cost of checking a claim is worked out here.';
-  // each figure links its own source: the web address inside the source line (a citation carries its DOI)
-  const url = (x) => (x && typeof x.source === 'string' ? (x.source.match(/https?:\/\/\S+/) || [null])[0] : null);
-  const c = b.check, g = b.gpu, src = b.sources || {}, a = (x, label) => (url(x) ? `<a href="${esc(url(x))}">${label}</a>` : label);
-  const P = (h, t) => `<p><b>${h}</b> ${t}</p>`;
+// a first engagement: what you provide, what the supplier does, and the worked example's own timeline from git
+const GH = 'https://github.com/sjgant80-hub/genesis-seed';
+function buyEngage() {
+  const st = S.state, t = st && st.tuning, P = (h, x) => `<p><b>${h}</b> ${x}</p>`;
   return [
-    P('Reading the claims.', `This page's claims run to ${c.words.toLocaleString('en-GB')} words: about ${c.minutes} minutes at ${b.rates.wpm} words a minute (${a(src.reading, 'Brysbaert, 2019')}). At the ${a(src.wage, 'National Living Wage')} (£${b.rates.wage.toFixed(2)} an hour) that is £${c.atFloor.toFixed(2)} of a reviewer's time; at the ${a(src.median, 'ONS median')} (£${b.rates.median.toFixed(2)}), £${c.atMedian.toFixed(2)}.`),
-    P('Judging it again.', 'Seconds of your browser, timed on your own machine when you press the button above.'),
-    P('Re-making it.', `The run that counts took ${g.minutes.run} minutes of one graphics card; practice and sizing took ${(g.minutes.tuning / 60).toFixed(1)} hours more. Together, ${g.hours} hours: ${g.fits ? 'inside' : 'over'} Kaggle's free allowance of ${g.quotaHours} hours a week (seen on the account's settings page).`),
-    P('Against what you do now.', 'A benchmark you cannot re-run leaves two choices: trust it, or rebuild the test yourself. Done this way, the test, the run and the judge are already published, so checking is the reading and the button.'),
-    P('Our price.', 'Not on this page. Terms are agreed per deployment, in each deployment\'s agreement.'),
+    P('What you provide.', 'The claim, from a supplier or your own team; one person who can say what it must mean; and, when code cannot mark the answers, past cases with agreed answers, such as records your staff already decided.'),
+    P('What the supplier does.', 'Writes the claims and pass marks with you, before any run; writes the law, the judge and the runner for your claim, each gated by planted bugs; practises on throwaway seeds, listing every change; seals; draws the start from a public random number after the seal; runs once; saves every model it scores.'),
+    P('What you receive.', 'The page of claims, the seal, the record of every reply, the judge your staff can run, the saved models, and a page like this one that says what passed, what failed and why.'),
+    P('How long.', `This page's worked example took about 11 hours from its first commit to its sealed result, two of them in Kaggle's queue${t ? `, with ${t.runs.filter((x) => x.kind === 'practice').length} practice runs and ${new Set(t.runs.filter((x) => x.kind === 'sizing').map((x) => x.dot)).size} sizing runs on the way` : ''}. A firm's first claim takes longer: agreeing what the claim means is the real work.`),
+    P('After the verdict.', 'On a fail, the record shows which claim failed and by how much. Each upgrade is tested on fresh questions the supplier has not seen, held by you. A result that matters can be set to need a pass on, say, 3 of 3 sealed runs, decided before the seal.'),
   ].join('');
 }
 
-// the risks, answered straight, and the case for the board
-function buyRisk() {
-  const P = (h, t) => `<p><b>${h}</b> ${esc(t)}</p>`;
+// what checking costs, level by level, from the cost kernel's numbers in the state (floors, and their sources)
+function buyCost() {
+  const st = S.state, b = st && st.brochure;
+  if (!b || !b.check || !b.gpu) return 'When the figures are on file, the cost of checking a claim is worked out here.';
+  const url = (x) => (x && typeof x.source === 'string' ? (x.source.match(/https?:\/\/\S+/) || [null])[0] : null);
+  const c = b.check, g = b.gpu, src = b.sources || {}, a = (x, label) => (url(x) ? `<a href="${esc(url(x))}">${label}</a>` : label);
+  const t = st.tuning, spoilt = t ? t.runs.filter((r) => r.fault).reduce((x, r) => x + r.seconds, 0) / 3600 : 0;
+  const q = st.sealed && st.sealed.asked, P = (h, x) => `<p><b>${h}</b> ${x}</p>`;
   return [
-    P('It proves only what is written down.', 'A narrow claim gives a narrow proof. Here: one skill, adding numbers up to 99. Writing claims that matter to you is the real work, and it comes first.'),
-    P('Practice can steer a result.', 'Settings tuned before the seal can be chosen to pass. The answer is the one used here: every change is written down, dated, before the next run, and listed on the page.'),
-    P('One sealed run is one run.', 'It is not a proof that a re-run would agree. Two practice runs on the same settings went the same way here; a firm can ask for more sealed runs.'),
-    P('It can fail in public.', 'That is the point. A failed claim stays red on the page, as the practice runs do here.'),
-    P('The case for the board.', 'On this page the method caught its own builder: a fault in the trainer, a false sentence and headlines stronger than the data were found and fixed before anyone relied on them. Ask for the next AI claim you buy to come this way.'),
+    P('1 · Read the verdict.', `The page of claims (CLAIMS.md) runs to ${c.words.toLocaleString('en-GB')} words, counting each run of letters or digits: about ${c.minutes} minutes at ${b.rates.wpm} words a minute (${a(src.reading, 'Brysbaert, 2019')}). That is £${c.atFloor.toFixed(2)} at the ${a(src.wage, 'National Living Wage')} (£${b.rates.wage.toFixed(2)} an hour, the legal floor) and £${c.atMedian.toFixed(2)} at the ${a(src.median, 'ONS median')} (£${b.rates.median.toFixed(2)}). A qualified reviewer costs more; these are floors, before employer costs.`),
+    P('2 · Re-judge it.', 'Seconds of your browser, timed on your own machine when you press the button above. This checks the marking and the bookkeeping, not where the replies came from.'),
+    P('3 · Tie the replies to the models.', `Download the released models and ask them the sums (py/ask.py), on one graphics card${q && q.length ? `: asked again, they gave the record's reply on ${q.map((x) => x.sameAsRecord).join(', ')} of 1,000` : ''}. The models after the rounds were not saved here, so this level reaches the grown cousins only.`),
+    P('4 · Re-make it.', `The run that counts took ${g.minutes.run} minutes of one graphics card (Kaggle's free Tesla T4).`),
+    P('What making a claim this way cost here.', `Before the seal, practice and sizing took ${(g.minutes.tuning / 60).toFixed(1)} graphics-card hours, ${(g.minutes.tuning / g.minutes.run).toFixed(1)} times the run that counts, and ${spoilt.toFixed(1)} of them went on runs a trainer fault spoiled. All ${g.hours} hours (${g.minutes.run} + ${g.minutes.tuning} minutes) fell on 2 and 3 December, inside the account's free ${g.quotaHours} hours a week (its settings page showed 13 h 51 min used that week, other jobs included).`),
+    P('Against what you do now.', 'A benchmark you cannot re-run leaves two choices: trust it, or rebuild the test yourself. Here the test, the run and the judge are already published, so checking starts at level 1 and goes as deep as the decision needs.'),
+    P('Our price.', 'Not on this page. How it is priced, and the terms, are agreed per deployment, in each deployment\'s agreement.'),
+  ].join('');
+}
+
+// the risks, answered straight, and the case for the board, with the evidence for each thing the method caught
+function buyRisk() {
+  const st = S.state, r = st && st.sealed, a = r && r.after, P = (h, x) => `<p><b>${h}</b> ${x}</p>`;
+  const r2 = st && st.round2;
+  return [
+    P('It proves only what is written down.', 'A narrow claim gives a narrow proof. Here: one skill, adding numbers up to 99.'),
+    P('Passing is not the same as worth buying.', a ? `Here every claim passed, yet about 200 more marked sums would have done about as much. So a claim against the cheapest alternative belongs among the claims, written first.` : 'A claim against the cheapest alternative belongs among the claims, written first.'),
+    P('A claim can pass for the wrong reason.', a ? `S3, as written, would have passed before any loop: the five together against cousin 1 alone won ${a.s3AtStart.w} and lost ${a.s3AtStart.l}. The like-for-like comparison is cousin 1 taught two ways (${a.cousin1.cousins} against ${a.cousin1.clones}). Each claim should be checked against a do-nothing start before the seal.` : 'Each claim should be checked against a do-nothing start before the seal.'),
+    P('Practice can steer a result.', 'Writing changes down shows tuning; it does not stop it. Here the sealed run repeated settings practice already knew to pass. A firm can set limits: pass marks it approves before any practice, a cap on practice runs, and every practice run listed in the verdict.'),
+    P('Luck, and several claims at once.', 'Each comparison passes at luck of 1 in 32: five wins with no loss is the smallest result that can. S1, S2 and S3 are each tested at that bar with no correction for testing three; a firm testing many claims should set a stricter one.'),
+    P('Run once.', r2 && r2.sealed ? `Round 1's dot was public from the first commit, so nothing proves it was not tried first. Round 2 is sealed (seal ${esc(r2.sealed.slice(0, 12))}) and its dot comes from drand round ${esc(r2.round)}, published after the seal${r2.dot ? `: dot ${esc(r2.dot)}` : ', not out yet'}.` : 'Round 1\'s dot was public from the first commit, so nothing proves it was not tried first; a next round draws its dot from a public random number after the seal.'),
+    P('The case for the board.', `On this page the method caught its own builder, before anyone relied on the result: a fault in the trainer, found by a sizing run (<a href="${GH}/commit/9bf2ea4">9bf2ea4</a>); a false sentence, "each round they trained only on sums at least four of them agreed on", when they also re-trained on the 800 marked sums; and a headline, "a mind grows from it, then teaches itself", when one mind on its own answers did not improve (both fixed in <a href="${GH}/commit/e0b40fe">e0b40fe</a>). Ask for the next AI claim you buy to come this way.`),
   ].join('');
 }
 
@@ -229,6 +247,7 @@ function render() {
   const pr = st ? st.practice : [];
   $('practiceLine').textContent = pr.length ? `Practice runs on file, never counted: ${pr.map((r) => `dot ${r.dot}${ok(r) ? ` (together ${r.measured.round0} → ${lastRight(r.measured, 'cousins')} of ${r.measured.n})` : ''}`).join('; ')}.` : 'No practice run is on file yet.';
   $('forWhom').innerHTML = forWhom();
+  $('buyEngage').innerHTML = buyEngage();
   $('buyCost').innerHTML = buyCost();
   $('buyRisk').innerHTML = buyRisk();
   $('runAgain').textContent = ['git clone https://github.com/sjgant80-hub/genesis-seed', 'cd genesis-seed', 'node --test', `python py/genesis_seed.py --dot ${st ? st.genome.dot : 20261202} --out grown`].join('\n');

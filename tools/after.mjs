@@ -30,7 +30,11 @@ export function after(rec, g) {
     },
     kept: { perRound: c.map((r) => r.kept.length), wrongPerRound: wrongIn.map((s) => s.size), firstWrongKeptEveryRound: first.filter((i) => wrongIn.every((s) => s.has(i))).length, firstWrong: first.length, everWrong: everWrong.size, everPutRight: [...everWrong].filter((i) => keptRightLast.has(i)).length, distinct: new Set(c.flatMap((r) => r.kept)).size, pool: P.pool.length },
     singles: { start: rec.grown.map((x) => count(alone(x.heldOut))), after: lastOf('cousins').heldOut.map((l) => count(alone(l))) },
-    stepsTogether: { start: count(start), after: count(together(lastOf('more steps, no new answers').heldOut)) },
+    stepsTogether: { start: count(start), after: count(together(lastOf('more steps, no new answers').heldOut)), vsStart: wl(together(lastOf('more steps, no new answers').heldOut), start) },
+    // the clone arm against its own start: cousin 1 taught by copies of itself, then as grown
+    clonesVsOwnStart: wl(alone(lastOf('clones').heldOut[0]), alone(rec.grown[0].heldOut)),
+    // S3 as written, before any loop: the five together at the start against cousin 1 alone at the start
+    s3AtStart: wl(start, alone(rec.grown[0].heldOut)),
   };
 }
 

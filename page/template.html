@@ -34,7 +34,7 @@
     <h2 class="claim reveal">A seed you hold. A model grown from it. <b>Does it teach itself?</b></h2>
     <div class="acts">
       <div class="act reveal"><div class="n">WHAT IT IS</div><p>One small file holds a whole genome: the shape of a small AI model, the random number it starts from, the text it reads, and one skill code can check. Running it grows the model from nothing on a free graphics card.</p></div>
-      <div class="act reveal"><div class="n">WHAT IS PROVED</div><div id="provedLine">Nothing yet. The rules, the judge and the claims are built and tested. The run that counts has not been made. A claim that fails will stay here, in red.</div></div>
+      <div class="act reveal"><div class="n">WHAT PASSED</div><div id="provedLine">Nothing yet. The rules, the judge and the claims are built and tested. The run that counts has not been made. A claim that fails will stay here, in red.</div></div>
       <div class="act reveal"><div class="n">START HERE</div><p>Read how it grows, then the result. Then press "Judge it again": your browser marks every answer every model gave, with the same code, and rules on each claim.</p></div>
     </div>
   </div>
@@ -142,14 +142,27 @@
     <h2 class="claim reveal">What you would buy: <b>a claim you can check.</b></h2>
     <p class="reveal" id="buyLine">Your own AI claim, done this way: written first, sealed, run once, checkable in any browser.</p>
     <details class="honest reveal"><summary>What it does, and for whom</summary><div class="in" id="forWhom">When the run that counts is on file, this says what it means for each person who decides.</div></details>
-    <details class="honest reveal"><summary>What it costs you, worked out</summary><div class="in" id="buyCost">When the figures are on file, the cost of checking a claim is worked out here.</div></details>
-    <details class="honest reveal"><summary>Security, roll-out, support and exit</summary><div class="in">
-      <p><b>Your data.</b> Run it where your data may go. On your own machines nothing leaves the building, and the judge runs in a browser against files you hold. This page used public data only, on Kaggle, a Google service.</p>
-      <p><b>Audit.</b> Each claim has a written pass mark in a commit dated before the run, a sealed hash of every file that could change a result, and clocks kept by GitHub and Kaggle. It is evidence for an audit, not a certificate.</p>
-      <p><b>Roll-out.</b> Pick one claim that matters, from a vendor or your own team. Write the claims and pass marks together, before any run. Practise on throwaway seeds, writing every change down. Then seal, run once, publish and judge.</p>
-      <p><b>Support, ownership and exit.</b> Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>; support is agreed per deployment, in each deployment's agreement. The code is MIT-licensed, so it keeps running without us, and every record and receipt is yours.</p>
+    <details class="honest reveal"><summary>What a first engagement includes, and costs</summary><div class="in">
+      <div id="buyEngage">When the worked example is on file, its timeline is given here.</div>
+      <p><b>Claims this fits.</b> Answers code can check exactly: sums, fields pulled from documents, codes, yes-or-no decisions marked against past records. An upgrade against the version it replaces, on the same unseen cases. A judgement task, when you hold past cases with agreed answers.</p>
+      <p><b>A closed model behind a vendor's interface.</b> There is no seed to fix and no weights to release. The record then holds every call and reply as it happened, with the model name and version the vendor reports, and repeat runs measure how much its answers vary. Not shown on this page.</p>
+      <p><b>Claims it does not fit.</b> Outcomes no past case can measure (next year's fuel saved), and quality judged by taste with no agreed answer. We would say so before any work.</p>
+      <div id="buyCost">When the figures are on file, the cost of checking a claim is worked out here.</div>
     </div></details>
-    <details class="honest reveal"><summary>Risks, and the case for the board</summary><div class="in" id="buyRisk">When the run that counts is on file, the risks and the case for the board are set out here.</div></details>
+    <details class="honest reveal"><summary>Private mode, data, engineers and supply chain</summary><div class="in">
+      <p><b>Private mode.</b> Your data and the replies stay inside. What goes public is the seal's hash, the claims, the verdicts and the record's hash, where a third party keeps the time: a public repository's CI run, or an RFC 3161 time-stamp authority. Not shown on this page.</p>
+      <p><b>Data protection.</b> This page holds no personal data. With personal data, the run is made in your environment, and the supplier needs no access to it if your staff press start. Roles under UK GDPR and a data processing agreement, where the supplier touches personal data, are agreed per deployment.</p>
+      <p><b>Third parties in the public mode.</b> GitHub (Microsoft) holds the code, the record and the gate; Kaggle (Google) ran the jobs; Hugging Face serves the stories (TinyStories, licence CDLA-Sharing-1.0); two drand relays serve round 2's random number.</p>
+      <p><b>Audit.</b> Evidence toward the EU AI Act's duties for high-risk systems (risk management, Article 9; technical documentation, 11; record-keeping, 12; accuracy and robustness, 15) and toward model validation under the PRA's SS1/23. Not a conformity assessment, a certificate or legal advice.</p>
+      <p><b>Your engineers.</b> A new claim needs four small files: the law (makes the questions from the seed), the judge (replies in, verdicts out, no model), a runner, and a gate that plants bugs in the first two on every change. Here GitHub's runner caught every one: <a href="https://github.com/sjgant80-hub/genesis-seed/actions">the gate</a>.</p>
+      <p><b>Offline.</b> Clone the repository and serve the folder on your own machine (for example <code>python -m http.server</code>); the judge reads the files beside it. A run touches github.com, huggingface.co (a 24 MB slice, pinned by its SHA-256 in the record) and, for round 2, the drand relays.</p>
+    </div></details>
+    <details class="honest reveal"><summary>Who you contract with, risks, and the case for the board</summary><div class="in">
+      <p><b>Who.</b> <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Ask through the site for company details and a named contact; this page does not carry them, nor any certification. Kar is the AI that built this page and runs the method for AI Native Solutions; Simon Gant is accountable and holds the licence.</p>
+      <p><b>Ownership and exit.</b> The code is MIT-licensed, so it keeps running without us. In a deployment the record and every receipt are yours, in an account you hold. Support and its terms are agreed per deployment, in each deployment's agreement; standard terms are not on this page.</p>
+      <p><b>The Konomi line.</b> It credits Thomas Frumkin's Konomi architecture, which the estate's builds draw on, used with his permission. The law, the judge and the trainer here are this build's own code, under the MIT licence.</p>
+      <div id="buyRisk">When the run that counts is on file, the risks and the case for the board are set out here.</div>
+    </div></details>
   </div>
 </section>
 
