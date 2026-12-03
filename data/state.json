@@ -1883,6 +1883,602 @@
      ]
     ]
    }
+  },
+  {
+   "dot": 104,
+   "form": "backwards",
+   "machine": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16"
+   },
+   "seconds": 4508,
+   "vocab": 78,
+   "food": {
+    "train": {
+     "bytes": 24000000,
+     "sha256": "cdb5b0b3db00a61ec35f106e9e6b1c619e8349e3d2429a5a096280995254afc7"
+    },
+    "heldOut": {
+     "bytes": 1000000,
+     "sha256": "dbe7c92c1ee6454d903416730e3aea544bf15dd21c2ccb5ce12b466940448f6b"
+    }
+   },
+   "grown": [
+    {
+     "cousin": 0,
+     "params": 10726656,
+     "bitsPerChar": 0.973,
+     "first": 4.4479,
+     "last": 0.6657,
+     "weights": "a68b222a11ad",
+     "sample": "Once upon a time, in a small village, there was a big boy named Tim. Tim had a pretty dress. He loved to play with his dress. One day, Tim met a cat named Sue. Sue was sad because she did not know what was on this. Sue wanted to be friends with the cat, so she said it could help her friend.\nSue took the dog and bro"
+    },
+    {
+     "cousin": 1,
+     "params": 10726656,
+     "bitsPerChar": 0.9684,
+     "first": 4.329,
+     "last": 0.636,
+     "weights": "6b70b795ac61",
+     "sample": "Once upon a time, there was a boy named Tim. Tim liked to play outside. He would catch it and hide behind a tree. One day, Tim found a small shell in his yard. He picked it up and gave it to his mom.\n\"Mom, a shell heard Tim and ran to the store. Can we bare with the shell too?\" Tim asked. His mom said, \"Yes, we wil"
+    },
+    {
+     "cousin": 2,
+     "params": 10726656,
+     "bitsPerChar": 0.9735,
+     "first": 4.3945,
+     "last": 0.6789,
+     "weights": "a3a29239b0c5",
+     "sample": "Once upon a time, there was a big, green frog. The big flower was in a small town. The frog was cute and scared. He thought the frog would look out the frog.\nThen, the frog saw a big red ball. It had a color and went up. Spot wanted to play with the ball too. So, he started to play with it all day. They wanted to h"
+    },
+    {
+     "cousin": 3,
+     "params": 10726656,
+     "bitsPerChar": 0.9682,
+     "first": 4.4034,
+     "last": 0.614,
+     "weights": "95f1a1c7fd38",
+     "sample": "Once upon a time, there was a big wind blew and looked near a big tree. Everywhere she went she went she felt scared, she was real. She went outside to look for food.\nOne day, Emma saw a big fish in her yard. She was so excited, she had never seen the fish gem. She knew it was important to be careful not to see or "
+    },
+    {
+     "cousin": 4,
+     "params": 10726656,
+     "bitsPerChar": 0.9694,
+     "first": 4.4065,
+     "last": 0.6878,
+     "weights": "c1fbd6fd83b2",
+     "sample": "Once upon a time there was a red farm with many soaps. One day, a little girl named Amy came to the farm. She saw a red soap and wanted to eat it with a pair.\nAmy said, \"Hey, Buddy, why do you want to eat? It is too heavy. It talks to me.\" Buddy said, \"I want to eat it.\"\nBuddy wanted the bunny too. He thought it wo"
+    }
+   ],
+   "rewrite": {
+    "cousins": [
+     {
+      "round": 1,
+      "weights": "15c3290de36b",
+      "moved": 0.065392
+     },
+     {
+      "round": 2,
+      "weights": "cd7a17e79a30",
+      "moved": 0.064068
+     },
+     {
+      "round": 3,
+      "weights": "164812635290",
+      "moved": 0.062509
+     },
+     {
+      "round": 4,
+      "weights": "3bc1e7e605cc",
+      "moved": 0.061381
+     }
+    ],
+    "clones": [
+     {
+      "round": 1,
+      "weights": "bf7117e38e1b",
+      "moved": 0.059784
+     },
+     {
+      "round": 2,
+      "weights": "5ffbe114daac",
+      "moved": 0.064534
+     },
+     {
+      "round": 3,
+      "weights": "661ebfa2b6e7",
+      "moved": 0.061132
+     },
+     {
+      "round": 4,
+      "weights": "8c4e8dcb160f",
+      "moved": 0.05968
+     }
+    ],
+    "cousins+anchor": [
+     {
+      "round": 1,
+      "weights": "b7e39f131b38",
+      "moved": 0.064972
+     },
+     {
+      "round": 2,
+      "weights": "452ceb94dd1d",
+      "moved": 0.064326
+     },
+     {
+      "round": 3,
+      "weights": "cb9073517793",
+      "moved": 0.062118
+     },
+     {
+      "round": 4,
+      "weights": "551c65c77a48",
+      "moved": 0.061169
+     }
+    ],
+    "more steps, no new answers": [
+     {
+      "round": 1,
+      "weights": "355803e722aa",
+      "moved": 0.061161
+     },
+     {
+      "round": 2,
+      "weights": "4454ccb3d557",
+      "moved": 0.060351
+     },
+     {
+      "round": 3,
+      "weights": "a343208a87ad",
+      "moved": 0.060339
+     },
+     {
+      "round": 4,
+      "weights": "bda57980760e",
+      "moved": 0.060002
+     }
+    ]
+   },
+   "measured": {
+    "ok": true,
+    "dot": 104,
+    "n": 1000,
+    "cousins": 5,
+    "rounds": 4,
+    "base": [
+     110,
+     79,
+     182,
+     94,
+     132
+    ],
+    "round0": 120,
+    "formedBase": [
+     995,
+     999,
+     994,
+     998,
+     998
+    ],
+    "arms": {
+     "cousins": [
+      {
+       "round": 1,
+       "perModel": [
+        128,
+        98,
+        148,
+        103,
+        111
+       ],
+       "formed": [
+        996,
+        1000,
+        996,
+        1000,
+        998
+       ],
+       "kept": 928,
+       "dropped": 0,
+       "right": 115
+      },
+      {
+       "round": 2,
+       "perModel": [
+        111,
+        102,
+        126,
+        99,
+        110
+       ],
+       "formed": [
+        998,
+        1000,
+        999,
+        999,
+        1000
+       ],
+       "kept": 1854,
+       "dropped": 0,
+       "right": 114
+      },
+      {
+       "round": 3,
+       "perModel": [
+        114,
+        96,
+        116,
+        92,
+        107
+       ],
+       "formed": [
+        1000,
+        1000,
+        998,
+        1000,
+        999
+       ],
+       "kept": 2544,
+       "dropped": 0,
+       "right": 107
+      },
+      {
+       "round": 4,
+       "perModel": [
+        110,
+        95,
+        113,
+        89,
+        93
+       ],
+       "formed": [
+        999,
+        1000,
+        999,
+        1000,
+        1000
+       ],
+       "kept": 3015,
+       "dropped": 0,
+       "right": 103
+      }
+     ],
+     "clones": [
+      {
+       "round": 1,
+       "perModel": [
+        105
+       ],
+       "formed": [
+        997
+       ],
+       "kept": 3971,
+       "dropped": 0,
+       "right": 105
+      },
+      {
+       "round": 2,
+       "perModel": [
+        93
+       ],
+       "formed": [
+        995
+       ],
+       "kept": 3997,
+       "dropped": 0,
+       "right": 93
+      },
+      {
+       "round": 3,
+       "perModel": [
+        99
+       ],
+       "formed": [
+        998
+       ],
+       "kept": 3998,
+       "dropped": 0,
+       "right": 99
+      },
+      {
+       "round": 4,
+       "perModel": [
+        101
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 4000,
+       "dropped": 0,
+       "right": 101
+      }
+     ],
+     "cousins+anchor": [
+      {
+       "round": 1,
+       "perModel": [
+        120,
+        121,
+        135,
+        102,
+        122
+       ],
+       "formed": [
+        996,
+        1000,
+        998,
+        995,
+        997
+       ],
+       "kept": 806,
+       "dropped": 122,
+       "right": 124
+      },
+      {
+       "round": 2,
+       "perModel": [
+        115,
+        96,
+        121,
+        94,
+        105
+       ],
+       "formed": [
+        999,
+        1000,
+        998,
+        998,
+        1000
+       ],
+       "kept": 1590,
+       "dropped": 229,
+       "right": 114
+      },
+      {
+       "round": 3,
+       "perModel": [
+        101,
+        87,
+        115,
+        91,
+        91
+       ],
+       "formed": [
+        999,
+        1000,
+        999,
+        1000,
+        1000
+       ],
+       "kept": 2151,
+       "dropped": 312,
+       "right": 96
+      },
+      {
+       "round": 4,
+       "perModel": [
+        102,
+        90,
+        99,
+        88,
+        95
+       ],
+       "formed": [
+        1000,
+        1000,
+        999,
+        1000,
+        1000
+       ],
+       "kept": 2564,
+       "dropped": 351,
+       "right": 90
+      }
+     ],
+     "more steps, no new answers": [
+      {
+       "round": 1,
+       "perModel": [
+        114,
+        70,
+        182,
+        92,
+        124
+       ],
+       "formed": [
+        993,
+        998,
+        994,
+        996,
+        999
+       ],
+       "right": 111
+      },
+      {
+       "round": 2,
+       "perModel": [
+        106,
+        79,
+        186,
+        84,
+        121
+       ],
+       "formed": [
+        997,
+        997,
+        994,
+        998,
+        997
+       ],
+       "right": 121
+      },
+      {
+       "round": 3,
+       "perModel": [
+        106,
+        71,
+        197,
+        93,
+        117
+       ],
+       "formed": [
+        994,
+        997,
+        995,
+        996,
+        999
+       ],
+       "right": 113
+      },
+      {
+       "round": 4,
+       "perModel": [
+        125,
+        67,
+        198,
+        90,
+        113
+       ],
+       "formed": [
+        995,
+        999,
+        993,
+        993,
+        999
+       ],
+       "right": 125
+      }
+     ]
+    },
+    "compare": {
+     "selfVsStart": {
+      "w": 48,
+      "l": 65,
+      "p": 0.9550228335275174
+     },
+     "selfVsSteps": {
+      "w": 52,
+      "l": 74,
+      "p": 0.9799821203218578
+     },
+     "cousinsVsClones": {
+      "w": 66,
+      "l": 64,
+      "p": 0.4650776696541082
+     },
+     "anchorVsNone": {
+      "w": 24,
+      "l": 37,
+      "p": 0.9639112807495388
+     }
+    },
+    "keptPrecision": 0.11029852535667187,
+    "keptAll": 8341,
+    "keptRight": 920,
+    "dropped": 1014,
+    "mismatches": 0,
+    "bitsPerChar": [
+     0.973,
+     0.9684,
+     0.9735,
+     0.9682,
+     0.9694
+    ]
+   },
+   "verdicts": [
+    {
+     "id": "G1",
+     "name": "It grows from a dot",
+     "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+     "pass": true,
+     "result": "bits a character, by cousin: 0.973, 0.9684, 0.9735, 0.9682, 0.9694"
+    },
+    {
+     "id": "G2",
+     "name": "It learns the skill from 400 marked sums",
+     "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
+     "pass": true,
+     "result": "held-out sums right before teaching itself, by cousin: 110, 79, 182, 94, 132 of 1000"
+    },
+    {
+     "id": "S1",
+     "name": "It teaches itself",
+     "bar": "after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32",
+     "pass": false,
+     "result": "after the last round right on 103 of 1000, before the first on 120; it won 48 and lost 65 of the sums where they differed (luck: 0.9550)"
+    },
+    {
+     "id": "S2",
+     "name": "It is the answers, not the extra training",
+     "bar": "after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 400 marked sums alone, and luck would do that at most 1 time in 32",
+     "pass": false,
+     "result": "on their own agreed answers right on 103 of 1000, more steps, no new answers on 125; it won 52 and lost 74 of the sums where they differed (luck: 0.9800)"
+    },
+    {
+     "id": "S3",
+     "name": "Cousins, not clones",
+     "bar": "after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32",
+     "pass": false,
+     "result": "cousins right on 103 of 1000, clones on 101; it won 66 and lost 64 of the sums where they differed (luck: 0.4651)"
+    },
+    {
+     "id": "S4",
+     "name": "What it keeps is mostly right",
+     "bar": "at least 90% of the answers the cousins kept, over all rounds, are right",
+     "pass": false,
+     "result": "920 of 8341 kept answers right (11.0%)"
+    },
+    {
+     "id": "S5",
+     "name": "Anyone can check it",
+     "bar": "every kept set, worked out again from the raw replies, is the set the record says: no mismatch",
+     "pass": true,
+     "result": "0 mismatches"
+    }
+   ],
+   "trace": {
+    "sum": "28 + 51",
+    "truth": "79",
+    "before": [
+     "78",
+     "78",
+     "49",
+     "92",
+     "79"
+    ],
+    "rounds": [
+     [
+      "79",
+      "79",
+      "129",
+      "92",
+      "79"
+     ],
+     [
+      "79",
+      "69",
+      "129",
+      "92",
+      "79"
+     ],
+     [
+      "79",
+      "69",
+      "129",
+      "79",
+      "79"
+     ],
+     [
+      "79",
+      "129",
+      "129",
+      "79",
+      "109"
+     ]
+    ]
+   }
   }
  ],
  "sealed": null,
