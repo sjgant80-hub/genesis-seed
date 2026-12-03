@@ -9,7 +9,7 @@
   "storiesHeldOut": "roneneldan/TinyStories · TinyStoriesV2-GPT4-valid.txt, the first 1,000,000 bytes",
   "skillShare": 0.25
  },
- "skill": { "kind": "add", "max": 99, "write": "backwards", "labelled": 400, "pool": 4000, "heldOut": 1000 },
+ "skill": { "kind": "add", "max": 99, "write": "backwards", "labelled": 800, "pool": 4000, "heldOut": 1000 },
  "grow": { "steps": 6000, "batch": 64, "lr": 0.001 },
  "loop": { "cousins": 5, "quorum": 4, "rounds": 4, "steps": 800, "anchor": 0.15, "arms": ["cousins", "clones", "cousins+anchor", "more steps, no new answers"] }
 }

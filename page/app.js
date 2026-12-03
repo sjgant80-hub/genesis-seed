@@ -86,7 +86,7 @@ function forWhom() {
   const passed = (id) => done && (st.sealed.verdicts.find((v) => v.id === id) || {}).pass === true;
   return [
     P('For whoever runs the work.', 'A model you grow from a file you hold, on a free graphics card, in under two hours. No account, no vendor, no per-seat fee.'),
-    P('For the money person.', 'The cost is graphics-card time, and this ran on Kaggle\'s free tier. The self-teaching rounds need no labelled data beyond the first 400 sums.'),
+    P('For the money person.', 'The cost is graphics-card time, and this ran on Kaggle\'s free tier. The self-teaching rounds need no labelled data beyond the first 800 sums.'),
     P('For the technology lead.', 'Two short checked files (the law and the judge) and one trainer. Every reply is published; your browser re-marks them with the same code.'),
     P('For whoever carries the risk.', 'Agreement can still be wrong. The judge counts how many kept answers were right, and the clone arm shows what happens when there is no diversity.'),
     P('The case for the board.', done ? (passed('S1') && passed('S2') ? 'On a checkable skill, small models you grow yourself taught themselves from their own agreed answers, beyond what extra training gives.' : 'On this run the claims that say it teaches itself did not all pass. Do not build on the ones in red.') : 'When the run that counts is on file, this says what it showed, pass or fail.'),

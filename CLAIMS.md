@@ -17,16 +17,16 @@ answer key. Each round rewrites every cousin's weights, and the record keeps eve
 | cousins | the self-teaching loop, as above |
 | clones | one mind five times: it always agrees with itself, so every answer it writes is kept, right or wrong |
 | cousins+anchor | cousins, and on 15% of the sums (picked by the dot, not by anyone) code checks a kept answer and drops it if it is wrong. That 15% IS a teacher signal, and is said as one |
-| more steps, no new answers | cousins train just as long on the 400 marked sums alone: the control for extra training |
+| more steps, no new answers | cousins train just as long on the 800 marked sums alone: the control for extra training |
 
 ## The claims
 
 | | Claim | It passes when |
 |---|---|---|
 | G1 | It grows from a dot | every cousin's held-out story text costs at most BAR_BITS bits a character (random guessing over its characters costs about 6) |
-| G2 | It learns the skill from 400 marked sums | before any teaching itself, every cousin gets at least BAR_BASE of the 1,000 held-out sums right |
+| G2 | It learns the skill from 800 marked sums | before any teaching itself, every cousin gets at least BAR_BASE of the 1,000 held-out sums right |
 | S1 | It teaches itself | after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32 |
-| S2 | It is the answers, not the extra training | after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 400 marked sums alone, and luck would do that at most 1 time in 32 |
+| S2 | It is the answers, not the extra training | after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 800 marked sums alone, and luck would do that at most 1 time in 32 |
 | S3 | Cousins, not clones | after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32 |
 | S4 | What it keeps is mostly right | at least 90% of the answers the cousins kept, over all rounds, are right |
 | S5 | Anyone can check it | every kept set, worked out again from the raw replies, is the set the record says: no mismatch |
@@ -89,6 +89,28 @@ The fix, in the trainer only: a row of sums now starts at a random point, as a r
 can sit anywhere. The genome is unchanged except that practice dots 104 to 106 are added. Practice 104 runs at 400
 marked sums; sizing run 202 (1,000 and 2,000 marked sums) runs beside it, in case 400 is still too few. If the number
 of marked sums has to change, that change, and the claim texts that name 400 (G2 and S2), will be written here first.
+
+## The change after practice run 104 and sizing runs 202 to 204: 800 marked sums (written before practice 105 started)
+
+With the fix, how many unseen sums a grown cousin gets right depends sharply on how many marked sums it learned from
+(sizing runs 202 to 204 and practice 104, never counted; two cousins a size, five at 400):
+
+| marked sums | 50 | 100 | 200 | 300 | 400 | 500 | 700 | 1,000 | 2,000 |
+|---|---|---|---|---|---|---|---|---|---|
+| right, of 1,000 | 4, 9 | 4, 13 | 10, 17 | 23, 32 | 79 to 182 | 219, 223 | 554, 561 | 982, 994 | 1,000, 1,000 |
+
+Practice 104 (400 marked sums) showed what a weak start does to the loop: four of the five cousins agreed mostly on the
+same wrong sums (of what they kept, 920 of 8,341 were right, 11%), and nothing improved (together 120, then 103). At
+1,000 marked sums there is almost nothing left to learn. So the genome now gives 800 marked sums: a start where, we
+expect, most of what the cousins agree on is right and there are still sums to get right.
+
+What changed: `skill.labelled` 400 → 800, and the claim texts that carried the number (G2's name, S2's rule, and the
+control arm's line above) now say 800. Nothing else: the rules, the arms, the body, the food, the loop and the trainer
+are as they were for practice 104. BAR_BITS and BAR_BASE are set from practice runs 105 and 106 before the seal.
+
+Our forecast, written before practice 105: S4 is the hard one. In every practice run so far, what the cousins agreed on
+was barely more often right than what any one of them wrote, because all five learn from the same marked sums and make
+the same mistakes. If that holds at 800, S4 fails and the loop may not climb.
 
 ## What counts
 
