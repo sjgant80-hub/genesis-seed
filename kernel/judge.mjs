@@ -108,7 +108,7 @@ export function measure(record, genome) {
 
 // ── the claims, written before the run that counts. The two growth bars are set from the practice runs, written
 //    into CLAIMS.md before the seal; everything else is fixed here. ──
-export const BARS = { bitsPerChar: 2.5, baseRight: 50, keptPrecision: 0.9, alpha: ALPHA };
+export const BARS = { bitsPerChar: 1, baseRight: 750, keptPrecision: 0.9, alpha: ALPHA };
 export const CLAIMS = [
   { id: 'G1', name: 'It grows from a dot', bar: `every cousin's held-out story text costs at most ${BARS.bitsPerChar.toFixed(1)} bits a character (guessing at random over its characters costs about 6)` },
   { id: 'G2', name: 'It learns the skill from 800 marked sums', bar: `before any teaching itself, every cousin gets at least ${BARS.baseRight} of the 1,000 held-out sums right` },

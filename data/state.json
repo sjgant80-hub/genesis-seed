@@ -55,12 +55,12 @@
   {
    "id": "G1",
    "name": "It grows from a dot",
-   "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)"
+   "bar": "every cousin's held-out story text costs at most 1.0 bits a character (guessing at random over its characters costs about 6)"
   },
   {
    "id": "G2",
    "name": "It learns the skill from 800 marked sums",
-   "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right"
+   "bar": "before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right"
   },
   {
    "id": "S1",
@@ -89,8 +89,8 @@
   }
  ],
  "bars": {
-  "bitsPerChar": 2.5,
-  "baseRight": 50,
+  "bitsPerChar": 1,
+  "baseRight": 750,
   "keptPrecision": 0.9,
   "alpha": 0.03125
  },
@@ -603,14 +603,14 @@
     {
      "id": "G1",
      "name": "It grows from a dot",
-     "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+     "bar": "every cousin's held-out story text costs at most 1.0 bits a character (guessing at random over its characters costs about 6)",
      "pass": true,
      "result": "bits a character, by cousin: 0.9682, 0.9681, 0.9711, 0.9677, 0.9707"
     },
     {
      "id": "G2",
      "name": "It learns the skill from 800 marked sums",
-     "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
+     "bar": "before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right",
      "pass": false,
      "result": "held-out sums right before teaching itself, by cousin: 40, 50, 51, 39, 48 of 1000"
     },
@@ -1199,14 +1199,14 @@
     {
      "id": "G1",
      "name": "It grows from a dot",
-     "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+     "bar": "every cousin's held-out story text costs at most 1.0 bits a character (guessing at random over its characters costs about 6)",
      "pass": true,
      "result": "bits a character, by cousin: 0.9718, 0.9707, 0.9717, 0.9667, 0.9724"
     },
     {
      "id": "G2",
      "name": "It learns the skill from 800 marked sums",
-     "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
+     "bar": "before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right",
      "pass": false,
      "result": "held-out sums right before teaching itself, by cousin: 2, 0, 0, 0, 0 of 1000"
     },
@@ -1795,14 +1795,14 @@
     {
      "id": "G1",
      "name": "It grows from a dot",
-     "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+     "bar": "every cousin's held-out story text costs at most 1.0 bits a character (guessing at random over its characters costs about 6)",
      "pass": true,
      "result": "bits a character, by cousin: 0.9672, 0.9686, 0.9708, 0.968, 0.97"
     },
     {
      "id": "G2",
      "name": "It learns the skill from 800 marked sums",
-     "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
+     "bar": "before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right",
      "pass": false,
      "result": "held-out sums right before teaching itself, by cousin: 0, 13, 0, 0, 0 of 1000"
     },
@@ -2391,15 +2391,15 @@
     {
      "id": "G1",
      "name": "It grows from a dot",
-     "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+     "bar": "every cousin's held-out story text costs at most 1.0 bits a character (guessing at random over its characters costs about 6)",
      "pass": true,
      "result": "bits a character, by cousin: 0.973, 0.9684, 0.9735, 0.9682, 0.9694"
     },
     {
      "id": "G2",
      "name": "It learns the skill from 800 marked sums",
-     "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
-     "pass": true,
+     "bar": "before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right",
+     "pass": false,
      "result": "held-out sums right before teaching itself, by cousin: 110, 79, 182, 94, 132 of 1000"
     },
     {
@@ -2479,6 +2479,1198 @@
      ]
     ]
    }
+  },
+  {
+   "dot": 105,
+   "form": "backwards",
+   "machine": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16"
+   },
+   "seconds": 4457,
+   "vocab": 78,
+   "food": {
+    "train": {
+     "bytes": 24000000,
+     "sha256": "cdb5b0b3db00a61ec35f106e9e6b1c619e8349e3d2429a5a096280995254afc7"
+    },
+    "heldOut": {
+     "bytes": 1000000,
+     "sha256": "dbe7c92c1ee6454d903416730e3aea544bf15dd21c2ccb5ce12b466940448f6b"
+    }
+   },
+   "grown": [
+    {
+     "cousin": 0,
+     "params": 10726656,
+     "bitsPerChar": 0.9673,
+     "first": 4.4492,
+     "last": 0.6383,
+     "weights": "fbb53ced86b5",
+     "sample": "Once upon a time, there was a little boy named Tim. Tim was a bit frightened boy named Tim. Tim was small and did not like boys or friends. One day, he found a big box pit. He thought it would be fun to play on the big box with his friends. They all played until the box was so happy.\nAt the store, they saw a big fi"
+    },
+    {
+     "cousin": 1,
+     "params": 10726656,
+     "bitsPerChar": 0.9696,
+     "first": 4.4682,
+     "last": 0.6914,
+     "weights": "e6341a1e2600",
+     "sample": "Once upon a time, there was a little boy named Tim. Tim loved to run and play with his toys. One day, he saw a big gray tree with many crayons. He loved his toy and wanted to play with it too.\nTim went outside to see his big dress inside. When he got closer, he saw a little bird flying away. The bird was sad and we"
+    },
+    {
+     "cousin": 2,
+     "params": 10726656,
+     "bitsPerChar": 0.9726,
+     "first": 4.4037,
+     "last": 0.698,
+     "weights": "cf79ca985821",
+     "sample": "Once upon a time, there was a little girl named Mia. Mia loved to play and explore. One day, she saw a big tree with many bags. Mia was sad because her mom said \"break shell\".\nMia took the bag of the spaghetti and said \"That's okay. Thank you, Mia. It's so much fun. We want to play with it, but you have to be nice "
+    },
+    {
+     "cousin": 3,
+     "params": 10726656,
+     "bitsPerChar": 0.9674,
+     "first": 4.5396,
+     "last": 0.6685,
+     "weights": "2fb8146cf280",
+     "sample": "Once upon a time, there was a little boy named Tim. Tim was very fast and loved to play outside. One day, Tim's mom saw him playing with a ball. The ball had a big spoon and a screw on it. Tim wanted to play with it.\nTim tried to bite the ball, but it was too high for him. He decided to balance on it and plant the "
+    },
+    {
+     "cousin": 4,
+     "params": 10726656,
+     "bitsPerChar": 0.9717,
+     "first": 4.4634,
+     "last": 0.6472,
+     "weights": "7d700c6b7bc7",
+     "sample": "Once upon a time, there was a little girl named Lucy. She had a big park. It was a card. She loved to tie it to her house and eat it.\nOne day, she found a small paint in her hand. It was a friendly scarf. She was so happy that she dreamed of sauce. She wanted to say sorry to her mom and help her sister. She gave he"
+    }
+   ],
+   "rewrite": {
+    "cousins": [
+     {
+      "round": 1,
+      "weights": "6db97979132a",
+      "moved": 0.061168
+     },
+     {
+      "round": 2,
+      "weights": "d551d62048e7",
+      "moved": 0.063092
+     },
+     {
+      "round": 3,
+      "weights": "dfddf93c3ee6",
+      "moved": 0.060487
+     },
+     {
+      "round": 4,
+      "weights": "b6e6f38c03fa",
+      "moved": 0.05957
+     }
+    ],
+    "clones": [
+     {
+      "round": 1,
+      "weights": "11cea3857f49",
+      "moved": 0.060155
+     },
+     {
+      "round": 2,
+      "weights": "6bb305245f0f",
+      "moved": 0.063431
+     },
+     {
+      "round": 3,
+      "weights": "7015f1c1d889",
+      "moved": 0.060837
+     },
+     {
+      "round": 4,
+      "weights": "513cf6deac27",
+      "moved": 0.05965
+     }
+    ],
+    "cousins+anchor": [
+     {
+      "round": 1,
+      "weights": "48ff4bbbe5a0",
+      "moved": 0.061162
+     },
+     {
+      "round": 2,
+      "weights": "85480b1ae4a0",
+      "moved": 0.063221
+     },
+     {
+      "round": 3,
+      "weights": "8ec78b546a4c",
+      "moved": 0.06038
+     },
+     {
+      "round": 4,
+      "weights": "1d8c2156442d",
+      "moved": 0.059421
+     }
+    ],
+    "more steps, no new answers": [
+     {
+      "round": 1,
+      "weights": "a1ec181c5982",
+      "moved": 0.060694
+     },
+     {
+      "round": 2,
+      "weights": "670482bc1738",
+      "moved": 0.060271
+     },
+     {
+      "round": 3,
+      "weights": "5c3ca8974b74",
+      "moved": 0.05998
+     },
+     {
+      "round": 4,
+      "weights": "03793b23e355",
+      "moved": 0.05949
+     }
+    ]
+   },
+   "measured": {
+    "ok": true,
+    "dot": 105,
+    "n": 1000,
+    "cousins": 5,
+    "rounds": 4,
+    "base": [
+     861,
+     886,
+     911,
+     889,
+     949
+    ],
+    "round0": 953,
+    "formedBase": [
+     1000,
+     1000,
+     997,
+     1000,
+     999
+    ],
+    "arms": {
+     "cousins": [
+      {
+       "round": 1,
+       "perModel": [
+        970,
+        972,
+        972,
+        982,
+        975
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3547,
+       "dropped": 0,
+       "right": 981
+      },
+      {
+       "round": 2,
+       "perModel": [
+        982,
+        981,
+        981,
+        983,
+        978
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3954,
+       "dropped": 0,
+       "right": 984
+      },
+      {
+       "round": 3,
+       "perModel": [
+        985,
+        981,
+        981,
+        984,
+        981
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3990,
+       "dropped": 0,
+       "right": 985
+      },
+      {
+       "round": 4,
+       "perModel": [
+        983,
+        981,
+        982,
+        985,
+        984
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3991,
+       "dropped": 0,
+       "right": 985
+      }
+     ],
+     "clones": [
+      {
+       "round": 1,
+       "perModel": [
+        857
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 3999,
+       "dropped": 0,
+       "right": 857
+      },
+      {
+       "round": 2,
+       "perModel": [
+        858
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 4000,
+       "dropped": 0,
+       "right": 858
+      },
+      {
+       "round": 3,
+       "perModel": [
+        856
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 4000,
+       "dropped": 0,
+       "right": 856
+      },
+      {
+       "round": 4,
+       "perModel": [
+        856
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 4000,
+       "dropped": 0,
+       "right": 856
+      }
+     ],
+     "cousins+anchor": [
+      {
+       "round": 1,
+       "perModel": [
+        970,
+        971,
+        970,
+        977,
+        976
+       ],
+       "formed": [
+        999,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3539,
+       "dropped": 8,
+       "right": 980
+      },
+      {
+       "round": 2,
+       "perModel": [
+        979,
+        981,
+        980,
+        984,
+        978
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3953,
+       "dropped": 3,
+       "right": 983
+      },
+      {
+       "round": 3,
+       "perModel": [
+        978,
+        982,
+        980,
+        985,
+        979
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3986,
+       "dropped": 3,
+       "right": 984
+      },
+      {
+       "round": 4,
+       "perModel": [
+        984,
+        983,
+        982,
+        985,
+        982
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3989,
+       "dropped": 3,
+       "right": 986
+      }
+     ],
+     "more steps, no new answers": [
+      {
+       "round": 1,
+       "perModel": [
+        865,
+        875,
+        907,
+        898,
+        953
+       ],
+       "formed": [
+        1000,
+        1000,
+        998,
+        1000,
+        1000
+       ],
+       "right": 955
+      },
+      {
+       "round": 2,
+       "perModel": [
+        884,
+        876,
+        891,
+        894,
+        940
+       ],
+       "formed": [
+        1000,
+        1000,
+        997,
+        1000,
+        999
+       ],
+       "right": 951
+      },
+      {
+       "round": 3,
+       "perModel": [
+        868,
+        872,
+        895,
+        894,
+        941
+       ],
+       "formed": [
+        1000,
+        1000,
+        999,
+        1000,
+        1000
+       ],
+       "right": 948
+      },
+      {
+       "round": 4,
+       "perModel": [
+        876,
+        863,
+        891,
+        883,
+        944
+       ],
+       "formed": [
+        1000,
+        999,
+        998,
+        1000,
+        1000
+       ],
+       "right": 950
+      }
+     ]
+    },
+    "compare": {
+     "selfVsStart": {
+      "w": 34,
+      "l": 2,
+      "p": 9.70612745732069e-9
+     },
+     "selfVsSteps": {
+      "w": 37,
+      "l": 2,
+      "p": 1.420630724169314e-9
+     },
+     "cousinsVsClones": {
+      "w": 129,
+      "l": 0,
+      "p": 1.469367938527861e-39
+     },
+     "anchorVsNone": {
+      "w": 2,
+      "l": 1,
+      "p": 0.5
+     }
+    },
+    "keptPrecision": 0.9859191318951039,
+    "keptAll": 15482,
+    "keptRight": 15264,
+    "dropped": 17,
+    "mismatches": 0,
+    "bitsPerChar": [
+     0.9673,
+     0.9696,
+     0.9726,
+     0.9674,
+     0.9717
+    ]
+   },
+   "verdicts": [
+    {
+     "id": "G1",
+     "name": "It grows from a dot",
+     "bar": "every cousin's held-out story text costs at most 1.0 bits a character (guessing at random over its characters costs about 6)",
+     "pass": true,
+     "result": "bits a character, by cousin: 0.9673, 0.9696, 0.9726, 0.9674, 0.9717"
+    },
+    {
+     "id": "G2",
+     "name": "It learns the skill from 800 marked sums",
+     "bar": "before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right",
+     "pass": true,
+     "result": "held-out sums right before teaching itself, by cousin: 861, 886, 911, 889, 949 of 1000"
+    },
+    {
+     "id": "S1",
+     "name": "It teaches itself",
+     "bar": "after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "after the last round right on 985 of 1000, before the first on 953; it won 34 and lost 2 of the sums where they differed (luck: under 1 in 10,000)"
+    },
+    {
+     "id": "S2",
+     "name": "It is the answers, not the extra training",
+     "bar": "after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 800 marked sums alone, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "on their own agreed answers right on 985 of 1000, more steps, no new answers on 950; it won 37 and lost 2 of the sums where they differed (luck: under 1 in 10,000)"
+    },
+    {
+     "id": "S3",
+     "name": "Cousins, not clones",
+     "bar": "after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "cousins right on 985 of 1000, clones on 856; it won 129 and lost 0 of the sums where they differed (luck: under 1 in 10,000)"
+    },
+    {
+     "id": "S4",
+     "name": "What it keeps is mostly right",
+     "bar": "at least 90% of the answers the cousins kept, over all rounds, are right",
+     "pass": true,
+     "result": "15264 of 15482 kept answers right (98.6%)"
+    },
+    {
+     "id": "S5",
+     "name": "Anyone can check it",
+     "bar": "every kept set, worked out again from the raw replies, is the set the record says: no mismatch",
+     "pass": true,
+     "result": "0 mismatches"
+    }
+   ],
+   "trace": {
+    "sum": "28 + 12",
+    "truth": "40",
+    "before": [
+     "30",
+     "30",
+     "8aen0",
+     "30",
+     "50"
+    ],
+    "rounds": [
+     [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+     ],
+     [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+     ],
+     [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+     ],
+     [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+     ]
+    ]
+   }
+  },
+  {
+   "dot": 106,
+   "form": "backwards",
+   "machine": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16"
+   },
+   "seconds": 5098,
+   "vocab": 78,
+   "food": {
+    "train": {
+     "bytes": 24000000,
+     "sha256": "cdb5b0b3db00a61ec35f106e9e6b1c619e8349e3d2429a5a096280995254afc7"
+    },
+    "heldOut": {
+     "bytes": 1000000,
+     "sha256": "dbe7c92c1ee6454d903416730e3aea544bf15dd21c2ccb5ce12b466940448f6b"
+    }
+   },
+   "grown": [
+    {
+     "cousin": 0,
+     "params": 10726656,
+     "bitsPerChar": 0.9726,
+     "first": 4.4808,
+     "last": 0.6641,
+     "weights": "bed5e24e45a9",
+     "sample": "Once upon a time, there was a helpful nest. The nest was very kind and polite the wind. The nest was magic.\nOne day, a little girl named Sue came to the park. She saw Tom was anxious because he was brave. She asked Tom if she could be so sad. Sue said yes, and they played together all day long. Tom's friend, Mr. Sh"
+    },
+    {
+     "cousin": 1,
+     "params": 10726656,
+     "bitsPerChar": 0.9714,
+     "first": 4.3774,
+     "last": 0.6886,
+     "weights": "88e047d6b871",
+     "sample": "Once upon a time, there was a big, sad boy named Tim. Tim liked to play with his toy car. He would run and jump and slide, having lots of fun. Tim was very happy with his toy car.\nAs Tim played, he saw a thoughtful flower. He played with it every day. The sun went down and danced in the forest. Tim was very happy.\n"
+    },
+    {
+     "cousin": 2,
+     "params": 10726656,
+     "bitsPerChar": 0.9736,
+     "first": 4.4187,
+     "last": 0.6789,
+     "weights": "c41c218528e2",
+     "sample": "Once upon a time, there was a boy named Tim. Tim had a big bag that he loved very much. One day, he saw a big mess on the floor. The monster was near a mushroom. It had a pin that was a magic flower. The monster was sad because it was not organized. It was a soft fur.\nThe monster said, \"Thank you, Dad, for helping "
+    },
+    {
+     "cousin": 3,
+     "params": 10726656,
+     "bitsPerChar": 0.9727,
+     "first": 4.4364,
+     "last": 0.679,
+     "weights": "d1cde35d5989",
+     "sample": "Once upon a time, there was a little bird named Bobo. He loved to fly all day long. One day, Bobo found a big tree in his yard.\nBobo was very excited. He tried to take the tree first, but they could not stop. But there was starting to move them. He tried to reach the tree, but he could not. The fireman was too stro"
+    },
+    {
+     "cousin": 4,
+     "params": 10726656,
+     "bitsPerChar": 0.9703,
+     "first": 4.3584,
+     "last": 0.6746,
+     "weights": "e5f134bad83a",
+     "sample": "Once upon a time, there was a little girl named Lucy. She had a friend named Tim. Lucy was a happy boy. She liked to play on the swings and slide down the lazy pond. One day, Tim went to the pond with his mom, dad.\nAt the pond, Tim saw a new friend. \"Hello, jollyfish!\" he said. Tim was so happy! They played and had"
+    }
+   ],
+   "rewrite": {
+    "cousins": [
+     {
+      "round": 1,
+      "weights": "77f51bec7e1c",
+      "moved": 0.060847
+     },
+     {
+      "round": 2,
+      "weights": "4929d29e5cdb",
+      "moved": 0.063245
+     },
+     {
+      "round": 3,
+      "weights": "04a0d8e612b0",
+      "moved": 0.060236
+     },
+     {
+      "round": 4,
+      "weights": "77429c7286f7",
+      "moved": 0.059355
+     }
+    ],
+    "clones": [
+     {
+      "round": 1,
+      "weights": "91e64bc82f78",
+      "moved": 0.06023
+     },
+     {
+      "round": 2,
+      "weights": "e2a739684963",
+      "moved": 0.063523
+     },
+     {
+      "round": 3,
+      "weights": "6c18a0975b06",
+      "moved": 0.060248
+     },
+     {
+      "round": 4,
+      "weights": "5c572b894332",
+      "moved": 0.059356
+     }
+    ],
+    "cousins+anchor": [
+     {
+      "round": 1,
+      "weights": "63ef8b535409",
+      "moved": 0.06084
+     },
+     {
+      "round": 2,
+      "weights": "9ad7838bb697",
+      "moved": 0.063185
+     },
+     {
+      "round": 3,
+      "weights": "2de365dd2f30",
+      "moved": 0.060164
+     },
+     {
+      "round": 4,
+      "weights": "5d466e4978ea",
+      "moved": 0.059361
+     }
+    ],
+    "more steps, no new answers": [
+     {
+      "round": 1,
+      "weights": "fbac8931334c",
+      "moved": 0.060544
+     },
+     {
+      "round": 2,
+      "weights": "cb401bafae68",
+      "moved": 0.06014
+     },
+     {
+      "round": 3,
+      "weights": "4468ec5e3fc1",
+      "moved": 0.059807
+     },
+     {
+      "round": 4,
+      "weights": "0b755c5bfe1c",
+      "moved": 0.059421
+     }
+    ]
+   },
+   "measured": {
+    "ok": true,
+    "dot": 106,
+    "n": 1000,
+    "cousins": 5,
+    "rounds": 4,
+    "base": [
+     944,
+     912,
+     963,
+     999,
+     915
+    ],
+    "round0": 990,
+    "formedBase": [
+     1000,
+     998,
+     1000,
+     1000,
+     1000
+    ],
+    "arms": {
+     "cousins": [
+      {
+       "round": 1,
+       "perModel": [
+        996,
+        988,
+        997,
+        996,
+        994
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3796,
+       "dropped": 0,
+       "right": 999
+      },
+      {
+       "round": 2,
+       "perModel": [
+        995,
+        999,
+        998,
+        998,
+        995
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3987,
+       "dropped": 0,
+       "right": 999
+      },
+      {
+       "round": 3,
+       "perModel": [
+        997,
+        999,
+        998,
+        999,
+        997
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3999,
+       "dropped": 0,
+       "right": 999
+      },
+      {
+       "round": 4,
+       "perModel": [
+        997,
+        998,
+        999,
+        999,
+        996
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3999,
+       "dropped": 0,
+       "right": 999
+      }
+     ],
+     "clones": [
+      {
+       "round": 1,
+       "perModel": [
+        949
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 4000,
+       "dropped": 0,
+       "right": 949
+      },
+      {
+       "round": 2,
+       "perModel": [
+        961
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 4000,
+       "dropped": 0,
+       "right": 961
+      },
+      {
+       "round": 3,
+       "perModel": [
+        958
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 4000,
+       "dropped": 0,
+       "right": 958
+      },
+      {
+       "round": 4,
+       "perModel": [
+        959
+       ],
+       "formed": [
+        1000
+       ],
+       "kept": 4000,
+       "dropped": 0,
+       "right": 959
+      }
+     ],
+     "cousins+anchor": [
+      {
+       "round": 1,
+       "perModel": [
+        998,
+        987,
+        998,
+        996,
+        994
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3796,
+       "dropped": 0,
+       "right": 999
+      },
+      {
+       "round": 2,
+       "perModel": [
+        998,
+        998,
+        999,
+        999,
+        996
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3989,
+       "dropped": 0,
+       "right": 999
+      },
+      {
+       "round": 3,
+       "perModel": [
+        997,
+        999,
+        998,
+        999,
+        996
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3999,
+       "dropped": 0,
+       "right": 999
+      },
+      {
+       "round": 4,
+       "perModel": [
+        996,
+        1000,
+        999,
+        999,
+        998
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "kept": 3999,
+       "dropped": 0,
+       "right": 999
+      }
+     ],
+     "more steps, no new answers": [
+      {
+       "round": 1,
+       "perModel": [
+        939,
+        913,
+        967,
+        996,
+        926
+       ],
+       "formed": [
+        999,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "right": 986
+      },
+      {
+       "round": 2,
+       "perModel": [
+        941,
+        905,
+        960,
+        997,
+        938
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "right": 990
+      },
+      {
+       "round": 3,
+       "perModel": [
+        945,
+        907,
+        960,
+        995,
+        913
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "right": 989
+      },
+      {
+       "round": 4,
+       "perModel": [
+        938,
+        901,
+        949,
+        995,
+        917
+       ],
+       "formed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "right": 986
+      }
+     ]
+    },
+    "compare": {
+     "selfVsStart": {
+      "w": 9,
+      "l": 0,
+      "p": 0.001953125
+     },
+     "selfVsSteps": {
+      "w": 13,
+      "l": 0,
+      "p": 0.0001220703125
+     },
+     "cousinsVsClones": {
+      "w": 40,
+      "l": 0,
+      "p": 9.094947017729282e-13
+     },
+     "anchorVsNone": {
+      "w": 0,
+      "l": 0,
+      "p": 1
+     }
+    },
+    "keptPrecision": 0.9969583676573094,
+    "keptAll": 15781,
+    "keptRight": 15733,
+    "dropped": 0,
+    "mismatches": 0,
+    "bitsPerChar": [
+     0.9726,
+     0.9714,
+     0.9736,
+     0.9727,
+     0.9703
+    ]
+   },
+   "verdicts": [
+    {
+     "id": "G1",
+     "name": "It grows from a dot",
+     "bar": "every cousin's held-out story text costs at most 1.0 bits a character (guessing at random over its characters costs about 6)",
+     "pass": true,
+     "result": "bits a character, by cousin: 0.9726, 0.9714, 0.9736, 0.9727, 0.9703"
+    },
+    {
+     "id": "G2",
+     "name": "It learns the skill from 800 marked sums",
+     "bar": "before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right",
+     "pass": true,
+     "result": "held-out sums right before teaching itself, by cousin: 944, 912, 963, 999, 915 of 1000"
+    },
+    {
+     "id": "S1",
+     "name": "It teaches itself",
+     "bar": "after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "after the last round right on 999 of 1000, before the first on 990; it won 9 and lost 0 of the sums where they differed (luck: 0.0020)"
+    },
+    {
+     "id": "S2",
+     "name": "It is the answers, not the extra training",
+     "bar": "after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 800 marked sums alone, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "on their own agreed answers right on 999 of 1000, more steps, no new answers on 986; it won 13 and lost 0 of the sums where they differed (luck: 0.0001)"
+    },
+    {
+     "id": "S3",
+     "name": "Cousins, not clones",
+     "bar": "after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32",
+     "pass": true,
+     "result": "cousins right on 999 of 1000, clones on 959; it won 40 and lost 0 of the sums where they differed (luck: under 1 in 10,000)"
+    },
+    {
+     "id": "S4",
+     "name": "What it keeps is mostly right",
+     "bar": "at least 90% of the answers the cousins kept, over all rounds, are right",
+     "pass": true,
+     "result": "15733 of 15781 kept answers right (99.7%)"
+    },
+    {
+     "id": "S5",
+     "name": "Anyone can check it",
+     "bar": "every kept set, worked out again from the raw replies, is the set the record says: no mismatch",
+     "pass": true,
+     "result": "0 mismatches"
+    }
+   ],
+   "trace": {
+    "sum": "63 + 99",
+    "truth": "162",
+    "before": [
+     "162",
+     "152",
+     "152",
+     "172",
+     "152"
+    ],
+    "rounds": [
+     [
+      "152",
+      "162",
+      "152",
+      "162",
+      "162"
+     ],
+     [
+      "162",
+      "162",
+      "152",
+      "162",
+      "152"
+     ],
+     [
+      "162",
+      "162",
+      "162",
+      "162",
+      "162"
+     ],
+     [
+      "162",
+      "162",
+      "162",
+      "162",
+      "152"
+     ]
+    ]
+   }
   }
  ],
  "sealed": null,
@@ -2486,14 +3678,14 @@
   {
    "id": "G1",
    "name": "It grows from a dot",
-   "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+   "bar": "every cousin's held-out story text costs at most 1.0 bits a character (guessing at random over its characters costs about 6)",
    "pass": null,
    "result": "not sealed yet: the claims are written, the run that counts has not been made"
   },
   {
    "id": "G2",
    "name": "It learns the skill from 800 marked sums",
-   "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
+   "bar": "before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right",
    "pass": null,
    "result": "not sealed yet: the claims are written, the run that counts has not been made"
   },

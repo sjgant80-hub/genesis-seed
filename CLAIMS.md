@@ -23,8 +23,8 @@ answer key. Each round rewrites every cousin's weights, and the record keeps eve
 
 | | Claim | It passes when |
 |---|---|---|
-| G1 | It grows from a dot | every cousin's held-out story text costs at most BAR_BITS bits a character (random guessing over its characters costs about 6) |
-| G2 | It learns the skill from 800 marked sums | before any teaching itself, every cousin gets at least BAR_BASE of the 1,000 held-out sums right |
+| G1 | It grows from a dot | every cousin's held-out story text costs at most 1.0 bits a character (random guessing over its characters costs about 6) |
+| G2 | It learns the skill from 800 marked sums | before any teaching itself, every cousin gets at least 750 of the 1,000 held-out sums right |
 | S1 | It teaches itself | after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32 |
 | S2 | It is the answers, not the extra training | after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 800 marked sums alone, and luck would do that at most 1 time in 32 |
 | S3 | Cousins, not clones | after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32 |
@@ -119,6 +119,24 @@ the same mistakes. If that holds at 800, S4 fails and the loop may not climb.
 - G2: the largest multiple of 25 at or below 90% of the weakest grown cousin in practice runs 105 and 106. Worked out
   by code (tools/set-bars.mjs) from those two records; CI checks it again, and checks that the judge and this page
   say the same numbers.
+
+## Practice runs 105 and 106, the bars, and our forecast for the run that counts (written before the seal)
+
+At 800 marked sums (never counted), the grown cousins were right on 861 to 949 (105) and 912 to 999 (106) of 1,000
+unseen sums, and the loop climbed: together 953 → 985 (105) and 990 → 999 (106). Training as long on the marked sums
+alone stayed flat (950, 986); clones stayed flat (856, 959). Of what the cousins kept, 98.6% (105) and 99.7% (106) was
+right, so the forecast above that S4 is the hard one was wrong at this start. Every claim passed in both practice runs.
+
+The bars, by the rule above (tools/set-bars.mjs): G1 1.0 bits a character; G2 750 (90% of the weakest grown cousin in
+105 and 106, 861, is 774.9, down to 750).
+
+Our forecast for the run that counts: G1, G2, S2, S3, S4 and S5 pass. S1 is the one at risk, and the risk is the start,
+not the loop: in practice 106 the cousins together already had 990 of 1,000 right, so there were only 9 sums left to
+win, and the sign test needs at least 5 wins (with no loss) to pass. If the run that counts starts even closer to
+1,000, S1 can fail for lack of sums to win. The dot decides that, not us; if it happens, S1 stays red.
+
+The genome's dot (20261202) has been in genome.json since the first commit, and no run has been made on it: the run
+that counts is made once, on Kaggle, at the sealed commit, after the seal is pushed.
 
 ## What counts
 

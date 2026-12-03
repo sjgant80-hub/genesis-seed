@@ -16,7 +16,7 @@ const say = (who, round, p, skill) => (hash32(`${who}|${round}|${p[0]}+${p[1]}`)
 function madeUp({ learn = true, dot = G.dot } = {}) {
   const g = { ...G, dot }, P = problems(g), N = g.loop.cousins;
   const skill = (arm, m, r) => (arm === 'clones' ? 40 - 5 * r : arm === 'more steps, no new answers' ? 40 + r : learn ? 40 + 15 * r : 40) + (arm === 'clones' ? 0 : m);
-  const grown = Array.from({ length: N }, (_, m) => ({ cousin: m, bitsPerChar: 1.9 + m / 100, heldOut: P.heldOut.map((p) => say(`c${m}`, 0, p, skill('cousins', m, 0))) }));
+  const grown = Array.from({ length: N }, (_, m) => ({ cousin: m, bitsPerChar: 0.95 + m / 100, heldOut: P.heldOut.map((p) => say(`c${m}`, 0, p, skill('cousins', m, 0))) }));
   const arms = {};
   for (const arm of ARMS) {
     const clones = arm === 'clones', fresh = arm !== 'more steps, no new answers';
@@ -54,7 +54,7 @@ test('the judge recounts a made-up record exactly as a plain recount does', () =
   assert.equal(m.arms['more steps, no new answers'][0].kept, undefined, 'the control writes no answers of its own');
   const kr = rec.arms.cousins.reduce((t, r) => t + r.kept.filter((i) => { const p = P.pool[i]; return vote(r.pool.map((l) => l[i]), 4).answer === want(G, p); }).length, 0);
   assert.equal(m.keptRight, kr); assert.equal(m.keptAll, rec.arms.cousins.reduce((t, r) => t + r.kept.length, 0));
-  assert.deepEqual(m.bitsPerChar, [1.9, 1.91, 1.92, 1.93, 1.94]);
+  assert.deepEqual(m.bitsPerChar, [0.95, 0.96, 0.97, 0.98, 0.99]);
   assert.deepEqual(m.formedBase, [120, 120, 120, 120, 120], 'every made-up reply is an answer');
   // break the form of some replies: cousin 1 runs on into words on every third sum; the clones' last round, every second
   const rough = madeUp();
@@ -114,14 +114,14 @@ test('a record that does not read is never a result: every claim says why', () =
 });
 
 test('every pass mark is pinned at its edge', () => {
-  const base = { ok: true, n: 1000, rounds: 1, base: [50, 50, 50, 50, 50], round0: 100, bitsPerChar: [2.5, 2.5, 2.5, 2.5, 2.5], keptAll: 10, keptRight: 9, keptPrecision: 0.9, mismatches: 0,
+  const base = { ok: true, n: 1000, rounds: 1, base: [750, 750, 750, 750, 750], round0: 100, bitsPerChar: [1, 1, 1, 1, 1], keptAll: 10, keptRight: 9, keptPrecision: 0.9, mismatches: 0,
     arms: { cousins: [{ right: 105 }], clones: [{ right: 100 }], 'cousins+anchor': [{ right: 105 }], 'more steps, no new answers': [{ right: 100 }] },
     compare: { selfVsStart: { w: 5, l: 0, p: 1 / 32 }, selfVsSteps: { w: 5, l: 0, p: 1 / 32 }, cousinsVsClones: { w: 6, l: 1, p: 0.0001 }, anchorVsNone: { w: 0, l: 0, p: 1 } } };
   const pass = (m) => Object.fromEntries(verdicts(m).map((v) => [v.id, v.pass]));
   assert.deepEqual(pass(base), { G1: true, G2: true, S1: true, S2: true, S3: true, S4: true, S5: true }, 'exactly at every bar passes');
-  assert.equal(pass({ ...base, bitsPerChar: [2.5001, 2, 2, 2, 2] }).G1, false);
-  assert.equal(pass({ ...base, bitsPerChar: [null, 2, 2, 2, 2] }).G1, false, 'a missing number is not under the bar');
-  assert.equal(pass({ ...base, base: [49, 60, 60, 60, 60] }).G2, false);
+  assert.equal(pass({ ...base, bitsPerChar: [1.0001, 0.9, 0.9, 0.9, 0.9] }).G1, false);
+  assert.equal(pass({ ...base, bitsPerChar: [null, 0.9, 0.9, 0.9, 0.9] }).G1, false, 'a missing number is not under the bar');
+  assert.equal(pass({ ...base, base: [749, 800, 800, 800, 800] }).G2, false);
   assert.equal(pass({ ...base, compare: { ...base.compare, selfVsStart: { w: 4, l: 0, p: 1 / 16 } } }).S1, false);
   assert.equal(pass({ ...base, keptPrecision: 0.8999 }).S4, false);
   assert.equal(pass({ ...base, keptAll: 0, keptRight: 0, keptPrecision: 0.95 }).S4, false, 'keeping nothing is not keeping right answers');
@@ -129,7 +129,7 @@ test('every pass mark is pinned at its edge', () => {
   assert.match(verdicts(base).find((v) => v.id === 'S3').result, /\(luck: 0\.0001\)$/, '1 in 10,000 exactly is written as a number');
   assert.match(verdicts({ ...base, compare: { ...base.compare, cousinsVsClones: { w: 20, l: 0, p: 0.00009 } } }).find((v) => v.id === 'S3').result, /\(luck: under 1 in 10,000\)$/);
   assert.equal(verdicts(base).find((v) => v.id === 'S1').result, 'after the last round right on 105 of 1000, before the first on 100; it won 5 and lost 0 of the sums where they differed (luck: 0.0313)');
-  assert.equal(verdicts(base).find((v) => v.id === 'G1').result, 'bits a character, by cousin: 2.5, 2.5, 2.5, 2.5, 2.5');
+  assert.equal(verdicts(base).find((v) => v.id === 'G1').result, 'bits a character, by cousin: 1, 1, 1, 1, 1');
   assert.equal(verdicts(base).find((v) => v.id === 'S4').result, '9 of 10 kept answers right (90.0%)');
   assert.match(measure({ dot: G.dot, genome: G, grown: Array(5).fill({ heldOut: [] }), arms: { cousins: [], clones: [], 'cousins+anchor': [], 'more steps, no new answers': [] } }, G).why, /does not hold 3 rounds/);
   const thrower = { dot: G.dot, genome: G, get grown() { throw 'plain'; } };
