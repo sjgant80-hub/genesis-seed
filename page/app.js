@@ -214,6 +214,19 @@ function buyCost() {
   ].join('');
 }
 
+// round 2: the same run on a dot drawn after its seal from a public random number; its verdicts when on file
+function round2HTML() {
+  const r2 = S.state && S.state.round2;
+  if (!r2) return 'Round 2 is not sealed yet.';
+  const head = `<p>Sealed ${esc(String(r2.sealedAt).slice(0, 16).replace('T', ' '))} UTC (seal ${esc(r2.sealed.slice(0, 12))}), naming drand round ${esc(r2.round)}, due ${esc(String(r2.due).slice(11, 16))} UTC.${r2.dot ? ` Its number came out after the seal; two relays agreed, and it is the hash of the round's signature. With the seal it sets the dot: <b>${esc(r2.dot)}</b>.` : ' Its number is not out yet.'} Same genome, trainer, law, judge and pass marks as round 1. <a href="round2/CLAIMS.md">Round 2's claims</a>, written before its seal.</p>`;
+  const run = r2.run;
+  if (!run) return head + `<p>${r2.dot ? "The run on Kaggle's free Tesla T4 is made once, from the commit that records the number. Its result will be here, pass or fail." : ''}</p>`;
+  if (!run.measured || !run.measured.ok) return head + `<p class="fail">The record does not read: ${esc(run.measured ? run.measured.why : 'missing')}</p>`;
+  const m = run.measured, V = run.verdicts, pass = V.filter((v) => v.pass === true).length, a = run.after;
+  return head + `<p><b>${pass} of ${V.length} claims passed.</b> Together ${m.round0} → ${lastRight(m, 'cousins')} of ${m.n}; more steps on the marked sums alone ${lastRight(m, 'more steps, no new answers')}; clones ${lastRight(m, 'clones')}; of what the cousins kept, ${pct(m.keptPrecision)} was right; ${m.mismatches} mismatches.${a ? ` Cousin 1 alone: ${a.cousin1.start} at the start, ${a.cousin1.cousins} beside four different cousins, ${a.cousin1.clones} taught by copies of itself.` : ''}</p>`
+    + V.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : PENDING}</div></div>`).join('');
+}
+
 // the risks, answered straight, and the case for the board, with the evidence for each thing the method caught
 function buyRisk() {
   const st = S.state, r = st && st.sealed, a = r && r.after, P = (h, x) => `<p><b>${h}</b> ${x}</p>`;
@@ -243,6 +256,7 @@ function render() {
   $('sealLine').textContent = !sl ? 'Not sealed yet: the claims are on file, the seal comes before the run that counts.' : `Sealed on ${String(sl.sealed).slice(0, 10)} at ${String(sl.sealed).slice(11, 16)} UTC (seal ${sl.sha256.slice(0, 12)}).${sl.holds ? ' Every sealed file matched when this page was built.' : ' THE SEAL DOES NOT HOLD: ' + sl.wrong.join('; ') + '.'}${sl.pushed ? ` GitHub's own clock has the sealed commit at ${String(sl.pushed.gateCreated).slice(11, 16)} UTC (gate run ${sl.pushed.gateRun}); the run that counts was sent to Kaggle after it, at ${String(sl.pushed.sentToKaggle).slice(11, 16)}.` : ''}`;
   $('trace').innerHTML = traceHTML();
   $('practiceStack').innerHTML = practiceHTML();
+  $('round2Stack').innerHTML = round2HTML();
   $('beforeCite').innerHTML = beforeCiteHTML();
   $('tuned').innerHTML = tunedHTML();
   const pr = st ? st.practice : [];

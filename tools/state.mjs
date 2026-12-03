@@ -63,7 +63,14 @@ function round2(root) {
   const sp = join(root, 'round2', 'SEAL.json'), bp = join(root, 'round2', 'BEACON.json');
   if (!existsSync(sp)) return null;
   const seal = json(sp), b = existsSync(bp) ? json(bp) : null;
-  return { sealed: seal.sha256, sealedAt: seal.sealed, round: seal.beacon && seal.beacon.round, due: seal.beacon && seal.beacon.due, dot: b ? b.dot : null, randomness: b ? b.randomness : null };
+  const out = { sealed: seal.sha256, sealedAt: seal.sealed, round: seal.beacon && seal.beacon.round, due: seal.beacon && seal.beacon.due, dot: b ? b.dot : null, randomness: b ? b.randomness : null, run: null };
+  // the run, judged by round 2's own genome: the sealed genome with the beacon's dot
+  const rp = join(root, 'data', 'round2', 'record.json'), gp = join(root, 'round2', 'run', 'genome.json');
+  if (b && existsSync(rp) && existsSync(gp)) {
+    const rec = json(rp), g2 = json(gp), sm = summary(rec, g2);
+    out.run = { dot: rec.dot, machine: rec.machine || null, seconds: rec.seconds || null, measured: sm.measured, verdicts: sm.verdicts, after: sm.measured.ok ? after(rec, g2) : null };
+  }
+  return out;
 }
 
 export function state(root = '.') {
