@@ -70,6 +70,26 @@ BAR_BITS and BAR_BASE are still set from practice before the seal. Practice 101 
 then (sums written plainly) and the page judges it by that genome; the judge refuses any record grown from a genome
 other than the one it is given.
 
+## The change after practice runs 102 and 103 and sizing run 201 (written before practice run 104 started)
+
+Practice runs 102 and 103 (sums written backwards, never counted) started even lower: each grown cousin was right on
+0 to 13 of 1,000 unseen sums, and most of its replies were not answers at all but ran on into story text. The loop
+then lifted the score to about 40 to 57 while keeping almost only wrong answers (2 of the 1,102 kept in 102 were
+right). S1 to S3 would have passed that way, and S4 would have failed it. The judge now also counts how many replies
+are an answer at all, so the page shows where a gain comes from (a measurement only; no claim and no rule changed).
+
+A sizing run (dot 201, never counted: two cousins grown at 1,000, 2,000 and 4,000 marked sums, stopped before the
+loop) gave 0 to 1 of 1,000 right at every size. More marked sums did not help, so the fault was not in how many there
+were. It was in the trainer: each row of sums began at the first character of a sum, and written backwards every sum
+is exactly ten characters long, so every sum always sat at the same places in a row. Asked with a newline in front, as
+the trainer asks, every question sat one place off from anything it had learned. The loop's kept answers come in
+different lengths, which broke that pattern; that, not learning sums, is what lifted the loop's score.
+
+The fix, in the trainer only: a row of sums now starts at a random point, as a row of stories already did, so a sum
+can sit anywhere. The genome is unchanged except that practice dots 104 to 106 are added. Practice 104 runs at 400
+marked sums; sizing run 202 (1,000 and 2,000 marked sums) runs beside it, in case 400 is still too few. If the number
+of marked sums has to change, that change, and the claim texts that name 400 (G2 and S2), will be written here first.
+
 ## What counts
 
 One sealed run, on the genome's own dot (20261202), on Kaggle's free Tesla T4, at the sealed commit. The practice dots

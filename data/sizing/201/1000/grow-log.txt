@@ -1,0 +1,7 @@
+[      1s] food {'train': {'bytes': 24000000, 'sha256': 'cdb5b0b3db00a61ec35f106e9e6b1c619e8349e3d2429a5a096280995254afc7'}, 'heldOut': {'bytes': 1000000, 'sha256': 'dbe7c92c1ee6454d903416730e3aea544bf15dd21c2ccb5ce12b466940448f6b'}}
+[     11s] vocabulary 78 characters · stories 23638725 characters · held out 984796
+[    345s] cousin 0: 6000 steps in 334s · first loss 4.446 · last 0.65
+[    356s] cousin 0 grown: 10726656 weights · 0.9694 bits a character · 0 of 1000 held-out sums right
+[    692s] cousin 1: 6000 steps in 335s · first loss 4.4945 · last 0.6653
+[    702s] cousin 1 grown: 10726656 weights · 0.9738 bits a character · 0 of 1000 held-out sums right
+[    702s] done · grow only · sizing written

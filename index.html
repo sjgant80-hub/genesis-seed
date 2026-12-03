@@ -905,7 +905,7 @@ function practiceHTML() {
   return pr.map((r) => {
     const m = r.measured, how = r.form === 'backwards' ? 'sums written backwards, units first' : 'sums written plainly';
     const body = ok(r)
-      ? `each grown cousin right on ${span(m.base)} of ${m.n} unseen sums${m.formedBase ? `, and wrote an answer at all on ${span(m.formedBase)}` : ''} · of the answers the cousins kept, ${m.keptRight} of ${m.keptAll} were right (${pct(m.keptPrecision)}) · together ${m.round0} → ${lastRight(m, 'cousins')} after ${m.rounds} rounds; training as long on the marked sums alone ${lastRight(m, 'more steps, no new answers')}; clones ${lastRight(m, 'clones')}`
+      ? `each grown cousin right on ${span(m.base)} of ${m.n} unseen sums${m.formedBase ? `, and wrote an answer at all on ${span(m.formedBase)}` : ''} · of the answers the cousins kept, ${m.keptRight} of ${m.keptAll} ${m.keptRight === 1 ? 'was' : 'were'} right (${pct(m.keptPrecision)}) · together ${m.round0} → ${lastRight(m, 'cousins')} after ${m.rounds} rounds; training as long on the marked sums alone ${lastRight(m, 'more steps, no new answers')}; clones ${lastRight(m, 'clones')}`
       : esc(m ? m.why : 'does not read');
     return `<div class="srow"><div class="d">${esc(r.dot)}</div><div class="nm"><b>Practice dot ${esc(r.dot)} · ${esc(how)}</b><span>${body}</span></div></div>`;
   }).join('') + '<p>What each one changed, and why, is written down with its date in <a href="CLAIMS.md">the page of claims</a>, before the next run started.</p>';

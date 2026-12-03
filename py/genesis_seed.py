@@ -121,9 +121,14 @@ def batch(rng, skill_lines, bs):
     for _ in range(bs - n_skill):
         i = rng.randrange(0, storyIds.numel() - CTX - 1); rows.append(storyIds[i:i + CTX + 1])
     for _ in range(n_skill):
+        # a row of sums starts at a random point, as a row of stories does. Found in practice and sizing (dots 102, 103,
+        # 201): rows that always began at a line's first character, with every backwards line exactly ten characters,
+        # put each sum at the same places every time; asked with a newline in front, every question sat one place off
+        # and the grown cousins answered almost nothing right, however many marked sums they had (0 to 1 of 1,000 at 4,000)
         s = ''
-        while len(s) < CTX + 1: s += rng.choice(skill_lines)
-        rows.append(torch.tensor(enc(s[:CTX + 1]), dtype=torch.long, device=DEV))
+        while len(s) < CTX + 1 + 32: s += rng.choice(skill_lines)
+        k = rng.randrange(0, 32)
+        rows.append(torch.tensor(enc(s[k:k + CTX + 1]), dtype=torch.long, device=DEV))
     x = torch.stack(rows)
     return x[:, :-1], x[:, 1:]
 

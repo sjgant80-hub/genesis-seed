@@ -2,7 +2,7 @@
  "v": "genesis-seed/1",
  "note": "The whole genome. A tiny transformer is grown from this file and nothing else: the body it will have, the dot it starts from, the food it reads, the one skill code can check, and the loop by which it teaches itself. Everything else is grown by running it.",
  "dot": 20261202,
- "practiceDots": [101, 102, 103],
+ "practiceDots": [101, 102, 103, 104, 105, 106],
  "body": { "vocab": "characters", "layers": 6, "width": 384, "heads": 6, "context": 128 },
  "food": {
   "stories": "roneneldan/TinyStories · TinyStoriesV2-GPT4-train.txt, the first 24,000,000 bytes",
