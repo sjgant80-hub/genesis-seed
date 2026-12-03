@@ -12,6 +12,7 @@ jobs:
       - run: node tools/make-tasks.mjs --check
       - run: node tools/seal.mjs --check
       - run: node tools/set-bars.mjs --check
+      - run: node tools/seal2.mjs --check
       - run: node scripts/make-page.mjs && git diff --exit-code -- index.html data/state.json
       - name: witness — try to break the tests (pinned, no baseline, nothing excused)
         run: |
@@ -19,3 +20,4 @@ jobs:
           node /tmp/witness/witness.mjs mutate kernel/genesis.mjs --cap 400 --timeout 120000 --test node --test test/genesis.test.mjs || exit 1
           node /tmp/witness/witness.mjs mutate kernel/judge.mjs --cap 400 --timeout 120000 --test node --test test/judge.test.mjs || exit 1
           node /tmp/witness/witness.mjs mutate kernel/cost.mjs --cap 400 --timeout 120000 --test node --test test/cost.test.mjs || exit 1
+          node /tmp/witness/witness.mjs mutate kernel/beacon.mjs --cap 400 --timeout 120000 --test node --test test/beacon.test.mjs || exit 1
