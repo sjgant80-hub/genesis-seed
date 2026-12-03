@@ -6,7 +6,8 @@
   "dot": 20261202,
   "practiceDots": [
    101,
-   102
+   102,
+   103
   ],
   "body": {
    "vocab": "characters",
@@ -23,6 +24,7 @@
   "skill": {
    "kind": "add",
    "max": 99,
+   "write": "backwards",
    "labelled": 400,
    "pool": 4000,
    "heldOut": 1000
@@ -90,7 +92,501 @@
   "alpha": 0.03125
  },
  "seal": null,
- "practice": [],
+ "practice": [
+  {
+   "dot": 101,
+   "form": "plain",
+   "machine": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16"
+   },
+   "seconds": 4889,
+   "vocab": 78,
+   "food": {
+    "train": {
+     "bytes": 24000000,
+     "sha256": "cdb5b0b3db00a61ec35f106e9e6b1c619e8349e3d2429a5a096280995254afc7"
+    },
+    "heldOut": {
+     "bytes": 1000000,
+     "sha256": "dbe7c92c1ee6454d903416730e3aea544bf15dd21c2ccb5ce12b466940448f6b"
+    }
+   },
+   "grown": [
+    {
+     "cousin": 0,
+     "params": 10726656,
+     "bitsPerChar": 0.9682,
+     "first": 4.4328,
+     "last": 0.6241,
+     "weights": "43cbed1d5c2d",
+     "sample": "Once upon a time, there was a popular butterfly. The butterfly lived in a small house with a friendly toy cat. The butterfly was very happy and thanked Tim for everyone. Tim and the butterfly went back to play together and had lots of fun.\n\n\n\nOnce upon a time, there lived a little girl called Anna. She lived in a s"
+    },
+    {
+     "cousin": 1,
+     "params": 10726656,
+     "bitsPerChar": 0.9681,
+     "first": 4.4923,
+     "last": 0.6153,
+     "weights": "9d4f7dc903ee",
+     "sample": "Once upon a time, there was a little girl named Lily. She loved to play outside with her big blue ball. One day, she went to the park with her mom. At school, there were many people. The big blue ball saw the ball in the tree. The blue ball was sad and upset. Lily thought about it and agreed to play with the ball b"
+    },
+    {
+     "cousin": 2,
+     "params": 10726656,
+     "bitsPerChar": 0.9711,
+     "first": 4.3762,
+     "last": 0.6736,
+     "weights": "da040fd3d61e",
+     "sample": "Once upon a time, in a small town, there lived a famous feeling they could make the big festival. One day, a little girl named Mia came to the famous party. She saw the festival and said, \"Can we play with my friends?\" Mia said, \"Yes, please!\"\nTogether they played and had fun. They laughed together, and they played"
+    },
+    {
+     "cousin": 3,
+     "params": 10726656,
+     "bitsPerChar": 0.9677,
+     "first": 4.3811,
+     "last": 0.6728,
+     "weights": "5b4c3669b439",
+     "sample": "Once upon a time, there was a little boy named Tim. Tim liked to play with his toy motor every day. One day, Tim saw a big box in the park. He wanted to find a motorcycle. Tim was so happy to see Tim.\nTim wanted to make the motorcycle better. He said, \"Thank you, Mimi!\" Mimi smiled and said, \"You're welcome, Tim. Y"
+    },
+    {
+     "cousin": 4,
+     "params": 10726656,
+     "bitsPerChar": 0.9707,
+     "first": 4.4131,
+     "last": 0.6726,
+     "weights": "9b2408739cfe",
+     "sample": "Once upon a time, there was a little girl named Sue. Sue was very independent. She lived in a big forest, there lived a small and kind girl named Amy. Amy had a big family in her backyard. She had a great day to play with her toys.\nOne sunny day, Lily and her friends went to play outside in the garden. They made a "
+    }
+   ],
+   "rewrite": {
+    "cousins": [
+     {
+      "round": 1,
+      "weights": "f213cb17ef3d",
+      "moved": 0.063297
+     },
+     {
+      "round": 2,
+      "weights": "073a7e200264",
+      "moved": 0.06251
+     },
+     {
+      "round": 3,
+      "weights": "c4d5ea2d1c38",
+      "moved": 0.061706
+     },
+     {
+      "round": 4,
+      "weights": "848a0c4917cf",
+      "moved": 0.061633
+     }
+    ],
+    "clones": [
+     {
+      "round": 1,
+      "weights": "63ef511b0a39",
+      "moved": 0.062599
+     },
+     {
+      "round": 2,
+      "weights": "33f4f57a7ed0",
+      "moved": 0.061344
+     },
+     {
+      "round": 3,
+      "weights": "c20624578ae2",
+      "moved": 0.059672
+     },
+     {
+      "round": 4,
+      "weights": "1619e7cde7e0",
+      "moved": 0.059131
+     }
+    ],
+    "cousins+anchor": [
+     {
+      "round": 1,
+      "weights": "9f915831911c",
+      "moved": 0.062856
+     },
+     {
+      "round": 2,
+      "weights": "3f52d0e637fc",
+      "moved": 0.061654
+     },
+     {
+      "round": 3,
+      "weights": "462c3a8f3000",
+      "moved": 0.061442
+     },
+     {
+      "round": 4,
+      "weights": "8efe21cbfcd5",
+      "moved": 0.061183
+     }
+    ],
+    "more steps, no new answers": [
+     {
+      "round": 1,
+      "weights": "ade30a23eec7",
+      "moved": 0.061143
+     },
+     {
+      "round": 2,
+      "weights": "5cca2562d19f",
+      "moved": 0.06077
+     },
+     {
+      "round": 3,
+      "weights": "c4435d74f238",
+      "moved": 0.060222
+     },
+     {
+      "round": 4,
+      "weights": "3db4253ddb70",
+      "moved": 0.059953
+     }
+    ]
+   },
+   "measured": {
+    "ok": true,
+    "dot": 101,
+    "n": 1000,
+    "cousins": 5,
+    "rounds": 4,
+    "base": [
+     40,
+     50,
+     51,
+     39,
+     48
+    ],
+    "round0": 54,
+    "arms": {
+     "cousins": [
+      {
+       "round": 1,
+       "perModel": [
+        47,
+        36,
+        51,
+        41,
+        49
+       ],
+       "kept": 367,
+       "dropped": 0,
+       "right": 50
+      },
+      {
+       "round": 2,
+       "perModel": [
+        34,
+        35,
+        43,
+        40,
+        43
+       ],
+       "kept": 791,
+       "dropped": 0,
+       "right": 36
+      },
+      {
+       "round": 3,
+       "perModel": [
+        30,
+        27,
+        38,
+        37,
+        40
+       ],
+       "kept": 1206,
+       "dropped": 0,
+       "right": 32
+      },
+      {
+       "round": 4,
+       "perModel": [
+        27,
+        34,
+        36,
+        27,
+        35
+       ],
+       "kept": 1694,
+       "dropped": 0,
+       "right": 28
+      }
+     ],
+     "clones": [
+      {
+       "round": 1,
+       "perModel": [
+        28
+       ],
+       "kept": 3062,
+       "dropped": 0,
+       "right": 28
+      },
+      {
+       "round": 2,
+       "perModel": [
+        27
+       ],
+       "kept": 3346,
+       "dropped": 0,
+       "right": 27
+      },
+      {
+       "round": 3,
+       "perModel": [
+        20
+       ],
+       "kept": 3603,
+       "dropped": 0,
+       "right": 20
+      },
+      {
+       "round": 4,
+       "perModel": [
+        19
+       ],
+       "kept": 3754,
+       "dropped": 0,
+       "right": 19
+      }
+     ],
+     "cousins+anchor": [
+      {
+       "round": 1,
+       "perModel": [
+        34,
+        41,
+        54,
+        44,
+        50
+       ],
+       "kept": 314,
+       "dropped": 53,
+       "right": 50
+      },
+      {
+       "round": 2,
+       "perModel": [
+        29,
+        36,
+        36,
+        38,
+        46
+       ],
+       "kept": 606,
+       "dropped": 85,
+       "right": 34
+      },
+      {
+       "round": 3,
+       "perModel": [
+        20,
+        31,
+        35,
+        37,
+        37
+       ],
+       "kept": 911,
+       "dropped": 130,
+       "right": 30
+      },
+      {
+       "round": 4,
+       "perModel": [
+        23,
+        27,
+        34,
+        29,
+        38
+       ],
+       "kept": 1248,
+       "dropped": 184,
+       "right": 34
+      }
+     ],
+     "more steps, no new answers": [
+      {
+       "round": 1,
+       "perModel": [
+        42,
+        45,
+        58,
+        50,
+        46
+       ],
+       "right": 55
+      },
+      {
+       "round": 2,
+       "perModel": [
+        37,
+        46,
+        54,
+        38,
+        49
+       ],
+       "right": 46
+      },
+      {
+       "round": 3,
+       "perModel": [
+        45,
+        49,
+        52,
+        31,
+        52
+       ],
+       "right": 48
+      },
+      {
+       "round": 4,
+       "perModel": [
+        41,
+        49,
+        56,
+        45,
+        44
+       ],
+       "right": 59
+      }
+     ]
+    },
+    "compare": {
+     "selfVsStart": {
+      "w": 15,
+      "l": 41,
+      "p": 0.9998827770695408
+     },
+     "selfVsSteps": {
+      "w": 13,
+      "l": 44,
+      "p": 0.9999934362784177
+     },
+     "cousinsVsClones": {
+      "w": 25,
+      "l": 16,
+      "p": 0.10551179880440031
+     },
+     "anchorVsNone": {
+      "w": 17,
+      "l": 11,
+      "p": 0.17246422544121742
+     }
+    },
+    "keptPrecision": 0.0362247412518482,
+    "keptAll": 4058,
+    "keptRight": 147,
+    "dropped": 452,
+    "mismatches": 0,
+    "bitsPerChar": [
+     0.9682,
+     0.9681,
+     0.9711,
+     0.9677,
+     0.9707
+    ]
+   },
+   "verdicts": [
+    {
+     "id": "G1",
+     "name": "It grows from a dot",
+     "bar": "every cousin's held-out story text costs at most 2.5 bits a character (guessing at random over its characters costs about 6)",
+     "pass": true,
+     "result": "bits a character, by cousin: 0.9682, 0.9681, 0.9711, 0.9677, 0.9707"
+    },
+    {
+     "id": "G2",
+     "name": "It learns the skill from 400 marked sums",
+     "bar": "before any teaching itself, every cousin gets at least 50 of the 1,000 held-out sums right",
+     "pass": false,
+     "result": "held-out sums right before teaching itself, by cousin: 40, 50, 51, 39, 48 of 1000"
+    },
+    {
+     "id": "S1",
+     "name": "It teaches itself",
+     "bar": "after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32",
+     "pass": false,
+     "result": "after the last round right on 28 of 1000, before the first on 54; it won 15 and lost 41 of the sums where they differed (luck: 0.9999)"
+    },
+    {
+     "id": "S2",
+     "name": "It is the answers, not the extra training",
+     "bar": "after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 400 marked sums alone, and luck would do that at most 1 time in 32",
+     "pass": false,
+     "result": "on their own agreed answers right on 28 of 1000, more steps, no new answers on 59; it won 13 and lost 44 of the sums where they differed (luck: 1.0000)"
+    },
+    {
+     "id": "S3",
+     "name": "Cousins, not clones",
+     "bar": "after the last round, the cousins beat the clones, and luck would do that at most 1 time in 32",
+     "pass": false,
+     "result": "cousins right on 28 of 1000, clones on 19; it won 25 and lost 16 of the sums where they differed (luck: 0.1055)"
+    },
+    {
+     "id": "S4",
+     "name": "What it keeps is mostly right",
+     "bar": "at least 90% of the answers the cousins kept, over all rounds, are right",
+     "pass": false,
+     "result": "147 of 4058 kept answers right (3.6%)"
+    },
+    {
+     "id": "S5",
+     "name": "Anyone can check it",
+     "bar": "every kept set, worked out again from the raw replies, is the set the record says: no mismatch",
+     "pass": true,
+     "result": "0 mismatches"
+    }
+   ],
+   "trace": {
+    "sum": "54 + 42",
+    "truth": "96",
+    "before": [
+     "11t",
+     "97",
+     "95",
+     "79",
+     "98"
+    ],
+    "rounds": [
+     [
+      "114",
+      "97",
+      "97",
+      "75",
+      "98"
+     ],
+     [
+      "94",
+      "97",
+      "96",
+      "97",
+      "97"
+     ],
+     [
+      "96",
+      "97",
+      "96",
+      "96",
+      "96"
+     ],
+     [
+      "96",
+      "97",
+      "97",
+      "95",
+      "96"
+     ]
+    ]
+   }
+  }
+ ],
  "sealed": null,
  "verdicts": [
   {

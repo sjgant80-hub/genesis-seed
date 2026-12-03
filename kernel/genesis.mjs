@@ -32,6 +32,7 @@ export function readGenome(g) {
   if (s.kind !== 'add') wrong.push('the only skill is add');
   if (!int(s.max, 9, 999)) wrong.push('skill.max must be 9..999');
   for (const k of ['labelled', 'pool', 'heldOut']) if (!int(s[k], 1, 1e6)) wrong.push(`skill.${k} must be a whole number from 1`);
+  if (s.write !== undefined && s.write !== 'plain' && s.write !== 'backwards') wrong.push("skill.write must be 'plain' or 'backwards'");
   if (wrong.length === 0 && s.labelled + s.pool + s.heldOut > (s.max + 1) ** 2) wrong.push('more problems asked for than there are sums');
   if (!int(l.cousins, 2, 16)) wrong.push('loop.cousins must be 2..16');
   if (!int(l.quorum, 1, 16) || l.quorum > l.cousins) wrong.push('loop.quorum must be 1..cousins');
@@ -50,8 +51,23 @@ export function problems(g) {
   const { labelled, pool, heldOut } = g.skill;
   return { labelled: all.slice(0, labelled), pool: all.slice(labelled, labelled + pool), heldOut: all.slice(labelled + pool, labelled + pool + heldOut) };
 }
-export const prompt = ([a, b]) => `${a}+${b}=`;
-export const line = ([a, b]) => `${a}+${b}=${a + b}\n`;
+// ── how a sum is written: the genome's skill.write says it.
+//    'plain'      84+22=106   (the first practice run, dot 101: no field means plain)
+//    'backwards'  84+22=601   both numbers padded to one width, the answer padded and written units first
+//    Practice 101 is why: written plainly, the first digit a model must write hangs on a carry it has not worked out
+//    yet; written backwards, each digit needs only the question and the digits already written. ──
+export const form = (g) => (g.skill.write === 'backwards' ? 'backwards' : 'plain');
+const pad = (n, w) => String(n).padStart(w, '0');
+const turn = (s) => s.split('').reverse().join('');
+// want(g, p) → the answer exactly as a right reply writes it
+export const want = (g, [a, b]) => (form(g) === 'plain' ? String(a + b) : turn(pad(a + b, String(2 * g.skill.max).length)));
+export const prompt = (g, [a, b]) => {
+  const w = String(g.skill.max).length;
+  return form(g) === 'plain' ? `${a}+${b}=` : `${pad(a, w)}+${pad(b, w)}=`;
+};
+export const line = (g, p) => `${prompt(g, p)}${want(g, p)}\n`;
+// plainly(g, answer) → an answer as a person reads it: the backwards form turned round, its padding dropped
+export const plainly = (g, answer) => (typeof answer !== 'string' || form(g) === 'plain' ? answer : turn(answer).replace(/^0+(?=[0-9])/, ''));
 
 // read(reply) → the answer a model wrote after "=": the digits up to the first newline, or null if it wrote anything else
 export function read(reply) {
@@ -59,8 +75,8 @@ export function read(reply) {
   const first = reply.split('\n')[0];
   return /^[0-9]{1,4}$/.test(first) ? first : null;
 }
-// right(p, reply) → the model's answer is the sum, written plainly (no leading zero)
-export const right = ([a, b], reply) => read(reply) === String(a + b);
+// right(g, p, reply) → the model wrote the answer exactly as the genome's form writes it (plain: no leading zero)
+export const right = (g, p, reply) => read(reply) === want(g, p);
 
 // ── the vote: an answer is kept when at least `quorum` of the models wrote that same well-formed answer.
 //    The most-written answer wins; on a tie, the one the earliest model wrote. ──
@@ -84,7 +100,7 @@ export function tasks(g) {
   const p = problems(g);
   return {
     v: 'genesis-seed/tasks/1', dot: g.dot,
-    labelled: p.labelled.map(line), pool: p.pool.map(prompt), heldOut: p.heldOut.map(prompt),
+    labelled: p.labelled.map((x) => line(g, x)), pool: p.pool.map((x) => prompt(g, x)), heldOut: p.heldOut.map((x) => prompt(g, x)),
     anchored: p.pool.map((_, i) => anchored(g, i)), cousinSeeds: cousinSeeds(g),
   };
 }

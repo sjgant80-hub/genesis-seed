@@ -45,6 +45,31 @@ S2 is the claim that matters: without it, any gain could just be more training. 
 likely than not; S2 uncertain (small models trained on their own answers often plateau, as The Distillation's second
 round did); S4 likely, because four of five different minds rarely agree on the same wrong sum.
 
+## The change after practice run 101 (written after its numbers, before practice run 102 started)
+
+Practice run 101 (dot 101, never counted; its record, its tasks and its grow log are in `data/practice/101/`) showed:
+
+- The cousins grew: 0.968 to 0.971 bits a character on unseen stories.
+- They did not learn to add. Before teaching themselves, each got 39 to 51 of 1,000 unseen sums right, and the last
+  digit of their answers was right about 1 time in 10, as often as a guess.
+- So teaching themselves made them worse: they agreed mostly on wrong sums (147 of the 4,058 answers they kept were
+  right, 3.6%), and after four rounds the cousins together were right on 28 sums where they had started on 54.
+  Our forecast above for S4 ("four of five different minds rarely agree on the same wrong sum") was wrong for minds
+  that had not learned the skill. It stays above as it was written.
+
+One thing changes, and it is in the genome (`skill.write`): how a sum is written. Written plainly (84+22=106), the
+first digit a model must write hangs on a carry it has not worked out yet. Now both numbers are padded to one width
+and the answer is padded and written backwards, units first (84+22=601, 07+05=210), so each digit needs only the
+question and the digits already written. Small transformers are known to learn sums far more easily this way
+(Lee et al., "Teaching Arithmetic to Small Transformers", 2023). The judge marks a reply against the answer written
+this way; the page turns answers round for reading.
+
+Also added: a third practice dot (103), in case practice 102 shows the start is still too weak or already too strong
+for the loop to show anything. The claims, their rules, the arms, the body, the food and the loop do not change.
+BAR_BITS and BAR_BASE are still set from practice before the seal. Practice 101 was grown from the genome as it was
+then (sums written plainly) and the page judges it by that genome; the judge refuses any record grown from a genome
+other than the one it is given.
+
 ## What counts
 
 One sealed run, on the genome's own dot (20261202), on Kaggle's free Tesla T4, at the sealed commit. The practice dots

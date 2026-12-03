@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { problems, hash32, vote, anchored } from '../kernel/genesis.mjs';
+import { problems, hash32, vote, anchored, want } from '../kernel/genesis.mjs';
 import { measure, verdicts, CLAIMS, BARS, winsLosses, ensemble, mark } from '../kernel/judge.mjs';
 
 const G0 = JSON.parse(readFileSync(new URL('../genome.json', import.meta.url), 'utf8'));
@@ -11,7 +11,8 @@ const G = { ...G0, skill: { ...G0.skill, max: 19, labelled: 40, pool: 200, heldO
 const ARMS = G.loop.arms;
 
 // a made-up model: right on a problem when its hash falls under its skill (out of 100), else it writes a wrong sum
-const say = (who, round, p, skill) => (hash32(`${who}|${round}|${p[0]}+${p[1]}`) % 100 < skill ? `${p[0] + p[1]}\n` : `${p[0] + p[1] + 1 + (hash32(`w${who}${p}`) % 3)}\n`);
+const wrongOf = (p, k) => want(G, [p[0], p[1] + 1 + k]);   // a well-formed answer to a nearby sum: wrong, and written the right way
+const say = (who, round, p, skill) => (hash32(`${who}|${round}|${p[0]}+${p[1]}`) % 100 < skill ? `${want(G, p)}\n` : `${wrongOf(p, hash32(`w${who}${p}`) % 3)}\n`);
 function madeUp({ learn = true, dot = G.dot } = {}) {
   const g = { ...G, dot }, P = problems(g), N = g.loop.cousins;
   const skill = (arm, m, r) => (arm === 'clones' ? 40 - 5 * r : arm === 'more steps, no new answers' ? 40 + r : learn ? 40 + 15 * r : 40) + (arm === 'clones' ? 0 : m);
@@ -30,28 +31,28 @@ function madeUp({ learn = true, dot = G.dot } = {}) {
         P.pool.forEach((p, i) => {
           const v = vote(lists.map((l) => l[i]), g.loop.quorum);
           if (!v.kept) return;
-          if (arm === 'cousins+anchor' && anchored(g, i) && v.answer !== String(p[0] + p[1])) { rec.droppedByAnchor.push(i); return; }
+          if (arm === 'cousins+anchor' && anchored(g, i) && v.answer !== want(g, p)) { rec.droppedByAnchor.push(i); return; }
           rec.kept.push(i);
         });
       }
       arms[arm].push(rec);
     }
   }
-  return { v: 'genesis-seed/record/1', dot, grown, arms };
+  return { v: 'genesis-seed/record/1', dot, genome: G, grown, arms };
 }
 
 test('the judge recounts a made-up record exactly as a plain recount does', () => {
   const rec = madeUp(), m = measure(rec, G), P = problems(G);
   assert.equal(m.ok, true, m.why);
   assert.deepEqual([m.n, m.cousins, m.rounds, m.mismatches], [120, 5, 3, 0]);
-  const plain = (l) => P.heldOut.filter((p, i) => l[i] === `${p[0] + p[1]}\n`).length;
+  const plain = (l) => P.heldOut.filter((p, i) => l[i] === `${want(G, p)}\n`).length;
   assert.deepEqual(m.base, rec.grown.map((c) => plain(c.heldOut)));
   assert.deepEqual(m.arms.cousins[2].perModel, rec.arms.cousins[2].heldOut.map(plain));
   assert.deepEqual(m.arms.clones[0].perModel, [plain(rec.arms.clones[0].heldOut[0])], 'clones are one mind');
   assert.equal(m.arms.cousins[0].kept, rec.arms.cousins[0].kept.length);
   assert.equal(m.arms['cousins+anchor'][1].dropped, rec.arms['cousins+anchor'][1].droppedByAnchor.length);
   assert.equal(m.arms['more steps, no new answers'][0].kept, undefined, 'the control writes no answers of its own');
-  const kr = rec.arms.cousins.reduce((t, r) => t + r.kept.filter((i) => { const p = P.pool[i]; return vote(r.pool.map((l) => l[i]), 4).answer === String(p[0] + p[1]); }).length, 0);
+  const kr = rec.arms.cousins.reduce((t, r) => t + r.kept.filter((i) => { const p = P.pool[i]; return vote(r.pool.map((l) => l[i]), 4).answer === want(G, p); }).length, 0);
   assert.equal(m.keptRight, kr); assert.equal(m.keptAll, rec.arms.cousins.reduce((t, r) => t + r.kept.length, 0));
   assert.deepEqual(m.bitsPerChar, [1.9, 1.91, 1.92, 1.93, 1.94]);
 });
@@ -78,9 +79,12 @@ test('a kept set changed after the run is a mismatch, and S5 fails', () => {
 });
 
 test('a record that does not read is never a result: every claim says why', () => {
-  const cases = [[null, 'the record is not for this genome'], [{ ...madeUp(), dot: 999 }, 'practice dot'], [{ ...madeUp(), grown: [] }, 'holds 0 grown cousins, not 5'], [{ ...madeUp(), arms: {} }, 'does not hold 3 rounds']];
+  const cases = [[null, 'the record is not for this genome'], [{ ...madeUp(), dot: 999 }, 'practice dot'], [{ ...madeUp(), grown: [] }, 'holds 0 grown cousins, not 5'], [{ ...madeUp(), arms: {} }, 'does not hold 3 rounds'], [{ ...madeUp(), genome: undefined }, 'grown from another genome'],
+    [{ ...madeUp(), genome: { ...G, skill: { ...G.skill, write: 'plain' } } }, 'grown from another genome'], [{ ...madeUp(), genome: { ...G, loop: { ...G.loop, arms: [...G.loop.arms].reverse() } } }, 'grown from another genome']];
   for (const [rec, why] of cases) { const m = measure(rec, G); assert.equal(m.ok, false); assert.ok(m.why.includes(why), m.why); assert.ok(verdicts(m).every((v) => v.pass === null && v.result === m.why)); }
   assert.equal(measure(madeUp(), { ...G, loop: { ...G.loop, quorum: 9 } }).ok, false, 'a genome that does not read');
+  const turned = Object.fromEntries(Object.entries(G).reverse().map(([k, v]) => [k, v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).reverse()) : v]));
+  assert.equal(measure({ ...madeUp(), genome: turned }, G).ok, true, 'the same genome with its keys in another order is the same genome');
   const bad = madeUp(); bad.arms.cousins[0].heldOut = 'garbage';
   assert.equal(measure(bad, G).why, '"cousins" round 1: the held-out replies are not 5 list(s) of 120');
   const shortPool = madeUp(); shortPool.arms.clones[1].pool = [shortPool.arms.clones[1].pool[0].slice(1)];
@@ -119,17 +123,21 @@ test('every pass mark is pinned at its edge', () => {
   assert.equal(verdicts(base).find((v) => v.id === 'S1').result, 'after the last round right on 105 of 1000, before the first on 100; it won 5 and lost 0 of the sums where they differed (luck: 0.0313)');
   assert.equal(verdicts(base).find((v) => v.id === 'G1').result, 'bits a character, by cousin: 2.5, 2.5, 2.5, 2.5, 2.5');
   assert.equal(verdicts(base).find((v) => v.id === 'S4').result, '9 of 10 kept answers right (90.0%)');
-  assert.match(measure({ dot: G.dot, grown: Array(5).fill({ heldOut: [] }), arms: { cousins: [], clones: [], 'cousins+anchor': [], 'more steps, no new answers': [] } }, G).why, /does not hold 3 rounds/);
-  const thrower = { dot: G.dot, get grown() { throw 'plain'; } };
+  assert.match(measure({ dot: G.dot, genome: G, grown: Array(5).fill({ heldOut: [] }), arms: { cousins: [], clones: [], 'cousins+anchor': [], 'more steps, no new answers': [] } }, G).why, /does not hold 3 rounds/);
+  const thrower = { dot: G.dot, genome: G, get grown() { throw 'plain'; } };
   assert.equal(measure(thrower, G).why, 'the record does not read: plain', 'a thrown non-error is still said');
 });
 
 test('the helpers: marking, the combined answer, wins and losses', () => {
   const P = [[1, 2], [3, 4], [5, 5]];
-  assert.deepEqual(mark(['3', '8\n', 'x'], P), [true, false, false]);
-  assert.deepEqual(mark('nope', P), [false, false, false]);
-  assert.deepEqual(ensemble([['3', '7', '9'], ['3', '6', '10'], ['4', '6', '10']], P), [true, false, true]);
-  assert.deepEqual(ensemble([['3'], 'x'], [[1, 2]]), [true]);
+  const PL = { ...G, skill: { ...G.skill, write: 'plain' } };
+  assert.deepEqual(mark(PL, ['3', '8\n', 'x'], P), [true, false, false]);
+  assert.deepEqual(mark(PL, 'nope', P), [false, false, false]);
+  assert.deepEqual(ensemble(PL, [['3', '7', '9'], ['3', '6', '10'], ['4', '6', '10']], P), [true, false, true]);
+  assert.deepEqual(ensemble(PL, [['3'], 'x'], [[1, 2]]), [true]);
+  assert.deepEqual(mark(G, ['30', '70\n', '3'], P), [true, true, false], 'backwards, padded to the widest sum (38: two digits)');
+  assert.deepEqual(ensemble(G, [['30', '3'], ['30', '01']], [[1, 2], [5, 5]]), [true, false], 'the combined answer is marked in the genome\'s form (a 1-1 tie goes to the first model\'s "3")');
+  assert.deepEqual(ensemble(G, [['30', '01'], ['3', '01']], [[1, 2], [5, 5]]), [true, true]);
   assert.deepEqual(winsLosses([true, true, false, false], [false, true, true, false]), { w: 1, l: 1, p: 0.75 });
   assert.equal(BARS.alpha, 1 / 32);
 });

@@ -117,7 +117,7 @@ async function rejudge() {
 const VOTE = ['v0', 'v1', 'v2', 'v3', 'v4'];
 function tryVote() {
   const v = GENESIS.vote(VOTE.map((id) => $(id).value), 4);
-  $('voteOut').innerHTML = v.kept ? `<span class="pass">Kept:</span> ${esc(v.answer)}, written by ${v.count} of 5. ${v.answer === '95' ? 'It is right; all five train on it.' : '<span class="fail">It is wrong, and all five train on it anyway.</span> Four minds rarely agree on the same wrong sum; clones always do.'}` : `<span class="fail">Not kept.</span> ${v.answer === null ? 'No well-formed answer.' : `The most-written answer, ${esc(v.answer)}, has ${v.count} of 5; it needs 4.`} Nothing is learned from this sum.`;
+  $('voteOut').innerHTML = v.kept ? `<span class="pass">Kept:</span> ${esc(v.answer)}, written by ${v.count} of 5. ${v.answer === '95' ? 'It is right; all five train on it.' : '<span class="fail">It is wrong, and all five train on it anyway.</span> Agreement is not truth: in the first practice run, cousins that had not yet learned to add agreed mostly on wrong sums. That is why the judge checks every kept answer, and why clones, who always agree, are an arm of their own.'}` : `<span class="fail">Not kept.</span> ${v.answer === null ? 'No well-formed answer.' : `The most-written answer, ${esc(v.answer)}, has ${v.count} of 5; it needs 4.`} Nothing is learned from this sum.`;
 }
 function clones() { for (const id of VOTE) $(id).value = $('v0').value === '95' ? '96' : $('v0').value; tryVote(); }
 

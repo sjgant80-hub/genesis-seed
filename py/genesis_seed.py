@@ -177,8 +177,12 @@ def sample(m, seed, n=300, start='Once upon a time'):
         p = F.softmax(m(x[:, -CTX:])[:, -1].float() / 0.8, -1); x = torch.cat([x, torch.multinomial(p, 1, generator=g)], 1)
     return dec(x[0].tolist())
 
-def truth(p):                       # code knows every sum: "37+58=" → "95"
-    a, b = p.rstrip('=').split('+'); return str(int(a) + int(b))
+BACKWARDS = G['skill'].get('write') == 'backwards'
+WIDE = len(str(2 * G['skill']['max']))
+def truth(p):                       # code knows every sum, written as the genome writes it (the kernel's want()):
+    a, b = p.rstrip('=').split('+')  # plain "37+58=" → "95" · backwards "37+58=" → "590" (095, units first)
+    s = str(int(a) + int(b))
+    return s.zfill(WIDE)[::-1] if BACKWARDS else s
 def read(r):                        # the same reading as the kernel's read()
     first = (r or '').split('\n')[0]
     return first if first.isdigit() and 1 <= len(first) <= 4 and all(c in '0123456789' for c in first) else None

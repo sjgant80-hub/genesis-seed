@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { page, stateNow, KERNELS, BAKED, body } from '../scripts/make-page.mjs';
 import STANDARD from '../vendor/house/standard.mjs';
-import { problems, hash32, vote, anchored } from '../kernel/genesis.mjs';
+import { problems, hash32, vote, anchored, want } from '../kernel/genesis.mjs';
 import { now } from '../tools/seal.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
@@ -42,7 +42,7 @@ test('the page as it stands says no more than the records on file', () => {
 
 // ── rehearsals on made-up records (a model that always answers by a hash; nothing here is about real models) ──
 const G = JSON.parse(read('genome.json'));
-const reply = (who, r, p, skill) => (hash32(`${who}|${r}|${p}`) % 100 < skill ? `${p[0] + p[1]}\n` : `${p[0] + p[1] + 1}\n`);
+const reply = (who, r, p, skill) => (hash32(`${who}|${r}|${p}`) % 100 < skill ? `${want(G, p)}\n` : `${want(G, [p[0], p[1] + 1])}\n`);
 function madeUp(dot) {
   const g = { ...G, dot }, P = problems(g), N = g.loop.cousins, R = g.loop.rounds;
   const sk = (arm, m, r) => (arm === 'clones' ? 30 - 3 * r : arm === 'more steps, no new answers' ? 30 + r : 30 + 12 * r) + m;
@@ -56,13 +56,13 @@ function madeUp(dot) {
         rec.pool = ms.map((m) => P.pool.map((p) => reply(who(m), `p${r}`, p, sk(arm, m, r))));
         const lists = arm === 'clones' ? Array(N).fill(rec.pool[0]) : rec.pool;
         rec.kept = []; rec.droppedByAnchor = [];
-        P.pool.forEach((p, i) => { const v = vote(lists.map((l) => l[i]), g.loop.quorum); if (!v.kept) return; if (arm === 'cousins+anchor' && anchored(g, i) && v.answer !== String(p[0] + p[1])) rec.droppedByAnchor.push(i); else rec.kept.push(i); });
+        P.pool.forEach((p, i) => { const v = vote(lists.map((l) => l[i]), g.loop.quorum); if (!v.kept) return; if (arm === 'cousins+anchor' && anchored(g, i) && v.answer !== want(g, p)) rec.droppedByAnchor.push(i); else rec.kept.push(i); });
       }
       arms[arm].push(rec);
     }
   }
   const grown = Array.from({ length: N }, (_, m) => ({ cousin: m, params: 10721664, bitsPerChar: 1.8 + m / 50, curve: [[0, 4.2], [5999, 1.3]], weights: `g${m}`.padEnd(64, '0'), samples: [`Once upon a time there was a made-up story ${m}.`], heldOut: P.heldOut.map((p) => reply(`base${m}`, 0, p, 30 + m)) }));
-  return { v: 'genesis-seed/record/1', dot, vocab: Array(66).fill('x'), machine: { device: 'Tesla T4' }, seconds: 3600, grown, arms };
+  return { v: 'genesis-seed/record/1', dot, genome: G, vocab: Array(66).fill('x'), machine: { device: 'Tesla T4' }, seconds: 3600, grown, arms };
 }
 function rehearse({ practice = false, sealed = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'genesis-page-'));

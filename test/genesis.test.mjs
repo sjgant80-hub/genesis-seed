@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { hash32, stream, readGenome, problems, prompt, line, read, right, vote, anchored, cousinSeeds, tasks, signTest } from '../kernel/genesis.mjs';
+import { hash32, stream, readGenome, problems, prompt, line, read, right, want, form, plainly, vote, anchored, cousinSeeds, tasks, signTest } from '../kernel/genesis.mjs';
 
 const G = JSON.parse(readFileSync(new URL('../genome.json', import.meta.url), 'utf8'));
 const small = (over = {}) => ({ ...G, skill: { ...G.skill, max: 9, labelled: 20, pool: 50, heldOut: 30, ...(over.skill || {}) }, loop: { ...G.loop, ...(over.loop || {}) }, ...(over.top || {}) });
@@ -27,6 +27,8 @@ test('the genome reads, and every wrong field is named', () => {
     'skill.labelled must be a whole number from 1', 'skill.pool must be a whole number from 1', 'skill.heldOut must be a whole number from 1',
     'loop.cousins must be 2..16', 'loop.quorum must be 1..cousins', 'loop.rounds must be 1..32', 'loop.anchor must be a share from 0 to 1', 'loop.arms must be the four arms, in order']);
   assert.deepEqual(readGenome(small({ skill: { labelled: 50, pool: 50, heldOut: 1 } })).wrong, ['more problems asked for than there are sums']);
+  assert.deepEqual(readGenome(small({ skill: { write: 'sideways' } })).wrong, ["skill.write must be 'plain' or 'backwards'"]);
+  assert.equal(readGenome(small({ skill: { write: 'plain' } })).ok, true); assert.equal(readGenome(small({ skill: { write: undefined } })).ok, true);
   assert.equal(readGenome(small({ skill: { labelled: 49, pool: 50, heldOut: 1 } })).ok, true, 'exactly every sum is allowed');
   assert.equal(readGenome(small({ loop: { quorum: 5 } })).ok, true, 'quorum may equal the cousins');
   assert.equal(readGenome(small({ loop: { anchor: 0 } })).ok, true); assert.equal(readGenome(small({ loop: { anchor: 1 } })).ok, true);
@@ -47,7 +49,12 @@ test('the sums: three sets that never meet, the same from the same dot, a differ
   assert.ok([...p.labelled, ...p.pool, ...p.heldOut].every(([a, b]) => a >= 0 && a <= 9 && b >= 0 && b <= 9));
   assert.deepEqual(problems(g), p);
   assert.notDeepEqual(problems({ ...g, dot: g.dot + 1 }).heldOut, p.heldOut);
-  assert.equal(prompt([37, 58]), '37+58='); assert.equal(line([37, 58]), '37+58=95\n');
+  const plain = { ...G, skill: { ...G.skill, write: undefined } };
+  assert.equal(prompt(plain, [37, 58]), '37+58='); assert.equal(line(plain, [37, 58]), '37+58=95\n');
+  assert.equal(prompt(G, [7, 58]), '07+58='); assert.equal(line(G, [7, 58]), '07+58=560\n', 'backwards: 065, units first');
+  assert.equal(line(G, [99, 99]), '99+99=891\n'); assert.equal(line(G, [0, 0]), '00+00=000\n'); assert.equal(line(G, [5, 5]), '05+05=010\n');
+  const big = { ...G, skill: { ...G.skill, max: 999 } };
+  assert.equal(line(big, [7, 58]), '007+058=5600\n', 'the answer is as wide as the biggest sum, 1,998');
   assert.deepEqual(problems(G).heldOut.slice(0, 3), problems(G).heldOut.slice(0, 3));
 });
 
@@ -55,8 +62,15 @@ test('reading a reply: the digits up to the first newline, written plainly, or n
   assert.equal(read('95\nmore'), '95'); assert.equal(read('95'), '95'); assert.equal(read('1234'), '1234');
   assert.equal(read('12345'), null); assert.equal(read(''), null); assert.equal(read('9 5'), null); assert.equal(read('-5'), null);
   assert.equal(read('95x'), null); assert.equal(read(null), null); assert.equal(read(95), null);
-  assert.equal(right([37, 58], '95\n'), true); assert.equal(right([37, 58], '095'), false, 'a leading zero is not the plain sum');
-  assert.equal(right([37, 58], '96'), false); assert.equal(right([0, 0], '0\n'), true);
+  const plain = { ...G, skill: { ...G.skill, write: 'plain' } };
+  assert.equal(form(plain), 'plain'); assert.equal(form(G), 'backwards'); assert.equal(form({ skill: {} }), 'plain', 'no field is the first practice run: plain');
+  assert.equal(right(plain, [37, 58], '95\n'), true); assert.equal(right(plain, [37, 58], '095'), false, 'a leading zero is not the plain sum');
+  assert.equal(right(plain, [37, 58], '96'), false); assert.equal(right(plain, [0, 0], '0\n'), true);
+  assert.equal(right(G, [37, 58], '590\n'), true); assert.equal(right(G, [37, 58], '95'), false, 'the plain form is not the backwards answer');
+  assert.equal(right(G, [37, 58], '59'), false, 'the padding is part of the answer'); assert.equal(right(G, [0, 0], '000'), true);
+  assert.equal(want(G, [37, 58]), '590'); assert.equal(want(plain, [37, 58]), '95');
+  assert.equal(plainly(G, '590'), '95'); assert.equal(plainly(G, '000'), '0'); assert.equal(plainly(G, '891'), '198'); assert.equal(plainly(G, '010'), '10');
+  assert.equal(plainly(plain, '095'), '095', 'a plain answer is shown as written'); assert.equal(plainly(G, null), null);
 });
 
 test('the vote keeps an answer only when enough models wrote it, and well-formed', () => {
@@ -91,7 +105,8 @@ test('the anchor picks its share of the pool by the dot alone; the cousins get t
 test('tasks: what the trainer reads is exactly the kernel\'s sums, anchor and seeds', () => {
   const g = small(), t = tasks(g), p = problems(g);
   assert.equal(t.v, 'genesis-seed/tasks/1'); assert.equal(t.dot, g.dot);
-  assert.deepEqual(t.labelled, p.labelled.map(line)); assert.deepEqual(t.pool, p.pool.map(prompt)); assert.deepEqual(t.heldOut, p.heldOut.map(prompt));
+  assert.deepEqual(t.labelled, p.labelled.map((x) => line(g, x))); assert.deepEqual(t.pool, p.pool.map((x) => prompt(g, x))); assert.deepEqual(t.heldOut, p.heldOut.map((x) => prompt(g, x)));
+  assert.ok(t.labelled.every((l) => /^[0-9]\+[0-9]=[0-9]{2}\n$/.test(l)), 'max 9: one-digit numbers, two-digit answers, backwards');
   assert.deepEqual(t.anchored, p.pool.map((_, i) => anchored(g, i))); assert.deepEqual(t.cousinSeeds, cousinSeeds(g));
   for (const dot of [G.dot, ...G.practiceDots]) assert.equal(readFileSync(new URL(`../tasks/${dot}.json`, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), JSON.stringify(tasks({ ...G, dot })) + '\n', `tasks/${dot}.json is the kernel's`);
 });

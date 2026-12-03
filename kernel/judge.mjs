@@ -1,18 +1,21 @@
 // judge.mjs — rule on a genesis run from its record alone: no model, no clock, no I/O. The sums are made again from
 // the genome's dot (genesis.mjs), every reply is marked by code, every kept set is worked out again from the raw
 // votes, and a record that does not say what its own replies say is a broken record, never a result.
-import { problems, right, vote, anchored, signTest, readGenome } from './genesis.mjs';
+import { problems, right, want, vote, anchored, signTest, readGenome } from './genesis.mjs';
 
 const isList = Array.isArray;
 const ALPHA = 1 / 32;
 
-// mark(replies, set) → for each problem, did the reply write the sum
-const mark = (replies, set) => set.map((p, i) => right(p, isList(replies) ? replies[i] : null));
+// mark(g, replies, set) → for each problem, did the reply write the answer the genome's form writes
+const mark = (g, replies, set) => set.map((p, i) => right(g, p, isList(replies) ? replies[i] : null));
 
-// ensemble(replyLists, set, quorum1) → each problem's majority answer over the models (any count), marked
-function ensemble(lists, set) {
-  return set.map((p, i) => { const v = vote(lists.map((l) => (isList(l) ? l[i] : null)), 1); return v.answer !== null && v.answer === String(p[0] + p[1]); });
+// ensemble(g, replyLists, set) → each problem's majority answer over the models (any count), marked
+function ensemble(g, lists, set) {
+  return set.map((p, i) => { const v = vote(lists.map((l) => (isList(l) ? l[i] : null)), 1); return v.answer !== null && v.answer === want(g, p); });
 }
+
+// canon(x) → one text for a value whatever order its keys were written in, so two genomes compare by what they say
+const canon = (x) => (isList(x) ? `[${x.map(canon).join(',')}]` : x && typeof x === 'object' ? `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${canon(x[k])}`).join(',')}}` : JSON.stringify(x));
 
 // winsLosses(a, b) → where the two differ: a right and b wrong, and the other way
 function winsLosses(a, b) {
@@ -28,6 +31,8 @@ export function measure(record, genome) {
     const gr = readGenome(genome);
     if (!gr.ok) return { ok: false, why: 'the genome does not read: ' + gr.wrong.join('; ') };
     if (!record || record.dot !== genome.dot && !(isList(genome.practiceDots) && genome.practiceDots.includes(record.dot))) return { ok: false, why: 'the record is not for this genome\'s dot or a practice dot' };
+    // the record carries the genome it was grown from; a record grown from any other genome is not judged by this one
+    if (canon(record.genome) !== canon(genome)) return { ok: false, why: 'the record was grown from another genome' };
     const g = { ...genome, dot: record.dot }, P = problems(g), Q = g.loop.quorum, N = g.loop.cousins, R = g.loop.rounds;
     if (!isList(record.grown) || record.grown.length !== N) return { ok: false, why: `the record holds ${isList(record.grown) ? record.grown.length : 0} grown cousins, not ${N}` };
     const arms = record.arms || {};
@@ -44,8 +49,8 @@ export function measure(record, genome) {
         if (a !== 'more steps, no new answers' && !lists(rec.pool, k, pool.length)) return { ok: false, why: `"${a}" round ${r + 1}: the pool replies are not ${k} list(s) of ${pool.length}` };
       }
     }
-    const base = record.grown.map((c) => mark(c.heldOut, held));
-    const round0 = ensemble(record.grown.map((c) => c.heldOut), held);
+    const base = record.grown.map((c) => mark(g, c.heldOut, held));
+    const round0 = ensemble(g, record.grown.map((c) => c.heldOut), held);
     let mismatches = 0, keptRight = 0, keptAll = 0, dropped = 0;
     const out = { ok: true, dot: record.dot, n: held.length, cousins: N, rounds: R, base: base.map(sum), round0: sum(round0), arms: {} };
     for (const a of g.loop.arms) {
@@ -53,16 +58,16 @@ export function measure(record, genome) {
       const per = [];
       for (const rec of arms[a]) {
         const lists = clones ? Array.from({ length: N }, () => (rec.heldOut || [])[0]) : rec.heldOut || [];
-        const row = { round: rec.round, perModel: lists.slice(0, clones ? 1 : N).map((l) => sum(mark(l, held))), ensemble: ensemble(lists, held) };
+        const row = { round: rec.round, perModel: lists.slice(0, clones ? 1 : N).map((l) => sum(mark(g, l, held))), ensemble: ensemble(g, lists, held) };
         if (fresh) {
           const poolLists = clones ? Array.from({ length: N }, () => (rec.pool || [])[0]) : rec.pool || [];
           const kept = [], drop = [];
           pool.forEach((p, i) => {
             const v = vote(poolLists.map((l) => (isList(l) ? l[i] : null)), Q);
             if (!v.kept) return;
-            if (anchor && anchored(g, i) && v.answer !== String(p[0] + p[1])) { drop.push(i); return; }
+            if (anchor && anchored(g, i) && v.answer !== want(g, p)) { drop.push(i); return; }
             kept.push(i);
-            if (a === 'cousins') { keptAll++; if (v.answer === String(p[0] + p[1])) keptRight++; }
+            if (a === 'cousins') { keptAll++; if (v.answer === want(g, p)) keptRight++; }
           });
           const same = (x, y) => isList(y) && x.length === y.length && x.every((v, k) => v === y[k]);
           if (!same(kept, rec.kept)) mismatches++;
