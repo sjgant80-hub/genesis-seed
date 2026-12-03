@@ -26,6 +26,7 @@ ap.add_argument('--dot', type=int, required=True)
 ap.add_argument('--out', required=True)
 ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ap.add_argument('--smoke', action='store_true', help='every size shrunk to seconds: proves the code runs, never counted')
+ap.add_argument('--grow-only', action='store_true', help='grow the cousins and stop before the loop: a sizing run, never counted (the judge cannot read it)')
 args = ap.parse_args()
 T0 = time.time()
 G = json.load(open(os.path.join(args.root, 'genome.json'), encoding='utf-8'))
@@ -211,6 +212,11 @@ for i, seed in enumerate(SEEDS):
     cells.append(m)
     torch.save(m.state_dict(), os.path.join(args.out, f'cell-{i}.pt'))
     say(f'cousin {i} grown: {params} weights · {bpc} bits a character · {sum(r is not None and r.split(chr(10))[0] == truth(p) for p, r in zip(HELD, grown[-1]["heldOut"]))} of {len(HELD)} held-out sums right')
+
+if args.grow_only:                  # a sizing run: how much the grown cousins can do, and nothing else
+    json.dump({'v': 'genesis-seed/sizing/1', 'dot': args.dot, 'genome': G, 'vocab': VOCAB, 'food': food, 'grown': grown,
+               'seconds': round(time.time() - T0)}, open(os.path.join(args.out, 'sizing.json'), 'w', encoding='utf-8'))
+    say('done · grow only · sizing written'); sys.exit(0)
 
 def copy_of(m):
     c = Cell().to(DEV); c.load_state_dict(m.state_dict()); return c

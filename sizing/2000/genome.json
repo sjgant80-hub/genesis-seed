@@ -1,0 +1,44 @@
+{
+ "v": "genesis-seed/1",
+ "note": "Sizing only, never counted: the genome with 2000 marked sums and two cousins.",
+ "dot": 201,
+ "practiceDots": [],
+ "body": {
+  "vocab": "characters",
+  "layers": 6,
+  "width": 384,
+  "heads": 6,
+  "context": 128
+ },
+ "food": {
+  "stories": "roneneldan/TinyStories · TinyStoriesV2-GPT4-train.txt, the first 24,000,000 bytes",
+  "storiesHeldOut": "roneneldan/TinyStories · TinyStoriesV2-GPT4-valid.txt, the first 1,000,000 bytes",
+  "skillShare": 0.25
+ },
+ "skill": {
+  "kind": "add",
+  "max": 99,
+  "write": "backwards",
+  "labelled": 2000,
+  "pool": 4000,
+  "heldOut": 1000
+ },
+ "grow": {
+  "steps": 6000,
+  "batch": 64,
+  "lr": 0.001
+ },
+ "loop": {
+  "cousins": 2,
+  "quorum": 2,
+  "rounds": 4,
+  "steps": 800,
+  "anchor": 0.15,
+  "arms": [
+   "cousins",
+   "clones",
+   "cousins+anchor",
+   "more steps, no new answers"
+  ]
+ }
+}
