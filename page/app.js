@@ -149,7 +149,7 @@ function beforeCiteHTML() {
     P('One model is enough.', `At the start the best single cousin (${Math.max(...a.singles.start)}) was as good as the five together (${m.round0}). After the loop each single cousin got ${Math.min(...a.singles.after)} to ${Math.max(...a.singles.after)}, so you would run one, not five.`),
     P('What "Anyone can check it" checks.', s5Line(r)),
     P('Two of the seven are checks, not tests.', 'G1 (bits a character) sits above every cousin ever grown here, so it shows the grow worked, nothing more; G2\'s bar was set from practice at these settings. S5 is bookkeeping. S1 to S4 are the tests of the idea.'),
-    P('Whose clocks.', `${cl ? [cl.githubGate, cl.kaggleList, cl.kaggleQueue].map(esc).join('. ') + '.' : ''} The dot has been public since the first commit, so nothing here can prove that no run was made on it before the seal; a next round would draw its dot from a public random number after the seal.`),
+    P('Whose clocks.', `${cl ? [cl.githubGate, cl.kaggleList].filter(Boolean).map(esc).join('. ') + '.' : ''}${cl && cl.kaggleJob ? ` The job, its script and its log are public: <a href="${esc(cl.kaggleJob)}">the run on Kaggle</a>.` : ''} The dot has been public since the first commit, so nothing here can prove that no run was made on it before the seal; a next round would draw its dot from a public random number after the seal.`),
     P('The weight count.', 'The page of claims, written before the alphabet was known, says 10,721,664 weights per cousin, from 65 expected characters. The stories came out at 78 characters, so each cousin has 10,726,656.'),
   ].join('');
 }

@@ -9,7 +9,7 @@
  },
  "clocks": {
   "githubGate": "GitHub gate run 47050637770 for the sealed commit a409b67, created 2026-12-03T06:31:05Z (GitHub's clock)",
-  "kaggleList": "Kaggle's own list of jobs gives genesis-run-20261202 a run time of 2026-12-03 06:31:47 UTC (Kaggle's clock)",
-  "kaggleQueue": "Kaggle held the job in its queue until about 08:44 UTC, waiting for a free GPU (our watcher's reading of Kaggle's status)"
+  "kaggleList": "Kaggle's own list of jobs showed genesis-run-20261202 at 06:31:47 UTC while it waited in the queue for a GPU, and 08:43:30 UTC once it ran (Kaggle's clock)",
+  "kaggleJob": "https://www.kaggle.com/code/simongant/genesis-run-20261202"
  }
 }
