@@ -1,0 +1,13 @@
+{
+ "v": "genesis-seed/seal/1",
+ "files": {
+  "genome.json": "431bc2b1ae2f0ab593cca7924b5a1902b70ad52e03cdfe7d576cd70a082802f8",
+  "CLAIMS.md": "9bda88636e185cc8eeb65d81c18468cee0fe6c53679368118f27275e5feadd86",
+  "kernel/genesis.mjs": "cc5fd053778d144a67985b7bffe135353f5f3ecafc890f36941adbed4e35d655",
+  "kernel/judge.mjs": "9058c5c278c34885e8b8d277f1e46bb528c535e868c0d00a36b0573d6e59a657",
+  "py/genesis_seed.py": "a8f7cc073169eecbf87b783aedf079cb2e3ab84e9a6b018732ff172fa5359b62",
+  "tasks/20261202.json": "632caa52398bf2b5521110e7b14a85236250f423e77e997a247379cb9bc3a602"
+ },
+ "sha256": "8a04b8c62cba5c9d630d993adbba564777801595c5bf2c52aefde51aa61cc159",
+ "sealed": "2026-12-03T06:29:59.669Z"
+}
