@@ -1,0 +1,21 @@
+{
+ "v": "genesis-seed/seal/skill2",
+ "files": {
+  "skill2/genome.json": "24d0ec13865ce4a45c8f9a7f46c75ac5bed506faf584b0e35b7f3a0c35cc4e37",
+  "skill2/CLAIMS.md": "9e38a3831ea57408077d66dc946fb1b66c4c6b1b33eb07916e833efd97a6b5db",
+  "skill2/kernel/skill2.mjs": "2e987d0c0ac7d1f358cb9c683df8c53a36997feb995f4d9d6db86aec1ea730ff",
+  "skill2/kernel/judge2.mjs": "293c4ef63cf7560c4eebdc3f52102cfed37dd7db65ec80169660a4920e800765",
+  "kernel/beacon.mjs": "964c48b7e4d825aad8df29754d09dbb9b21008ed92065a24739a53d188bcabb4",
+  "skill2/py/genesis_seed2.py": "af68ada342804f973b3eb6c23553b2e8b6316af1fedae16511f89306993ed2a7",
+  "skill2/tools/seal-skill2.mjs": "ca66d36fe5f49553307bab811184f53044ae6052cc2c8a9603875bcb8e1448e9"
+ },
+ "sha256": "7386c819afaafe6d91ce65c29d505c0b1d91a2d91cf5a27dc81bf15ec0a6ae6b",
+ "sealed": "2026-12-03T18:48:54.667Z",
+ "beacon": {
+  "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+  "name": "drand, default chain (the League of Entropy)",
+  "round": 6696483,
+  "due": "2026-12-03T19:18:30.000Z",
+  "latestWhenSealed": 6696423
+ }
+}
