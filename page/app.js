@@ -80,6 +80,19 @@ function traceHTML() {
     + t.rounds.map((r, k) => `<p>After round ${k + 1}: ${r.map((x) => `<code>${esc(x || '·')}</code>`).join(' ')}.</p>`).join('') + '<p>Nobody told them the answer. Each round they trained only on sums at least four of them agreed on.</p>';
 }
 
+// the line practice found, from the records: the weakest and the strongest start among the practice runs that wrote
+// sums backwards, and how often what their cousins agreed on was right
+function lineOf() {
+  // only runs whose grown cousins nearly always wrote an answer at all (102 and 103, made before the packing fix, did not)
+  const answered = (r) => Array.isArray(r.measured.formedBase) && r.measured.formedBase.every((f) => f >= 0.9 * r.measured.n);
+  const pr = ((S.state && S.state.practice) || []).filter((r) => r.form === 'backwards' && ok(r) && r.measured.keptAll > 0 && answered(r));
+  if (pr.length < 2) return '';
+  const start = (r) => r.measured.base.reduce((a, b) => a + b, 0) / r.measured.base.length / r.measured.n;
+  const by = [...pr].sort((a, b) => start(a) - start(b)), lo = by[0], hi = by[by.length - 1];
+  if (start(hi) - start(lo) < 0.3) return '';
+  return ` In practice, cousins that started weak (about ${Math.round(start(lo) * 100)}% right, dot ${lo.dot}) agreed mostly on wrong answers: ${pct(lo.measured.keptPrecision)} of what they kept was right, and teaching themselves helped nothing. From a strong start (about ${Math.round(start(hi) * 100)}%, dot ${hi.dot}), ${pct(hi.measured.keptPrecision)} was right.`;
+}
+
 function forWhom() {
   const st = S.state, P = (b, t) => `<p><b>${b}</b> ${esc(t)}</p>`;
   const done = st && st.sealed && ok(st.sealed);
@@ -88,9 +101,9 @@ function forWhom() {
     P('For whoever runs the work.', 'A model you grow from a file you hold, on a free graphics card, in under two hours. No account, no vendor, no per-seat fee.'),
     P('For the money person.', 'The cost is graphics-card time, and this ran on Kaggle\'s free tier. The self-teaching rounds need no labelled data beyond the first 800 sums.'),
     P('For the technology lead.', 'Two short checked files (the law and the judge) and one trainer. Every reply is published; your browser re-marks them with the same code.'),
-    P('For whoever carries the risk.', 'Agreement can still be wrong. The judge counts how many kept answers were right, and the clone arm shows what happens when there is no diversity.'),
+    P('For whoever carries the risk.', `Agreement can still be wrong.${lineOf()} The judge counts how many kept answers were right, and the clone arm shows what happens when there is no diversity.`),
     P('The case for the board.', done ? (passed('S1') && passed('S2') ? 'On a checkable skill, small models you grow yourself taught themselves from their own agreed answers, beyond what extra training gives.' : 'On this run the claims that say it teaches itself did not all pass. Do not build on the ones in red.') : 'When the run that counts is on file, this says what it showed, pass or fail.'),
-    P('How to roll it out.', 'Pick a job where code can check the answer. Grow several cousins from different dots. Keep only what most agree on, and test on sums they never saw, as this page does.'),
+    P('How to roll it out.', 'Pick a job where code can check the answer. Grow several cousins from different dots, and first make sure each one is already mostly right on its own: below that line, what they agree on is mostly wrong. Keep only what most agree on, and test on sums they never saw, as this page does.'),
   ].join('');
 }
 
