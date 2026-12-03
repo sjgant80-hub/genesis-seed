@@ -110,7 +110,7 @@ export function measure(record, genome) {
 //    into CLAIMS.md before the seal; everything else is fixed here. ──
 export const BARS = { bitsPerChar: 2.5, baseRight: 50, keptPrecision: 0.9, alpha: ALPHA };
 export const CLAIMS = [
-  { id: 'G1', name: 'It grows from a dot', bar: `every cousin's held-out story text costs at most ${BARS.bitsPerChar} bits a character (guessing at random over its characters costs about 6)` },
+  { id: 'G1', name: 'It grows from a dot', bar: `every cousin's held-out story text costs at most ${BARS.bitsPerChar.toFixed(1)} bits a character (guessing at random over its characters costs about 6)` },
   { id: 'G2', name: 'It learns the skill from 800 marked sums', bar: `before any teaching itself, every cousin gets at least ${BARS.baseRight} of the 1,000 held-out sums right` },
   { id: 'S1', name: 'It teaches itself', bar: 'after the last round, the cousins together are right on more held-out sums than before the first round, and luck would do that at most 1 time in 32' },
   { id: 'S2', name: 'It is the answers, not the extra training', bar: 'after the last round, the cousins that trained on their own agreed answers beat the cousins that trained just as long on the 800 marked sums alone, and luck would do that at most 1 time in 32' },

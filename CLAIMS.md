@@ -34,7 +34,7 @@ answer key. Each round rewrites every cousin's weights, and the record keeps eve
 "Together" means the answer most of the five wrote. "Luck" is the exact sign test over the sums where the two sides
 differ. The held-out sums are never seen in training, and never seen by the loop.
 
-BAR_BITS and BAR_BASE are set from the practice runs (dots 101 and 102, never counted) and written here before the
+The two growth bars (G1 and G2) are set from the practice runs (never counted) and written here before the
 seal. Nothing else on this page changes after the first practice run's numbers are seen. (This page was written and
 pushed while practice run 101 was running on Kaggle, before any of its numbers came back: GitHub's clock on this commit
 is the record of that.)
@@ -66,7 +66,7 @@ this way; the page turns answers round for reading.
 
 Also added: a third practice dot (103), in case practice 102 shows the start is still too weak or already too strong
 for the loop to show anything. The claims, their rules, the arms, the body, the food and the loop do not change.
-BAR_BITS and BAR_BASE are still set from practice before the seal. Practice 101 was grown from the genome as it was
+The two growth bars are still set from practice before the seal. Practice 101 was grown from the genome as it was
 then (sums written plainly) and the page judges it by that genome; the judge refuses any record grown from a genome
 other than the one it is given.
 
@@ -106,11 +106,19 @@ expect, most of what the cousins agree on is right and there are still sums to g
 
 What changed: `skill.labelled` 400 → 800, and the claim texts that carried the number (G2's name, S2's rule, and the
 control arm's line above) now say 800. Nothing else: the rules, the arms, the body, the food, the loop and the trainer
-are as they were for practice 104. BAR_BITS and BAR_BASE are set from practice runs 105 and 106 before the seal.
+are as they were for practice 104. The two growth bars are set from practice runs 105 and 106 before the seal.
 
 Our forecast, written before practice 105: S4 is the hard one. In every practice run so far, what the cousins agreed on
 was barely more often right than what any one of them wrote, because all five learn from the same marked sums and make
 the same mistakes. If that holds at 800, S4 fails and the loop may not climb.
+
+## How the two growth bars are set (written while practice 105 and 106 run, before any of their numbers)
+
+- G1: 1.0 bits a character. Every cousin grown so far, 42 of them across practice runs 101 to 104 and sizing runs 201
+  to 204, came in between 0.9656 and 0.9738, so a healthy grow passes and a broken one does not. Set now.
+- G2: the largest multiple of 25 at or below 90% of the weakest grown cousin in practice runs 105 and 106. Worked out
+  by code (tools/set-bars.mjs) from those two records; CI checks it again, and checks that the judge and this page
+  say the same numbers.
 
 ## What counts
 
