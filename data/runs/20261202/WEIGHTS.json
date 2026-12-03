@@ -1,0 +1,62 @@
+{
+ "v": "genesis-seed/weights/1",
+ "note": "The five cousins of the run that counts, as grown, before any teaching themselves. Each file is a PyTorch state dict (float32). fingerprint = the trainer's weights hash (py/genesis_seed.py weights_hash), the same as record.grown[i].weights in data/runs/20261202/record.json; tools/fingerprint.py works it out from the file with no PyTorch and nothing in the file run. sha256 = the hash of the file itself.",
+ "release": "https://github.com/sjgant80-hub/genesis-seed/releases/tag/sealed-run-20261202",
+ "sealedCommit": "a409b67aac847874e00be25d5f862a9ddab205a5",
+ "seal": "8a04b8c62cba5c9d630d993adbba564777801595c5bf2c52aefde51aa61cc159",
+ "dot": 20261202,
+ "trainedOn": "roneneldan/TinyStories (licence CDLA-Sharing-1.0) and the genome's marked sums",
+ "licence": "MIT, holder Simon Gant (the repository's licence)",
+ "cells": [
+  {
+   "cousin": 1,
+   "file": "cell-0.pt",
+   "bytes": 42927917,
+   "sha256": "0aeb6c763f3b8bca54e17b49cdab540d3147bf8d7b4da20ffa90edd81a9a9828",
+   "seed": 1609987864,
+   "weights": 10726656,
+   "fingerprint": "59496f41a60aba0c0186f3fd4a1a8ff006e8c6de3301083ac69a2717a63590ef",
+   "unseenRightInRecord": 820
+  },
+  {
+   "cousin": 2,
+   "file": "cell-1.pt",
+   "bytes": 42927917,
+   "sha256": "8cd7de2156549c1a0a5c9be94c652aba5c0d06aaf414fa8ca567f9c7934659c2",
+   "seed": 2838640703,
+   "weights": 10726656,
+   "fingerprint": "6231a1ffe5522942dbf7ac1e627305cb116b73d1c54daeccc9fa1e77f1ec2b92",
+   "unseenRightInRecord": 905
+  },
+  {
+   "cousin": 3,
+   "file": "cell-2.pt",
+   "bytes": 42927917,
+   "sha256": "f89957da23cfc9669f3e693fe3bcdfe618ad4f98cbe80e69cb2b26ab414d078b",
+   "seed": 1240496506,
+   "weights": 10726656,
+   "fingerprint": "c4e0b76bfa6d88304637b0d92c2b505bdb8788c035f684aa0ba74787f0af0bba",
+   "unseenRightInRecord": 853
+  },
+  {
+   "cousin": 4,
+   "file": "cell-3.pt",
+   "bytes": 42927917,
+   "sha256": "629d3350f6998738bd61a65273eb394e68556f9fddb8439ec4352ec141f37d72",
+   "seed": 2145528924,
+   "weights": 10726656,
+   "fingerprint": "7c0e2f990ee7c31b9d38dfff6abacd0235a031d0de8a32a4c0ba1fa38199ee2c",
+   "unseenRightInRecord": 957
+  },
+  {
+   "cousin": 5,
+   "file": "cell-4.pt",
+   "bytes": 42927917,
+   "sha256": "7571b16a44d5ad305ca42045c0f6c3a5ddc8ba1e7bdea87f30fe3e80c2da62dd",
+   "seed": 619998378,
+   "weights": 10726656,
+   "fingerprint": "117d87b0f18d553bd31eae4f45e47bed1c641948348ccc8dba8480b0be19e525",
+   "unseenRightInRecord": 934
+  }
+ ]
+}
