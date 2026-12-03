@@ -151,7 +151,8 @@ function s5Line(r) {
   const base = 'S5 checks the bookkeeping: that every kept set follows from the replies on record.';
   const w = r.weights, q = r.asked;
   if (!w || !w.match) return `${base} It cannot show that these models wrote those replies; to check that, grow it yourself.`;
-  const again = Array.isArray(q) && q.length ? ` Asked the ${r.measured.n} unseen sums again on ${esc(q[0].device)}, they gave the record's reply on ${q.map((x) => x.sameAsRecord).join(', ')} of ${r.measured.n}.` : '';
+  const where = (d) => (d === 'cpu' ? "a CPU (Kaggle's, not the graphics card that made the record)" : esc(d));
+  const again = Array.isArray(q) && q.length ? ` Downloaded from the release and asked the ${r.measured.n} unseen sums again on ${where(q[0].device)}, they gave the record's reply on ${q.map((x) => x.sameAsRecord).join(', ')} of ${r.measured.n}, and got ${q.map((x) => x.right).join(', ')} right, as the record says.` : '';
   return `${base} To tie the replies to the models, the ${w.cells} grown cousins are published (<a href="${esc(w.release)}">the release</a>): each file's fingerprint is the one in the record (tools/fingerprint.py), and py/ask.py asks them the sums.${again} The weights after the rounds were not saved, only their fingerprints.`;
 }
 

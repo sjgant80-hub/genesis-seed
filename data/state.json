@@ -4383,7 +4383,49 @@
    "release": "https://github.com/sjgant80-hub/genesis-seed/releases/tag/sealed-run-20261202",
    "match": true,
    "cells": 5
-  }
+  },
+  "asked": [
+   {
+    "cousin": 0,
+    "device": "cpu",
+    "asked": 1000,
+    "sameAsRecord": 1000,
+    "right": 820,
+    "recordRight": 820
+   },
+   {
+    "cousin": 1,
+    "device": "cpu",
+    "asked": 1000,
+    "sameAsRecord": 1000,
+    "right": 905,
+    "recordRight": 905
+   },
+   {
+    "cousin": 2,
+    "device": "cpu",
+    "asked": 1000,
+    "sameAsRecord": 1000,
+    "right": 853,
+    "recordRight": 853
+   },
+   {
+    "cousin": 3,
+    "device": "cpu",
+    "asked": 1000,
+    "sameAsRecord": 1000,
+    "right": 957,
+    "recordRight": 957
+   },
+   {
+    "cousin": 4,
+    "device": "cpu",
+    "asked": 1000,
+    "sameAsRecord": 1000,
+    "right": 934,
+    "recordRight": 934
+   }
+  ]
  },
  "tuning": {
   "runs": [
