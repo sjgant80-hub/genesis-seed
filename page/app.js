@@ -222,6 +222,12 @@ function round3HTML() {
   const rows = r3.verdicts.map((v) => `<p class="${v.pass === false ? 'bad' : v.pass === true ? 'pass' : 'wait'}"><b>${esc(v.id)} · ${esc(v.name)}.</b> ${v.pass === true ? 'Pass.' : v.pass === false ? 'FAIL, kept.' : 'Sealing now.'} ${esc(v.result)}</p>`).join('');
   return head + rows;
 }
+function round4HTML() {
+  const r4 = S.state && S.state.round4;
+  if (!r4) return 'Round 4 is not written yet.';
+  const head = `<p>The third organ of the fixing layer: each cousin eats its own diet (its own resample of the same marked sums) and its own two-in-five slice of the shared memory, so the five stay cousins, not clones. Controls in the same run: the undifferentiated cousins, the clones, plain training. ${r4.sealed ? `Sealed ${esc(String(r4.sealedAt).slice(0, 16).replace('T', ' '))} UTC (seal ${esc(r4.sealed.slice(0, 12))}), naming drand round ${esc(r4.round)}${r4.dot ? `; its dot: <b>${esc(r4.dot)}</b>` : ', not out yet'}.` : 'Its claims are written; the seal comes next.'} <a href="round4/CLAIMS.md">Round 4's claims</a>.</p>`;
+  return head + r4.verdicts.map((v) => `<p class="${v.pass === false ? 'bad' : v.pass === true ? 'pass' : 'wait'}"><b>${esc(v.id)} · ${esc(v.name)}.</b> ${v.pass === true ? 'Pass.' : v.pass === false ? 'FAIL, kept.' : 'Sealing now.'} ${esc(v.result)}</p>`).join('');
+}
 function round2HTML() {
   const r2 = S.state && S.state.round2;
   if (!r2) return 'Round 2 is not sealed yet.';
@@ -265,6 +271,7 @@ function render() {
   $('practiceStack').innerHTML = practiceHTML();
   $('round2Stack').innerHTML = round2HTML();
   $('round3Stack').innerHTML = round3HTML();
+  $('round4Stack').innerHTML = round4HTML();
   $('beforeCite').innerHTML = beforeCiteHTML();
   $('tuned').innerHTML = tunedHTML();
   const pr = st ? st.practice : [];

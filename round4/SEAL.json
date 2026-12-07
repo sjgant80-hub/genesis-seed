@@ -1,0 +1,27 @@
+{
+ "v": "genesis-seed/seal/round4",
+ "files": {
+  "round4/genome.json": "c65f7b2c4ba155c8b477f77616c94dc3b0f72ab86619d1ab66288de78f8d4142",
+  "round4/CLAIMS.md": "80f5ddf85f312cb98d06a619ea1f60fcfb41538bb49ba03be56cf6d456aa77aa",
+  "kernel/genesis.mjs": "cc5fd053778d144a67985b7bffe135353f5f3ecafc890f36941adbed4e35d655",
+  "kernel/beacon.mjs": "964c48b7e4d825aad8df29754d09dbb9b21008ed92065a24739a53d188bcabb4",
+  "kernel/checker.mjs": "12d366f554d8196102756963c46747cf19f1ba846ce2e23f73609ccf8c4e94e2",
+  "kernel/differentiate.mjs": "8d130145660e880ee1585d5418258db094dec8062e397af5bd8f293d8a377445",
+  "kernel/divergence.mjs": "dea2745a24a77903309b52599592fc3f15a18b7b220f7cbf7b1db13d7bc3f7ac",
+  "kernel/stem.mjs": "c3240dabdbb6c4cbda29ffa04b047210ad4cb4c5f08bbd57600dd5fc31cd47ad",
+  "kernel/round4.mjs": "06a7b781fba0c6a55cdee8d5427a24939e5c504a195e83b54159ba41e625f55a",
+  "kernel/claims-r4.mjs": "3b7c1172b14228d244c3ac43d5e20ffd0c2534604ae70f9b2f7f803e94b13f8e",
+  "vendor/sovereign-mind/lockin.mjs": "a48b96bb7bca5740fa1ccd090ca51d3c8372184bf3c0cc3dd36ca9758085c0dd",
+  "py/differentiate.py": "4c2e8239cd25540dbebe2b47347a3a3566d9865004550846e61f5e7ad5fe1c90",
+  "tools/seal4.mjs": "6ec01b4bc808bbf689b61b436fa84140ba326968b00e88e95b0310126df63100"
+ },
+ "sha256": "cebfeb8a662de47144e6955b4f0555b024d5473e51d5be33ca4473333b3ae225",
+ "sealed": "2026-12-07T11:15:34.507Z",
+ "beacon": {
+  "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+  "name": "drand, default chain (the League of Entropy)",
+  "round": 6707097,
+  "due": "2026-12-07T11:45:30.000Z",
+  "latestWhenSealed": 6707037
+ }
+}
