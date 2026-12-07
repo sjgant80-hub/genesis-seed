@@ -1,0 +1,48 @@
+{
+ "v": "genesis-seed/1",
+ "note": "Round 4: the genome of rounds 1 and 2, byte for byte in everything that grows the cousins, run by py/differentiate.py: the third arm is DIFFERENTIATED (each cousin its own bootstrap of the marked sums and its own two-in-five slice of the shared memory) instead of cousins+anchor. loop.arms keeps the law’s four names; the record names the third arm differentiated. No dot: drawn after the seal.",
+ "dot": 1348987289,
+ "practiceDots": [],
+ "body": {
+  "vocab": "characters",
+  "layers": 6,
+  "width": 384,
+  "heads": 6,
+  "context": 128
+ },
+ "food": {
+  "stories": "roneneldan/TinyStories · TinyStoriesV2-GPT4-train.txt, the first 24,000,000 bytes",
+  "storiesHeldOut": "roneneldan/TinyStories · TinyStoriesV2-GPT4-valid.txt, the first 1,000,000 bytes",
+  "skillShare": 0.25
+ },
+ "skill": {
+  "kind": "add",
+  "max": 99,
+  "write": "backwards",
+  "labelled": 800,
+  "pool": 4000,
+  "heldOut": 1000
+ },
+ "grow": {
+  "steps": 6000,
+  "batch": 64,
+  "lr": 0.001
+ },
+ "loop": {
+  "cousins": 5,
+  "quorum": 4,
+  "rounds": 4,
+  "steps": 800,
+  "anchor": 0.15,
+  "arms": [
+   "cousins",
+   "clones",
+   "cousins+anchor",
+   "more steps, no new answers"
+  ],
+  "differentiate": {
+   "diet": "bootstrap",
+   "memorySlots": 2
+  }
+ }
+}
