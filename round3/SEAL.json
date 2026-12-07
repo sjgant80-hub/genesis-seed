@@ -1,0 +1,27 @@
+{
+ "v": "genesis-seed/seal/round3",
+ "files": {
+  "round3/genome.json": "c2ca595ab46f6b18f0d3472139931e6afc165bf036e13b3796a3d47537237981",
+  "round3/CLAIMS.md": "7533cba02af310b9bc0f54795a9a6c19f5a18072d9c970f6986451ca54937d76",
+  "round3/GRANT.md": "658c14e2b54cf5fe758007b3407141718388b2abcf6c4f259a90f36301269802",
+  "kernel/genesis.mjs": "cc5fd053778d144a67985b7bffe135353f5f3ecafc890f36941adbed4e35d655",
+  "kernel/beacon.mjs": "964c48b7e4d825aad8df29754d09dbb9b21008ed92065a24739a53d188bcabb4",
+  "kernel/checker.mjs": "12d366f554d8196102756963c46747cf19f1ba846ce2e23f73609ccf8c4e94e2",
+  "kernel/grounded-gate.mjs": "37a10a2ce977f377eca953313f1ee1369d2055a5b2b8235bb135f75ccb63f686",
+  "kernel/round3.mjs": "ef57b0ef9e17bd93a60cf93c6a40d0a2d974174dd83131d6e1f1e2d7c641e16d",
+  "kernel/claims-r3.mjs": "67620d68e05239d251dc0448f6b71e3d1ffbc19a3324b70435daeba90aea5918",
+  "vendor/sovereign-mind/phi.mjs": "e41e8d07e47aadd2115f968ff43ceca161f41f12992e01a5f1955fabb5e6d877",
+  "vendor/sovereign-mind/lockin.mjs": "a48b96bb7bca5740fa1ccd090ca51d3c8372184bf3c0cc3dd36ca9758085c0dd",
+  "py/genesis_seed.py": "a8f7cc073169eecbf87b783aedf079cb2e3ab84e9a6b018732ff172fa5359b62",
+  "tools/seal3.mjs": "1d7b92c8fa74382bb18c4502cb2c88b459e97737b2c811e7fa03baca186b0f53"
+ },
+ "sha256": "622e4261d4fdb3bca5451bc607e2c9f1579b19e3326c29ddaecdc9b75b300d1a",
+ "sealed": "2026-12-07T10:34:49.701Z",
+ "beacon": {
+  "chain": "8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce",
+  "name": "drand, default chain (the League of Entropy)",
+  "round": 6707015,
+  "due": "2026-12-07T11:04:30.000Z",
+  "latestWhenSealed": 6706955
+ }
+}

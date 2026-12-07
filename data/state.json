@@ -5185,6 +5185,58 @@
    }
   }
  },
+ "round3": {
+  "sealed": "622e4261d4fdb3bca5451bc607e2c9f1579b19e3326c29ddaecdc9b75b300d1a",
+  "sealedAt": "2026-12-07T10:34:49.701Z",
+  "round": 6707015,
+  "due": "2026-12-07T11:04:30.000Z",
+  "dot": null,
+  "verdicts": [
+   {
+    "id": "G0",
+    "name": "The grounded gate is the gate that ran",
+    "bar": "in every round of the grounded arm, every sum in memory had quorum agreement AND the oracle's yes, every such sum is in memory, and every agreed sum the oracle refused is on the record's refused list, and nothing else",
+    "pass": null,
+    "result": "the run has not been made"
+   },
+   {
+    "id": "G1",
+    "name": "Diversity holds: the grounded minds' mistakes stay their own",
+    "bar": "the share of one mind's held-out mistakes another made too rises by at most 0.1 from the grown minds to the grounded arm's last round, and ends below the agreement-only arm's",
+    "pass": null,
+    "result": "the run has not been made"
+   },
+   {
+    "id": "G2",
+    "name": "The gate does not fade",
+    "bar": "in every round the grounded gate keeps out every wrong answer the minds agree on (by construction of the oracle: this half checks the plumbing), and the agreement-only gate in the same run keeps out less than 25% of wrong answers by the last round (the fade, on a fresh dot)",
+    "pass": null,
+    "result": "the run has not been made"
+   },
+   {
+    "id": "G3",
+    "name": "Lock-in breaks: wrong answers get put right",
+    "bar": "of the pool sums the minds got wrong in round 1, the grounded arm gets at least 25% right in the last round, at least 10 points more than the agreement-only arm",
+    "pass": null,
+    "result": "the run has not been made"
+   },
+   {
+    "id": "G4",
+    "name": "The keystone turns significant: the grounded mesh beats its best member",
+    "bar": "held-out sums, last round: the grounded minds voting get more right than the best made without the shared memory (plain training's minds alone or voting, mind 0 taught only by itself), one-sided sign test p under 0.05",
+    "pass": null,
+    "result": "the run has not been made"
+   },
+   {
+    "id": "G5",
+    "name": "It beats both controls",
+    "bar": "held-out sums, last round, voting: the grounded minds get more right than the agreement-only minds and more than plain training's minds, each one-sided sign test p under 0.05",
+    "pass": null,
+    "result": "the run has not been made"
+   }
+  ],
+  "reading": null
+ },
  "verdicts": [
   {
    "id": "G1",

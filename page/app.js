@@ -215,6 +215,13 @@ function buyCost() {
 }
 
 // round 2: the same run on a dot drawn after its seal from a public random number; its verdicts when on file
+function round3HTML() {
+  const r3 = S.state && S.state.round3;
+  if (!r3) return 'Round 3 is not written yet.';
+  const head = `<p>The first organ of the fixing layer: the same loop with code's check on every answer, not 15%. An answer enters memory only if four of five minds wrote it AND it is right. Controls in the same run: agreement only, and plain training. ${r3.sealed ? `Sealed ${esc(String(r3.sealedAt).slice(0, 16).replace('T', ' '))} UTC (seal ${esc(r3.sealed.slice(0, 12))}), naming drand round ${esc(r3.round)}${r3.dot ? `; its dot: <b>${esc(r3.dot)}</b>` : ', not out yet'}.` : 'Its claims are written; the seal comes next.'} <a href="round3/CLAIMS.md">Round 3's claims</a>, written before its seal.</p>`;
+  const rows = r3.verdicts.map((v) => `<p class="${v.pass === false ? 'bad' : v.pass === true ? 'pass' : 'wait'}"><b>${esc(v.id)} · ${esc(v.name)}.</b> ${v.pass === true ? 'Pass.' : v.pass === false ? 'FAIL, kept.' : 'Sealing now.'} ${esc(v.result)}</p>`).join('');
+  return head + rows;
+}
 function round2HTML() {
   const r2 = S.state && S.state.round2;
   if (!r2) return 'Round 2 is not sealed yet.';
@@ -257,6 +264,7 @@ function render() {
   $('trace').innerHTML = traceHTML();
   $('practiceStack').innerHTML = practiceHTML();
   $('round2Stack').innerHTML = round2HTML();
+  $('round3Stack').innerHTML = round3HTML();
   $('beforeCite').innerHTML = beforeCiteHTML();
   $('tuned').innerHTML = tunedHTML();
   const pr = st ? st.practice : [];

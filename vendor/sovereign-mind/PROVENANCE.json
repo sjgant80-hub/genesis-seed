@@ -1,0 +1,10 @@
+{
+ "v": "genesis-seed/vendor/1",
+ "note": "the Sovereign Mind's instruments, copied byte for byte; gated there (witness v0.6: phi.mjs 32/32, lockin.mjs 22/22)",
+ "source": "https://github.com/sjgant80-hub/sovereign-mind",
+ "commit": "80836dc855ddaa6376e2e5a96a951b0cf93366bf",
+ "files": {
+  "vendor/sovereign-mind/phi.mjs": { "from": "src/phi.mjs", "sha256": "e41e8d07e47aadd2115f968ff43ceca161f41f12992e01a5f1955fabb5e6d877" },
+  "vendor/sovereign-mind/lockin.mjs": { "from": "src/lockin.mjs", "sha256": "a48b96bb7bca5740fa1ccd090ca51d3c8372184bf3c0cc3dd36ca9758085c0dd" }
+ }
+}

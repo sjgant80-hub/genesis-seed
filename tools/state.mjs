@@ -7,6 +7,8 @@ import { measure, verdicts, CLAIMS, BARS } from '../kernel/judge.mjs';
 import { check as sealCheck } from './seal.mjs';
 import { after, tuning } from './after.mjs';
 import { rates, checking, gpu } from '../kernel/cost.mjs';
+import { readRound3 } from '../kernel/round3.mjs';
+import { verdicts as verdicts3 } from '../kernel/claims-r3.mjs';
 
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const short = (h) => (typeof h === 'string' ? h.slice(0, 12) : null);
@@ -73,6 +75,20 @@ function round2(root) {
   return out;
 }
 
+// round3(root) → round 3 (the grounded gate): its seal, the drand round, the dot, and its reading and verdicts once
+// the record is on file; the claims, pending, before that; null before the claims exist
+function round3(root) {
+  if (!existsSync(join(root, 'round3', 'CLAIMS.md'))) return null;
+  const sp = join(root, 'round3', 'SEAL.json'), bp = join(root, 'round3', 'BEACON.json'), rp = join(root, 'data', 'round3', 'record.json');
+  const seal = existsSync(sp) ? json(sp) : null, b = existsSync(bp) ? json(bp) : null;
+  const reading = b && existsSync(rp) ? readRound3(json(rp)) : null;
+  return {
+    sealed: seal ? seal.sha256 : null, sealedAt: seal ? seal.sealed : null, round: seal && seal.beacon ? seal.beacon.round : null, due: seal && seal.beacon ? seal.beacon.due : null,
+    dot: b ? b.dot : null, verdicts: verdicts3(reading),
+    reading: reading ? { right: reading.right, same: { grown: reading.same.grown.rate, grounded: reading.same.grounded.rate, agree: reading.same.agree.rate, plain: reading.same.plain.rate }, filters: { grounded: reading.filters.grounded.map((f) => f.share), agree: reading.filters.agree.map((f) => f.share) }, correction: reading.correction, lesion: { whole: reading.lesion.whole, best: reading.lesion.best, bestCount: reading.lesion.bestCount, p: reading.lesion.p } } : null,
+  };
+}
+
 export function state(root = '.') {
   const g = json(join(root, 'genome.json'));
   const seal = existsSync(join(root, 'SEAL.json')) ? json(join(root, 'SEAL.json')) : null;
@@ -90,7 +106,7 @@ export function state(root = '.') {
   return {
     v: 'genesis-seed/state/1', genome: g, claims: CLAIMS, bars: BARS,
     seal: seal ? { sha256: seal.sha256, sealed: seal.sealed, holds: wrong.length === 0, wrong, pushed: seal.pushed || null } : null,
-    practice, sealed, tuning: tuning(root), brochure: brochure(root, sealedRec), round2: round2(root),
+    practice, sealed, tuning: tuning(root), brochure: brochure(root, sealedRec), round2: round2(root), round3: round3(root),
     verdicts: sealed ? sealed.verdicts : verdicts({ ok: false, why: seal ? 'the sealed run is not on file yet' : 'not sealed yet: the claims are written, the run that counts has not been made' }),
   };
 }
