@@ -1,0 +1,44 @@
+{
+ "v": "genesis-seed/1",
+ "note": "Round 3: the genome of rounds 1 and 2, byte for byte in everything that grows the cousins, with ONE change: the anchor is on every sum (loop.anchor 1). In the cousins+anchor arm an answer enters the minds’ memory only if four of five wrote it AND code’s check says it is right. The other arms are the controls: cousins (agreement only) and more steps (plain training). No dot: it is drawn after the seal from a public random number.",
+ "dot": 2040047892,
+ "practiceDots": [],
+ "body": {
+  "vocab": "characters",
+  "layers": 6,
+  "width": 384,
+  "heads": 6,
+  "context": 128
+ },
+ "food": {
+  "stories": "roneneldan/TinyStories · TinyStoriesV2-GPT4-train.txt, the first 24,000,000 bytes",
+  "storiesHeldOut": "roneneldan/TinyStories · TinyStoriesV2-GPT4-valid.txt, the first 1,000,000 bytes",
+  "skillShare": 0.25
+ },
+ "skill": {
+  "kind": "add",
+  "max": 99,
+  "write": "backwards",
+  "labelled": 800,
+  "pool": 4000,
+  "heldOut": 1000
+ },
+ "grow": {
+  "steps": 6000,
+  "batch": 64,
+  "lr": 0.001
+ },
+ "loop": {
+  "cousins": 5,
+  "quorum": 4,
+  "rounds": 4,
+  "steps": 800,
+  "anchor": 1,
+  "arms": [
+   "cousins",
+   "clones",
+   "cousins+anchor",
+   "more steps, no new answers"
+  ]
+ }
+}
