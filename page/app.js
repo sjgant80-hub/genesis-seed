@@ -220,7 +220,9 @@ function round3HTML() {
   if (!r3) return 'Round 3 is not written yet.';
   const head = `<p>The first organ of the fixing layer: the same loop with code's check on every answer, not 15%. An answer enters memory only if four of five minds wrote it AND it is right. Controls in the same run: agreement only, and plain training. ${r3.sealed ? `Sealed ${esc(String(r3.sealedAt).slice(0, 16).replace('T', ' '))} UTC (seal ${esc(r3.sealed.slice(0, 12))}), naming drand round ${esc(r3.round)}${r3.dot ? `; its dot: <b>${esc(r3.dot)}</b>` : ', not out yet'}.` : 'Its claims are written; the seal comes next.'} <a href="round3/CLAIMS.md">Round 3's claims</a>, written before its seal.</p>`;
   const rows = r3.verdicts.map((v) => `<p class="${v.pass === false ? 'bad' : v.pass === true ? 'pass' : 'wait'}"><b>${esc(v.id)} · ${esc(v.name)}.</b> ${v.pass === true ? 'Pass.' : v.pass === false ? 'FAIL, kept.' : 'Sealing now.'} ${esc(v.result)}</p>`).join('');
-  return head + rows;
+  const rd = r3.reading, own = rd && rd.alone && Array.isArray(rd.alone.grounded) ? Math.max(...rd.alone.grounded) : null;
+  const limits = rd ? `<p><b>What this does not show.</b> Sums have a perfect check, so this gate is only as good as its checker; most work has no such check.${own !== null && own > rd.right.grounded ? ` Inside the grounded arm one mind alone got ${esc(own.toLocaleString('en-GB'))} of 1,000, the vote ${esc(rd.right.grounded)}: the keystone, as sealed, compares the vote with minds trained without the shared memory, and that is the comparison it wins.` : ''}</p>` : '';
+  return head + rows + limits;
 }
 function round4HTML() {
   const r4 = S.state && S.state.round4;

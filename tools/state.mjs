@@ -2,7 +2,7 @@
 // record, how each cousin grew, the cell's own words, how far each round rewrote the weights, and one sum followed.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { problems, vote, want, plainly, form } from '../kernel/genesis.mjs';
+import { problems, vote, want, plainly, form, right } from '../kernel/genesis.mjs';
 import { measure, verdicts, CLAIMS, BARS } from '../kernel/judge.mjs';
 import { check as sealCheck } from './seal.mjs';
 import { after, tuning } from './after.mjs';
@@ -77,17 +77,25 @@ function round2(root) {
   return out;
 }
 
+// alone(rec, arm) → how many held-out sums each mind got right by itself in the arm's last round, so the page can say
+// plainly when one mind beat its own arm's vote; null when the arm is not in the record
+export function alone(rec, arm) {
+  const rounds = rec && rec.arms && rec.arms[arm];
+  if (!Array.isArray(rounds) || !rounds.length) return null;
+  const g = { ...rec.genome, dot: rec.dot }, held = problems(g).heldOut;
+  return rounds[rounds.length - 1].heldOut.map((m) => m.filter((x, i) => right(g, held[i], x)).length);
+}
 // round3(root) → round 3 (the grounded gate): its seal, the drand round, the dot, and its reading and verdicts once
 // the record is on file; the claims, pending, before that; null before the claims exist
 function round3(root) {
   if (!existsSync(join(root, 'round3', 'CLAIMS.md'))) return null;
   const sp = join(root, 'round3', 'SEAL.json'), bp = join(root, 'round3', 'BEACON.json'), rp = join(root, 'data', 'round3', 'record.json');
   const seal = existsSync(sp) ? json(sp) : null, b = existsSync(bp) ? json(bp) : null;
-  const reading = b && existsSync(rp) ? readRound3(json(rp)) : null;
+  const rec = b && existsSync(rp) ? json(rp) : null, reading = rec ? readRound3(rec) : null;
   return {
     sealed: seal ? seal.sha256 : null, sealedAt: seal ? seal.sealed : null, round: seal && seal.beacon ? seal.beacon.round : null, due: seal && seal.beacon ? seal.beacon.due : null,
     dot: b ? b.dot : null, verdicts: verdicts3(reading),
-    reading: reading ? { right: reading.right, same: { grown: reading.same.grown.rate, grounded: reading.same.grounded.rate, agree: reading.same.agree.rate, plain: reading.same.plain.rate }, filters: { grounded: reading.filters.grounded.map((f) => f.share), agree: reading.filters.agree.map((f) => f.share) }, correction: reading.correction, lesion: { whole: reading.lesion.whole, best: reading.lesion.best, bestCount: reading.lesion.bestCount, p: reading.lesion.p } } : null,
+    reading: reading ? { right: reading.right, same: { grown: reading.same.grown.rate, grounded: reading.same.grounded.rate, agree: reading.same.agree.rate, plain: reading.same.plain.rate }, filters: { grounded: reading.filters.grounded.map((f) => f.share), agree: reading.filters.agree.map((f) => f.share) }, correction: reading.correction, lesion: { whole: reading.lesion.whole, best: reading.lesion.best, bestCount: reading.lesion.bestCount, p: reading.lesion.p }, alone: { grounded: alone(rec, 'cousins+anchor'), agree: alone(rec, 'cousins') } } : null,
   };
 }
 

@@ -21,6 +21,14 @@ Passing is not the same as worth buying — about 200 more marked sums would hav
 public from the first commit, so nothing proves it was not tried first; round 2 is sealed and its dot comes from a drand
 round published after the seal.
 
+**Round 3 is a result: every agreed answer checked against reality.** Sealed before its drand number (dot 2040047892),
+run once on Kaggle (`simongant/genesis-round3-2040047892`), judged with no model. **6 of 6 claims pass (G0–G5):**
+the grounded gate let in no wrong answer in any round, where agreement alone kept out 72.8% in round 1 and 5.0% by round 4;
+the minds' mistakes stayed their own (0.196 shared, against 0.734 with agreement alone); 353 of 364 sums first got wrong
+were put right (97.0%, against 57.4%); voting, the grounded minds got 996 of 1,000 held-out sums, against 910 for the best
+mind trained without the shared memory (won 86, lost 0) and 963 for agreement alone. Limits: sums have a perfect check, and
+most work has none; inside the grounded arm one mind alone got 1,000, above its own vote.
+
 Supplied by AI Native Solutions. MIT licence, holder Simon Gant.
 
 Powered by the Konomi architecture, created by Thomas Frumkin.

@@ -5196,46 +5196,107 @@
     "id": "G0",
     "name": "The grounded gate is the gate that ran",
     "bar": "in every round of the grounded arm, every sum in memory had quorum agreement AND the oracle's yes, every such sum is in memory, and every agreed sum the oracle refused is on the record's refused list, and nothing else",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "4 rounds: 0 leaks, 0 misses, 0 refusals off the record; the oracle refused 120 agreed sums"
    },
    {
     "id": "G1",
     "name": "Diversity holds: the grounded minds' mistakes stay their own",
     "bar": "the share of one mind's held-out mistakes another made too rises by at most 0.1 from the grown minds to the grounded arm's last round, and ends below the agreement-only arm's",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "grown 0.266 → grounded 0.196; agreement-only 0.734"
    },
    {
     "id": "G2",
     "name": "The gate does not fade",
     "bar": "in every round the grounded gate keeps out every wrong answer the minds agree on (by construction of the oracle: this half checks the plumbing), and the agreement-only gate in the same run keeps out less than 25% of wrong answers by the last round (the fade, on a fresh dot)",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "grounded kept out 100.0%, 100.0%, 100.0%, 100.0% · agreement-only 72.8%, 25.1%, 9.8%, 5.0%"
    },
    {
     "id": "G3",
     "name": "Lock-in breaks: wrong answers get put right",
     "bar": "of the pool sums the minds got wrong in round 1, the grounded arm gets at least 25% right in the last round, at least 10 points more than the agreement-only arm",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "grounded 353 of 364 (97.0%) · agreement-only 209 of 364 (57.4%)"
    },
    {
     "id": "G4",
     "name": "The keystone turns significant: the grounded mesh beats its best member",
     "bar": "held-out sums, last round: the grounded minds voting get more right than the best made without the shared memory (plain training's minds alone or voting, mind 0 taught only by itself), one-sided sign test p under 0.05",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "996 vs 910 (plain training, mind 2): +86, won 86 lost 0, p 1.3e-26"
    },
    {
     "id": "G5",
     "name": "It beats both controls",
     "bar": "held-out sums, last round, voting: the grounded minds get more right than the agreement-only minds and more than plain training's minds, each one-sided sign test p under 0.05",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "vs agreement-only 996 vs 963 (p 1.2e-10) · vs plain 996 vs 892 (p 4.9e-32)"
    }
   ],
-  "reading": null
+  "reading": {
+   "right": {
+    "grown": 901,
+    "grounded": 996,
+    "agree": 963,
+    "plain": 892
+   },
+   "same": {
+    "grown": 0.26575028636884307,
+    "grounded": 0.19642857142857142,
+    "agree": 0.7344497607655502,
+    "plain": 0.2625272331154684
+   },
+   "filters": {
+    "grounded": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "agree": [
+     0.728021978021978,
+     0.25125628140703515,
+     0.09782608695652174,
+     0.049723756906077346
+    ]
+   },
+   "correction": {
+    "grounded": {
+     "wrong": 364,
+     "putRight": 353,
+     "share": 0.9697802197802198
+    },
+    "agree": {
+     "wrong": 364,
+     "putRight": 209,
+     "share": 0.5741758241758241
+    }
+   },
+   "lesion": {
+    "whole": 996,
+    "best": "plain training, mind 2",
+    "bestCount": 910,
+    "p": 1.2924697071141098e-26
+   },
+   "alone": {
+    "grounded": [
+     990,
+     993,
+     996,
+     1000,
+     993
+    ],
+    "agree": [
+     956,
+     963,
+     955,
+     956,
+     961
+    ]
+   }
+  }
  },
  "round4": {
   "sealed": "cebfeb8a662de47144e6955b4f0555b024d5473e51d5be33ca4473333b3ae225",
