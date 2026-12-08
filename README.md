@@ -38,8 +38,8 @@ D2 passes (every differentiated mind got 935 to 961 of 1,000; the guard refused 
 passes (the reserve made the adder role, served 4,000 sums, 3,538 right, and dissolved cleanly), D4 passes (clones 1.000).
 Voting, the differentiated cousins got 965 of 1,000, the undifferentiated 943. Limits: a different diet slowed the
 sameness but did not stop it, and round 3's check against reality (0.196) did more; one run on one dot; sums have a
-perfect check. Kaggle's first copy of the run sat queued for 7 hours and never started; the second copy, from the same
-sealed commit, is the one that ran.
+perfect check. Kaggle's free queue held the first copy for 7 hours without starting it, so a second copy of
+the same sealed commit was sent; that copy is the only one that ran.
 
 Supplied by AI Native Solutions. MIT licence, holder Simon Gant.
 
