@@ -29,6 +29,18 @@ were put right (97.0%, against 57.4%); voting, the grounded minds got 996 of 1,0
 mind trained without the shared memory (won 86, lost 0) and 963 for agreement alone. Limits: sums have a perfect check, and
 most work has none; inside the grounded arm one mind alone got 1,000, above its own vote.
 
+**Round 4 is a result: differentiated cousins, 4 of 5 claims pass, D1 fails and stays red.** Sealed before its drand
+number (dot 1348987289), run once on Kaggle's free Tesla T4 (`simongant/genesis-round4-1348987289`, 5,034 s), judged with
+no model and recounted separately from the raw replies. Each cousin ate its own diet and its own two-in-five slice of the
+shared memory (D0: 4 of 4 rounds match the rule). **D1 fails:** the share of one mind's mistakes another made too rose
+from 0.268 (the grown minds) to 0.508, past the sealed rise of 0.1; it did end below the undifferentiated cousins' 0.740.
+D2 passes (every differentiated mind got 935 to 961 of 1,000; the guard refused exactly the two mismatched roles), D3
+passes (the reserve made the adder role, served 4,000 sums, 3,538 right, and dissolved cleanly), D4 passes (clones 1.000).
+Voting, the differentiated cousins got 965 of 1,000, the undifferentiated 943. Limits: a different diet slowed the
+sameness but did not stop it, and round 3's check against reality (0.196) did more; one run on one dot; sums have a
+perfect check. Kaggle's first copy of the run sat queued for 7 hours and never started; the second copy, from the same
+sealed commit, is the one that ran.
+
 Supplied by AI Native Solutions. MIT licence, holder Simon Gant.
 
 Powered by the Konomi architecture, created by Thomas Frumkin.

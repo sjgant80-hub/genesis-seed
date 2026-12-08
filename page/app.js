@@ -228,7 +228,14 @@ function round4HTML() {
   const r4 = S.state && S.state.round4;
   if (!r4) return 'Round 4 is not written yet.';
   const head = `<p>The third organ of the fixing layer: each cousin eats its own diet (its own resample of the same marked sums) and its own two-in-five slice of the shared memory, so the five stay cousins, not clones. Controls in the same run: the undifferentiated cousins, the clones, plain training. ${r4.sealed ? `Sealed ${esc(String(r4.sealedAt).slice(0, 16).replace('T', ' '))} UTC (seal ${esc(r4.sealed.slice(0, 12))}), naming drand round ${esc(r4.round)}${r4.dot ? `; its dot: <b>${esc(r4.dot)}</b>` : ', not out yet'}.` : 'Its claims are written; the seal comes next.'} <a href="round4/CLAIMS.md">Round 4's claims</a>.</p>`;
-  return head + r4.verdicts.map((v) => `<p class="${v.pass === false ? 'bad' : v.pass === true ? 'pass' : 'wait'}"><b>${esc(v.id)} · ${esc(v.name)}.</b> ${v.pass === true ? 'Pass.' : v.pass === false ? 'FAIL, kept.' : 'Sealing now.'} ${esc(v.result)}</p>`).join('');
+  const rows = r4.verdicts.map((v) => `<p class="${v.pass === false ? 'bad' : v.pass === true ? 'pass' : 'wait'}"><b>${esc(v.id)} · ${esc(v.name)}.</b> ${v.pass === true ? 'Pass.' : v.pass === false ? 'FAIL, kept.' : 'Sealing now.'} ${esc(v.result)}</p>`).join('');
+  const rd = r4.reading;
+  if (!rd) return head + rows;
+  const r3s = S.state.round3 && S.state.round3.reading && S.state.round3.reading.same, g3 = r3s && typeof r3s.grounded === 'number' ? r3s.grounded : null;
+  const f3 = (x) => esc(Number(x).toFixed(3)), V = r4.verdicts, pass = V.filter((v) => v.pass === true).length;
+  const read = `<p><b>${pass} of ${V.length} claims passed.</b> The share of one mind's mistakes another made too: ${f3(rd.same.grown)} for the five grown minds before any shared memory; at the last round ${f3(rd.same.diff)} for the differentiated cousins, ${f3(rd.same.agree)} for the undifferentiated cousins, ${f3(rd.same.clones)} for the clones and ${f3(rd.same.plain)} for plain training. Voting, the differentiated cousins got ${esc(rd.right.diff)} of 1,000 held-out sums, the undifferentiated cousins ${esc(rd.right.agree)}, plain training ${esc(rd.right.plain)}.</p>`;
+  const limits = `<p><b>What this does not show.</b> Differentiation slowed the five minds' mistakes becoming one mistake (${f3(rd.same.agree)} down to ${f3(rd.same.diff)}) but did not stop it: the share still rose by ${f3(rd.same.diff - rd.same.grown)}, past the sealed bar of 0.1, so D1 stays red. ${g3 !== null ? `Round 3's grounded gate held the same share at ${f3(g3)}, so on these runs a check against reality did more than a different diet. ` : ''}It is one run on one dot; sums have a perfect check, which D3's oracle leans on, and most work has none. D2's role grid and D3's reserve hold by the kernels' construction once they run, as the claims said before the seal. Kaggle's first copy of the run sat in its queue for 7 hours and never started; the second copy, from the same sealed commit, is the one that ran, and nothing was run again after a result.</p>`;
+  return head + read + rows + limits;
 }
 function round2HTML() {
   const r2 = S.state && S.state.round2;

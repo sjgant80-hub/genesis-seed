@@ -5308,39 +5308,70 @@
     "id": "D0",
     "name": "Each cousin ate its own slice",
     "bar": "in every round of the differentiated arm, each cousin's recorded memory size is exactly its slice of the kept sums by the slot rule (sum k to cousin i when (k - i) mod 5 is under 2)",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "4 of 4 rounds match the rule"
    },
    {
     "id": "D1",
     "name": "Differentiated cousins keep their mistakes their own",
     "bar": "the share of one mind's held-out mistakes another made too rises by at most 0.1 from the grown minds to the differentiated arm's last round, and ends below the undifferentiated cousins' last round",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": false,
+    "result": "grown 0.268 → differentiated 0.508; undifferentiated 0.740"
    },
    {
     "id": "D2",
     "name": "A role grown under its gate passes its check; a mismatched one is never grown",
     "bar": "every differentiated cousin gets at least 750 of the 1,000 held-out sums right at the last round, and the teratoma guard admits exactly the diet and gate pairs whose diet feeds what the gate checks (refusing stories with either sum gate)",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "minds right 955, 949, 961, 935, 959; refused stories+agreement, stories+sum-oracle"
    },
    {
     "id": "D3",
     "name": "The stem reserve makes a role on demand and dissolves it cleanly",
     "bar": "the reserve spins the adder role, serves every pool sum of round 1 with a differentiated mind's real replies (checked by the oracle), dissolves it back to exactly its starting state, and refuses a mismatched role without spending anything",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "spun yes, served 4000 (3538 right), dissolved cleanly; mismatched role refused"
    },
    {
     "id": "D4",
     "name": "Control: clones collapse, differentiated siblings hold",
     "bar": "the clones' last-round share of shared mistakes is at least 0.9, and the differentiated arm's is below it",
-    "pass": null,
-    "result": "the run has not been made"
+    "pass": true,
+    "result": "clones 1.000 · differentiated 0.508"
    }
   ],
-  "reading": null
+  "reading": {
+   "right": {
+    "minds": [
+     955,
+     949,
+     961,
+     935,
+     959
+    ],
+    "diff": 965,
+    "agree": 943,
+    "plain": 877,
+    "grown": 879
+   },
+   "same": {
+    "grown": 0.26790697674418606,
+    "diff": 0.508298755186722,
+    "agree": 0.7396825396825397,
+    "clones": 1,
+    "plain": 0.27285067873303165
+   },
+   "stem": {
+    "spun": true,
+    "served": 4000,
+    "passed": 3538,
+    "dissolved": true,
+    "clean": true,
+    "refused": true,
+    "refusedWhy": "teratoma: the sum-oracle gate checks add, and a stories diet never feeds it",
+    "untouched": true
+   }
+  }
  },
  "verdicts": [
   {
